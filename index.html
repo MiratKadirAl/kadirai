@@ -84,15 +84,16 @@
 
     <div class="two-grid">
         <div class="visual-card active" id="cText" onclick="mod('text')">
-            <img src="dino.png" alt="Şehirde Dinozor">
+            <img src="./dino.png" alt="Şehirde Dinozor">
             <div class="card-txt"><h3>🎬 Metinden Video / Görsel</h3><p style="font-size:13px;color:#cbd5e1;">Dinozorlardan aksiyon sahnelerine kadar hayal ettiğin her şeyi sıfırdan oluştur</p></div>
         </div>
 
         <div class="visual-card" id="cImg" onclick="mod('image')">
-            <img src="dino1.png" alt="Ormanda Dinozor">
+            <img src="./dino1.png" alt="Ormanda Dinozor">
             <div class="card-txt"><h3>🖼️ Fotoğrafı Videoya Dönüştür</h3><p style="font-size:13px;color:#cbd5e1;">Yüklediğin şehir, doğa veya portre fotoğraflarını sinematik hareketle canlandır</p></div>
         </div>
     </div>
+
     <div class="studio-box">
         <h3 id="modTitle" style="margin-bottom:10px;">✍️ Metinden Video / Görsel Üretimi</h3>
         <div id="upBox" style="display:none; border:2px dashed #ec4899; padding:16px; border-radius:12px; text-align:center; cursor:pointer; margin-bottom:12px;" onclick="document.getElementById('fInp').click()">
@@ -119,16 +120,15 @@
             <button class="btn" onclick="uret()">✨ Üretimi Başlat</button>
         </div>
     </div>
-
     <div class="studio-box">
         <h3>🌟 Bu Sitede Neler Üretebilirsiniz? (Fotoğrafa Tıkla & Hemen Dene)</h3>
         <div class="showcase-grid">
             <div class="show-card" onclick="ornekDoldur('Sisli dağ şehri üzerinde süzülen teleferik kabinleri, sinematik atmosferik çekim')">
-                <img src="download.jpg" alt="Teleferik">
+                <img src="./download.jpg" alt="Teleferik">
                 <div class="show-info"><b>🚠 Sisli Şehir & Teleferik</b><p style="font-size:12px;color:#94a3b8;">Tıkla, sahneyi otomatik yazsın</p></div>
             </div>
             <div class="show-card" onclick="ornekDoldur('Yoğun sis altında yalnız ağaç ve yürüyen adam, dramatik sinema karesi')">
-                <img src="pexels-thehumantra-13516216.jpg" alt="Sisli Sokak">
+                <img src="./pexels-thehumantra-13516216.jpg" alt="Sisli Sokak">
                 <div class="show-info"><b>🌫️ Dramatik Sisli Sokak</b><p style="font-size:12px;color:#94a3b8;">Tıkla, sahneyi otomatik yazsın</p></div>
             </div>
         </div>
@@ -173,7 +173,7 @@
     function mod(m) { document.getElementById('cText').classList.remove('active'); document.getElementById('cImg').classList.remove('active'); if (m === 'image') { document.getElementById('cImg').classList.add('active'); document.getElementById('upBox').style.display = 'block'; document.getElementById('modTitle').innerText = "🖼️ Fotoğrafı Videoya Dönüştür"; } else { document.getElementById('cText').classList.add('active'); document.getElementById('upBox').style.display = 'none'; document.getElementById('modTitle').innerText = "✍️ Metinden Video / Görsel Üretimi"; } }
     function fotoSec(i) { if (i.files && i.files[0]) { document.getElementById('fName').innerText = i.files[0].name; fotoUrl = URL.createObjectURL(i.files[0]); } }
     function stil(el) { document.querySelectorAll('.chip').forEach(c => c.classList.remove('selected')); el.classList.add('selected'); stilEn = el.getAttribute('data-en'); }
-    function uret() { const p = document.getElementById('pInp').value.trim(); if (!p && !fotoUrl) { alert("Metin yazın veya fotoğraf seçin!"); return; } const imgUrl = fotoUrl || "dino.png"; document.getElementById('resView').innerHTML = `<img src="${imgUrl}" style="max-width:100%;max-height:360px;border-radius:10px;">`; document.getElementById('dlBtn').href = imgUrl; ac('resModal'); const g = document.getElementById('galGrid'); if (ilkGal) { g.innerHTML = ''; ilkGal = false; } g.innerHTML = `<div class="gal-item"><img src="${imgUrl}"><p style="font-size:12px;padding:6px;">${p.substring(0,25) || 'Görsel'}</p></div>` + g.innerHTML; }
+    function uret() { const p = document.getElementById('pInp').value.trim(); if (!p && !fotoUrl) { alert("Metin yazın veya fotoğraf seçin!"); return; } const imgUrl = fotoUrl || "./dino.png"; document.getElementById('resView').innerHTML = `<img src="${imgUrl}" style="max-width:100%;max-height:360px;border-radius:10px;">`; document.getElementById('dlBtn').href = imgUrl; ac('resModal'); const g = document.getElementById('galGrid'); if (ilkGal) { g.innerHTML = ''; ilkGal = false; } g.innerHTML = `<div class="gal-item"><img src="${imgUrl}"><p style="font-size:12px;padding:6px;">${p.substring(0,25) || 'Görsel'}</p></div>` + g.innerHTML; }
     function odemeAc(p) { document.getElementById('payTitle').innerText = p; ac('payModal'); }
     function yasalAc(t) { document.getElementById('legTitle').innerText = t; ac('legalModal'); }
 </script>
