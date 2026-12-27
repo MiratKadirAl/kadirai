@@ -4,180 +4,153 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KADİR AI STÜDYO — Yapay Zeka Video & Görsel Merkezi</title>
-    <script>
-        (function(){
-            var sc = document.createElement("script");
-            sc.src = "https:/" + "/cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
-            document.head.appendChild(sc);
-        })();
-    </script>
+    <script src="https://jsdelivr.net"></script>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
-        body { background: #03050c; color: #f8fafc; overflow-x: hidden; }
-        .bg-glow { position: fixed; inset: 0; background: radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.22), transparent 45%), radial-gradient(circle at 80% 70%, rgba(236, 72, 153, 0.18), transparent 45%); pointer-events: none; z-index: -1; }
-        .navbar { background: rgba(9, 13, 24, 0.85); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(148, 163, 184, 0.15); padding: 14px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; gap: 12px; flex-wrap: wrap; }
-        .logo { font-size: clamp(20px, 3vw, 28px); font-weight: 800; letter-spacing: 1px; background: linear-gradient(90deg, #38bdf8, #c084fc, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; white-space: nowrap; }
-        .nav-btns { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-        .btn-glass { background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(56, 189, 248, 0.4); color: #38bdf8; padding: 8px 16px; border-radius: 12px; cursor: pointer; font-weight: 600; font-size: 13px; transition: 0.3s; }
-        .btn-glass:hover { background: rgba(56, 189, 248, 0.15); transform: translateY(-1px); }
-        .btn-glow { background: linear-gradient(135deg, #6366f1, #ec4899); border: none; color: white; padding: 10px 20px; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 14px; box-shadow: 0 4px 20px rgba(236, 72, 153, 0.35); transition: 0.3s; }
-        .btn-glow:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(236, 72, 153, 0.55); }
-        .hero { position: relative; max-width: 1150px; margin: 28px auto; padding: 48px 28px; border-radius: 28px; overflow: hidden; border: 1px solid rgba(192, 132, 252, 0.3); text-align: center; background: linear-gradient(180deg, rgba(15, 23, 42, 0.6), rgba(3, 5, 12, 0.95)); }
-        .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.28; z-index: -1; animation: zoomSlow 18s infinite alternate ease-in-out; }
-        @keyframes zoomSlow { from { transform: scale(1); } to { transform: scale(1.12); } }
-        .badge { display: inline-block; background: rgba(168, 85, 247, 0.2); border: 1px solid #c084fc; color: #e9d5ff; padding: 5px 14px; border-radius: 99px; font-size: 12px; font-weight: 700; margin-bottom: 14px; }
-        .hero h1 { font-size: clamp(26px, 4.5vw, 46px); font-weight: 800; line-height: 1.2; margin-bottom: 12px; }
-        .hero p { color: #cbd5e1; max-width: 650px; margin: 0 auto 24px; font-size: 15px; }
-        .ai-bar { display: flex; gap: 10px; align-items: center; max-width: 720px; margin: 0 auto; background: rgba(9, 13, 24, 0.9); padding: 8px 14px; border-radius: 16px; border: 1px solid rgba(192, 132, 252, 0.5); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-        .ai-bar input { flex: 1; background: transparent; border: none; color: white; font-size: 15px; outline: none; }
-        .mic-btn { background: rgba(30, 41, 59, 0.9); border: 1px solid #38bdf8; color: #38bdf8; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 17px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .mic-btn.recording { background: #dc2626; color: white; border-color: #ef4444; }
-        .btn-glass { background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(56, 189, 248, 0.4); color: #38bdf8; padding: 8px 16px; border-radius: 12px; cursor: pointer; font-weight: 600; font-size: 13px; transition: 0.3s; }
-        .btn-glass:hover { background: rgba(56, 189, 248, 0.15); transform: translateY(-1px); }
-        .btn-glow { background: linear-gradient(135deg, #6366f1, #ec4899); border: none; color: white; padding: 10px 20px; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 14px; box-shadow: 0 4px 20px rgba(236, 72, 153, 0.35); transition: 0.3s; }
-        .btn-glow:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(236, 72, 153, 0.55); }
-        .hero { position: relative; max-width: 1150px; margin: 28px auto; padding: 48px 28px; border-radius: 28px; overflow: hidden; border: 1px solid rgba(192, 132, 252, 0.3); text-align: center; background: linear-gradient(180deg, rgba(15, 23, 42, 0.6), rgba(3, 5, 12, 0.95)); }
-        .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.28; z-index: -1; animation: zoomSlow 18s infinite alternate ease-in-out; }
-        @keyframes zoomSlow { from { transform: scale(1); } to { transform: scale(1.12); } }
-        .badge { display: inline-block; background: rgba(168, 85, 247, 0.2); border: 1px solid #c084fc; color: #e9d5ff; padding: 5px 14px; border-radius: 99px; font-size: 12px; font-weight: 700; margin-bottom: 14px; }
-        .hero h1 { font-size: clamp(26px, 4.5vw, 46px); font-weight: 800; line-height: 1.2; margin-bottom: 12px; }
-        .hero p { color: #cbd5e1; max-width: 650px; margin: 0 auto 24px; font-size: 15px; }
-        .ai-bar { display: flex; gap: 10px; align-items: center; max-width: 720px; margin: 0 auto; background: rgba(9, 13, 24, 0.9); padding: 8px 14px; border-radius: 16px; border: 1px solid rgba(192, 132, 252, 0.5); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-        .ai-bar input { flex: 1; background: transparent; border: none; color: white; font-size: 15px; outline: none; }
-        .mic-btn { background: rgba(30, 41, 59, 0.9); border: 1px solid #38bdf8; color: #38bdf8; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 17px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .mic-btn.recording { background: #dc2626; color: white; border-color: #ef4444; }
-<nav class="navbar">
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background: radial-gradient(circle at top, #1e1b4b 0%, #050811 70%); color: #fff; }
+        .nav { background: rgba(15, 23, 42, 0.9); border-bottom: 1px solid #334155; padding: 14px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 99; flex-wrap: wrap; gap: 10px; }
+        .logo { font-size: 26px; font-weight: 900; background: linear-gradient(90deg, #38bdf8, #c084fc, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .btn { background: linear-gradient(135deg, #6366f1, #ec4899); border: none; color: #fff; padding: 10px 20px; border-radius: 12px; cursor: pointer; font-weight: 700; text-decoration: none; display: inline-block; }
+        .btn-s { background: #1e293b; border: 1px solid #38bdf8; color: #38bdf8; padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; }
+        .wrap { max-width: 1100px; margin: 24px auto; padding: 0 18px; }
+        .hero { position: relative; border-radius: 24px; overflow: hidden; border: 1px solid #a855f7; padding: 40px 24px; text-align: center; margin-bottom: 24px; background: rgba(15, 23, 42, 0.75); }
+        .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.25; z-index: -1; }
+        .bar { display: flex; gap: 8px; max-width: 680px; margin: 18px auto 0; background: #090d16; padding: 8px 12px; border-radius: 14px; border: 1px solid #a855f7; }
+        .bar input { flex: 1; background: transparent; border: none; color: #fff; outline: none; font-size: 15px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; margin-bottom: 24px; }
+        .card { background: #0f172a; border: 2px solid #334155; border-radius: 20px; overflow: hidden; cursor: pointer; transition: 0.3s; }
+        .card.active { border-color: #ec4899; box-shadow: 0 0 25px rgba(236, 72, 153, 0.35); }
+        .card img { width: 100%; height: 220px; object-fit: cover; display: block; }
+        .box { background: rgba(15, 23, 42, 0.9); border: 1px solid #334155; border-radius: 20px; padding: 24px; margin-bottom: 24px; }
+        textarea { width: 100%; height: 110px; background: #050811; border: 1px solid #475569; color: #fff; padding: 14px; border-radius: 12px; margin: 12px 0; font-size: 15px; resize: none; }
+        .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+        .chip { background: #1e293b; border: 1px solid #475569; padding: 6px 14px; border-radius: 20px; font-size: 13px; cursor: pointer; }
+        .chip.on { background: linear-gradient(135deg, #4f46e5, #db2777); border-color: #f472b6; font-weight: 700; }
+        .p-card { background: #0f172a; border: 1px solid #6366f1; padding: 26px; border-radius: 20px; text-align: left; }
+        .price { font-size: 32px; font-weight: 900; color: #f472b6; margin: 10px 0 16px; }
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); justify-content: center; align-items: center; z-index: 200; padding: 16px; }
+        .m-box { background: #0f172a; border: 1px solid #a855f7; border-radius: 20px; padding: 24px; width: 100%; max-width: 420px; text-align: center; }
+        .m-box input { width: 100%; padding: 11px; margin: 7px 0; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #fff; }
+        footer { text-align: center; padding: 30px; border-top: 1px solid #1e293b; font-size: 13px; color: #94a3b8; }
+    </style>
+</head>
+<body>
+<nav class="nav">
     <div class="logo">⚡ KADİR AI STÜDYO</div>
-    <div class="nav-btns">
-        <button class="btn-glass" onclick="anaEkran()">← Ana Ekran</button>
-        <div id="userArea" style="display:none; align-items:center; gap:8px;">
-            <span id="userName" style="color:#38bdf8; font-weight:700; font-size:13px;"></span>
-            <button class="btn-glass" style="border-color:#ef4444;color:#fca5a5;" onclick="cikisYap()">Çıkış</button>
+    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+        <button class="btn-s" onclick="ana()">← Ana Ekran</button>
+        <div id="uArea" style="display:none; gap:8px; align-items:center;">
+            <span id="uName" style="color:#38bdf8; font-weight:bold;"></span>
+            <button class="btn-s" style="border-color:#ef4444;color:#fca5a5;" onclick="cikis()">Çıkış</button>
         </div>
-        <button class="btn-glass" id="loginBtn" onclick="ac('loginModal')">👤 Giriş / Üye Ol</button>
-        <button class="btn-glow" onclick="document.getElementById('paketler').scrollIntoView({behavior:'smooth'})">💎 Paketler</button>
+        <button class="btn-s" id="lBtn" onclick="ac('lMod')">👤 Giriş / Üye Ol</button>
+        <button class="btn" onclick="document.getElementById('pkg').scrollIntoView({behavior:'smooth'})">💎 Paketler</button>
     </div>
 </nav>
 
-<div class="container">
-    <section class="hero">
-        <img src="dino.jpg.png" class="hero-bg" alt="Stüdyo Arka Plan">
-        <span class="badge">✨ YENİ NESİL 4K YAPAY ZEKA STÜDYOSU</span>
+<div class="wrap">
+    <div class="hero">
+        <img src="dino.jpg.png" alt="Arka Plan">
         <h1>Hayalindeki Sahneleri Saniyeler İçinde Sinemaya Dönüştür</h1>
-        <p>Metinden sinematik videolar üretin, fotoğraflarınızı canlandırın ve yapay zeka asistanıyla projelerinizi profesyonelce kurgulayın.</p>
-        <div class="ai-bar">
-            <input type="text" id="chatInput" placeholder="Aklındaki film veya video sahnesini yaz..." onkeypress="if(event.key==='Enter') projeYap()">
-            <button class="mic-btn" id="mic1" onclick="dinle('chatInput','mic1')">🎤</button>
-            <button class="btn-glow" onclick="projeYap()">Proje Üret</button>
+        <p style="color:#cbd5e1; margin-top:8px;">Metinden sinematik videolar üretin, fotoğraflarınızı canlandırın.</p>
+        <div class="bar">
+            <input type="text" id="cInp" placeholder="Aklındaki video sahnesini yaz..." onkeypress="if(event.key==='Enter') proje()">
+            <button class="btn-s" onclick="dinle('cInp')">🎤</button>
+            <button class="btn" onclick="proje()">Proje Üret</button>
         </div>
-        <div id="aiOut" style="display:none; max-width:720px; margin:14px auto 0; background:rgba(15,23,42,0.9); padding:14px; border-radius:14px; font-size:14px; border:1px solid #a855f7;"></div>
-    </section>
+        <div id="aiOut" style="display:none; margin-top:12px; background:#090d16; padding:12px; border-radius:12px;"></div>
+    </div>
 
-    <div class="two-grid">
-        <div class="mode-card active" id="cText" onclick="mod('text')">
+    <div class="grid">
+        <div class="card active" id="c1" onclick="mod('text')">
             <img src="dino.jpg.png" alt="Şehirde Dinozor">
-            <div class="mode-info"><h3>🎬 Metinden Video & Görsel</h3><p style="font-size:13px;color:#94a3b8;margin-top:4px;">Dev dinozorlardan fütüristik şehirlere kadar her sahneyi sıfırdan oluşturun.</p></div>
+            <div style="padding:16px;"><h3>🎬 Metinden Video & Görsel</h3><p style="font-size:13px;color:#94a3b8;">Hayal ettiğin her sahneyi sıfırdan oluştur.</p></div>
         </div>
-        <div class="mode-card" id="cImg" onclick="mod('image')">
+        <div class="card" id="c2" onclick="mod('img')">
             <img src="dino1.jpg.png" alt="Ormanda Dinozor">
-            <div class="mode-info"><h3>🖼️ Fotoğrafı Videoya Dönüştür</h3><p style="font-size:13px;color:#94a3b8;margin-top:4px;">Yüklediğiniz kareleri sinematik kamera hareketleriyle canlandırın.</p></div>
+            <div style="padding:16px;"><h3>🖼️ Fotoğrafı Videoya Dönüştür</h3><p style="font-size:13px;color:#94a3b8;">Yüklediğin fotoğrafları sinematik hareketle canlandır.</p></div>
         </div>
     </div>
-    <div class="panel">
-        <h3 id="modTitle">✍️ Metinden Video / Görsel Üretimi</h3>
-        <div id="upBox" style="display:none; border:2px dashed #ec4899; padding:18px; border-radius:16px; text-align:center; cursor:pointer; margin:14px 0;" onclick="document.getElementById('fInp').click()">
-            📁 Fotoğraf Seçmek İçin Tıkla (JPG, PNG)
-            <input type="file" id="fInp" style="display:none" accept="image/*" onchange="fotoSec(this)">
-            <div id="fName" style="color:#f472b6; font-weight:bold; margin-top:6px;"></div>
+    <div class="box">
+        <h3 id="mTitle">✍️ Metinden Video / Görsel Üretimi</h3>
+        <div id="up" style="display:none; border:2px dashed #ec4899; padding:16px; border-radius:12px; text-align:center; cursor:pointer; margin-top:10px;" onclick="document.getElementById('fInp').click()">
+            📁 Fotoğraf Seçmek İçin Tıkla
+            <input type="file" id="fInp" style="display:none" accept="image/*" onchange="fSec(this)">
+            <div id="fAd" style="color:#f472b6; font-weight:bold; margin-top:5px;"></div>
         </div>
-        <div class="prompt-box">
-            <textarea id="pInp" placeholder="Sahneyi detaylı tarif et veya sağ alttaki mikrofona basıp konuş..."></textarea>
-            <button class="mic-btn textarea-mic" id="mic2" onclick="dinle('pInp','mic2')">🎤</button>
-        </div>
-        <div class="chips">
-            <div class="chip selected" data-en="cinematic movie scene, 8k" onclick="stil(this)">🎬 Sinematik</div>
-            <div class="chip" data-en="photorealistic photo, ultra detailed" onclick="stil(this)">📸 Gerçekçi</div>
-            <div class="chip" data-en="3d pixar animation style" onclick="stil(this)">🎨 3D Animasyon</div>
-            <div class="chip" data-en="japanese anime illustration" onclick="stil(this)">🎌 Anime</div>
-            <div class="chip" data-en="cyberpunk neon city" onclick="stil(this)">🌃 Siberpunk</div>
-        </div>
-        <div class="controls">
-            <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                <select id="tSel"><option value="Gorsel">🖼️ Gerçek AI Görsel Üret</option><option value="Video">🎬 Video Önizleme Üret</option></select>
-                <select id="rSel"><option value="9:16">9:16 (TikTok / Reels)</option><option value="16:9">16:9 (YouTube)</option><option value="1:1">1:1 (Instagram)</option></select>
+        <textarea id="pInp" placeholder="Sahneyi tarif et veya sağ alttaki mikrofona bas..."></textarea>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div class="chips" style="margin:0;">
+                <div class="chip on" onclick="stil(this)">🎬 Sinematik</div>
+                <div class="chip" onclick="stil(this)">📸 Gerçekçi</div>
+                <div class="chip" onclick="stil(this)">🎨 3D Animasyon</div>
+                <div class="chip" onclick="stil(this)">🌃 Siberpunk</div>
             </div>
-            <button class="btn-glow" onclick="uret()">✨ Üretimi Başlat</button>
+            <div style="display:flex; gap:8px;">
+                <button class="btn-s" onclick="dinle('pInp')">🎤 Sesle Yaz</button>
+                <button class="btn" onclick="uret()">✨ Üretimi Başlat</button>
+            </div>
         </div>
     </div>
 
-    <div class="panel">
+    <div class="box">
         <h3>🌟 Örnek Stüdyo Sahneleri (Tıkla & Hemen Dene)</h3>
-        <div class="showcase">
-            <div class="show-item" onclick="ornekDoldur('Sisli dağ şehri üzerinde süzülen teleferik kabinleri, sinematik atmosferik çekim')">
+        <div class="grid" style="margin-top:14px; margin-bottom:0;">
+            <div class="card" onclick="ornek('Sisli dağ şehri üzerinde süzülen teleferik kabinleri, sinematik çekim')">
                 <img src="download.jpg" alt="Teleferik">
-                <div style="padding:14px;"><b>🚠 Sisli Şehir & Teleferik</b><p style="font-size:12px;color:#94a3b8;">Tıkla, sahneyi stüdyoya aktar</p></div>
+                <div style="padding:12px;"><b>🚠 Sisli Şehir & Teleferik</b></div>
             </div>
-            <div class="show-item" onclick="ornekDoldur('Yoğun sis altında yalnız ağaç ve yürüyen adam, dramatik sinema karesi')">
+            <div class="card" onclick="ornek('Yoğun sis altında yalnız ağaç ve yürüyen adam, sinema karesi')">
                 <img src="pexels-thehumantra-13516216.jpg" alt="Sisli Sokak">
-                <div style="padding:14px;"><b>🌫️ Dramatik Sisli Sokak</b><p style="font-size:12px;color:#94a3b8;">Tıkla, sahneyi stüdyoya aktar</p></div>
+                <div style="padding:12px;"><b>🌫️ Dramatik Sisli Sokak</b></div>
             </div>
         </div>
     </div>
 
-    <div class="panel">
+    <div class="box">
         <h3>🖼️ Ürettiklerim (Kişisel Galerim)</h3>
-        <div class="showcase" id="galGrid"><p style="color:#64748b; font-size:14px;">Henüz üretim yapılmadı. Ürettiğiniz eserler burada listelenir.</p></div>
+        <div class="grid" id="gal" style="margin-top:14px; margin-bottom:0;"><p style="color:#64748b; font-size:14px;">Henüz üretim yapılmadı.</p></div>
+    </div>
+
+    <div class="box" id="pkg" style="text-align:center;">
+        <h2 style="margin-bottom:18px;">Profesyonel Stüdyo Paketleri</h2>
+        <div class="grid" style="margin-bottom:0;">
+            <div class="p-card"><h3>Günlük Paket</h3><div class="price">99 ₺ / gün</div><p style="font-size:13px;color:#cbd5e1;margin-bottom:16px;">✔ 15 Video + 40 Görsel Hakkı</p><a href="https://shopier.com" target="_blank" class="btn" style="width:100%">🔒 Satın Al (3D Secure)</a></div>
+            <div class="p-card" style="border-color:#ec4899;"><h3>Aylık Pro</h3><div class="price">499 ₺ / ay</div><p style="font-size:13px;color:#cbd5e1;margin-bottom:16px;">✔ 180 Video + Sınırsız Görsel</p><a href="https://shopier.com" target="_blank" class="btn" style="width:100%">🔒 Satın Al (3D Secure)</a></div>
+            <div class="p-card"><h3>Yıllık Ajans</h3><div class="price">3.990 ₺ / yıl</div><p style="font-size:13px;color:#cbd5e1;margin-bottom:16px;">✔ Sınırsız 4K Video & Görsel</p><a href="https://shopier.com" target="_blank" class="btn" style="width:100%">🔒 Satın Al (3D Secure)</a></div>
+        </div>
     </div>
 </div>
-<section class="pricing" id="paketler">
-    <h2>Profesyonel Stüdyo Paketleri</h2>
-    <div class="p-grid">
-        <div class="p-card"><h3>Günlük Başlangıç</h3><div class="price">99 ₺ <span style="font-size:14px;color:#94a3b8;">/ gün</span></div><p style="font-size:13px;color:#cbd5e1;margin-bottom:20px;">✔ 15 Video + 40 Görsel Hakkı<br>✔ 24 Saat Tam Erişim</p><button class="btn-glow" style="width:100%" onclick="ode('54754168')">🔒 Satın Al (3D Secure)</button></div>
-        <div class="p-card" style="border-color:#ec4899;"><h3>Aylık Pro</h3><div class="price">499 ₺ <span style="font-size:14px;color:#94a3b8;">/ ay</span></div><p style="font-size:13px;color:#cbd5e1;margin-bottom:20px;">✔ 180 Video + Sınırsız Görsel<br>✔ Filigransız HD İndirme</p><button class="btn-glow" style="width:100%" onclick="ode('54754225')">🔒 Satın Al (3D Secure)</button></div>
-        <div class="p-card"><h3>Yıllık Ajans</h3><div class="price">3.990 ₺ <span style="font-size:14px;color:#94a3b8;">/ yıl</span></div><p style="font-size:13px;color:#cbd5e1;margin-bottom:20px;">✔ Sınırsız 4K Video & Görsel<br>✔ Ticari Kullanım Lisansı</p><button class="btn-glow" style="width:100%" onclick="ode('54754257')">🔒 Satın Al (3D Secure)</button></div>
-    </div>
-</section>
-
 <footer>
-    <p style="font-size:15px; font-weight:700; color:#fff;">⚡ KADİR AI STÜDYO — Türkiye'nin Yapay Zeka Video & Görsel Merkezi</p>
-    <p style="margin-top:6px;">📍 Merkez: Osmangazi / Bursa, Türkiye | 💳 256-Bit SSL & 3D Secure Güvenli Ödeme</p>
-    <p style="margin-top:10px;"><span onclick="yasalAc('KVKK Aydınlatma Metni')">KVKK</span> | <span onclick="yasalAc('Mesafeli Satış Sözleşmesi')">Mesafeli Satış Sözleşmesi</span> | <span onclick="yasalAc('İptal ve İade Koşulları')">İptal & İade Koşulları</span></p>
-    <p style="margin-top:10px; font-size:12px;">© 2026 KadirAI Stüdyo — Tüm Hakları Saklıdır.</p>
+    <p><b>⚡ KADİR AI STÜDYO</b> — Osmangazi / Bursa, Türkiye | 256-Bit SSL & 3D Secure</p>
+    <p style="margin-top:8px;">© 2026 KadirAI Stüdyo — Tüm Hakları Saklıdır.</p>
 </footer>
 
-<div class="modal" id="loginModal"><div class="modal-box"><div style="display:flex;justify-content:space-between;margin-bottom:14px;"><button class="btn-glass" onclick="kapat('loginModal')">← Geri</button><b>Üye Girişi</b><span></span></div><button class="soc-btn" style="background:#fff;color:#111;" onclick="googleGiris()">🔵 Google (Gmail) ile Devam Et</button><button class="soc-btn" style="background:#1877f2;color:#fff;" onclick="formGoster('Facebook')">📘 Facebook ile Devam Et</button><button class="soc-btn" style="background:#10b981;color:#fff;" onclick="formGoster('Telefon')">📱 Telefon (SMS) ile Gir</button><div id="authForm" style="display:none;margin-top:12px;"><p id="formBaslik" style="color:#38bdf8;font-weight:bold;"></p><input type="text" id="adInp" placeholder="Adınız Soyadınız"><input type="text" id="hesapInp" placeholder="E-posta / Telefon"><input type="password" placeholder="Şifreniz"><button class="btn-glow" style="width:100%;margin-top:8px;" onclick="girisTamam()">Giriş Yap</button></div></div></div>
-<div class="modal" id="resModal"><div class="modal-box" style="max-width:600px;"><div style="display:flex;justify-content:space-between;margin-bottom:10px;"><button class="btn-glass" onclick="kapat('resModal')">← Geri</button><b>🎉 Üretim Hazır</b><span></span></div><div id="resView" style="margin:12px 0;"></div><a id="dlBtn" href="#" target="_blank" download="KadirAI" class="btn-glow" style="text-decoration:none;display:inline-block;">⬇️ İndir</a></div></div>
-<div class="modal" id="legalModal"><div class="modal-box"><div style="display:flex;justify-content:space-between;margin-bottom:10px;"><button class="btn-glass" onclick="kapat('legalModal')">← Geri</button><b id="legTitle"></b><span></span></div><p style="font-size:13px;color:#cbd5e1;text-align:left;">6698 sayılı KVKK ve Mesafeli Satış Yönetmeliği kapsamında bilgileriniz şifrelenerek korunmakta olup dijital hizmet teslimatları anında yapılmaktadır.</p></div></div>
+<div class="modal" id="lMod"><div class="m-box"><div style="display:flex;justify-content:space-between;margin-bottom:12px;"><button class="btn-s" onclick="kapat('lMod')">← Geri</button><b>Üye Girişi</b><span></span></div><button class="btn" style="width:100%;background:#fff;color:#111;margin-bottom:10px;" onclick="gGiris()">🔵 Google (Gmail) ile Devam Et</button><input type="text" id="adI" placeholder="Adınız Soyadınız"><button class="btn" style="width:100%;margin-top:8px;" onclick="eGiris()">Giriş Yap</button></div></div>
+<div class="modal" id="rMod"><div class="m-box" style="max-width:560px;"><div style="display:flex;justify-content:space-between;margin-bottom:10px;"><button class="btn-s" onclick="kapat('rMod')">← Geri</button><b>🎉 Üretim Hazır</b><span></span></div><div id="rView" style="margin:12px 0;"></div><a id="dl" href="#" download="KadirAI" class="btn">⬇️ İndir</a></div></div>
 
 <script>
-    let sb = null;
-    function getSb() {
-        if (!sb && window.supabase) {
-            sb = window.supabase.createClient("https:/" + "/iseujgtheywtwoqvelnl.supabase.co", "sb_publishable_KO09b5ARE9xql29A2cTBEg_LFcrAYDL");
-            sb.auth.onAuthStateChange((_e, session) => { if(session) kullaniciGoster(session.user); });
-        }
-        return sb;
+    const sb = window.supabase ? window.supabase.createClient("https://supabase.co", "sb_publishable_KO09b5ARE9xql29A2cTBEg_LFcrAYDL") : null;
+    if (sb) {
+        sb.auth.getSession().then(({data}) => { if(data.session) goster(data.session.user); });
+        sb.auth.onAuthStateChange((_e, s) => { if(s) goster(s.user); });
     }
-    window.addEventListener('load', () => { const c = getSb(); if(c) c.auth.getSession().then(({data}) => { if(data.session) kullaniciGoster(data.session.user); }); });
-    function googleGiris() { const c = getSb(); if(c) c.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.href } }); else alert("Lütfen sayfayı yenileyin."); }
-    function kullaniciGoster(u) { kapat('loginModal'); document.getElementById('loginBtn').style.display='none'; document.getElementById('userArea').style.display='flex'; document.getElementById('userName').innerText="👋 " + (u.user_metadata.full_name || u.email); }
-    async function cikisYap() { const c = getSb(); if(c) await c.auth.signOut(); document.getElementById('userArea').style.display='none'; document.getElementById('loginBtn').style.display='inline-block'; }
+    function gGiris() { if(sb) sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.href } }); }
+    function goster(u) { kapat('lMod'); document.getElementById('lBtn').style.display='none'; document.getElementById('uArea').style.display='flex'; document.getElementById('uName').innerText="👋 " + (u.user_metadata.full_name || u.email); }
+    async function cikis() { if(sb) await sb.auth.signOut(); document.getElementById('uArea').style.display='none'; document.getElementById('lBtn').style.display='inline-block'; }
 
-    let stilEn = "cinematic movie scene, 8k", fotoUrl = "", aktifMic = null, ilkGal = true;
-    function ode(id) { var a = document.createElement("a"); a.href = "https://shopier.com" + id; a.target = "_blank"; a.click(); }
-    function ac(id) { document.getElementById(id).style.display = 'flex'; }
-    function kapat(id) { document.getElementById(id).style.display = 'none'; }
-    function anaEkran() { ['loginModal','resModal','legalModal'].forEach(kapat); mod('text'); window.scrollTo({top:0,behavior:'smooth'}); }
-    function ornekDoldur(m) { mod('text'); document.getElementById('pInp').value = m; document.getElementById('pInp').scrollIntoView({behavior:'smooth'}); }
-    function formGoster(t) { document.getElementById('authForm').style.display = 'block'; document.getElementById('formBaslik').innerText = t + " Bilgilerinizi Girin"; }
-    function girisTamam() { const ad = document.getElementById('adInp').value.trim() || document.getElementById('hesapInp').value.trim(); if (!ad) return; kapat('loginModal'); document.getElementById('loginBtn').style.display = 'none'; document.getElementById('userArea').style.display = 'flex'; document.getElementById('userName').innerText = "👋 " + ad; }
-    function dinle(i, b) { const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return; const btn = document.getElementById(b), inp = document.getElementById(i); if (aktifMic) { aktifMic.stop(); aktifMic = null; return; } const r = new SR(); r.lang = 'tr-TR'; r.continuous = true; aktifMic = r; btn.classList.add('recording'); btn.innerText = '⏹️'; r.onresult = (e) => { const t = e.results[e.results.length-1][0].transcript; inp.value = inp.value ? inp.value + ' ' + t : t; }; r.onend = () => { btn.classList.remove('recording'); btn.innerText = '🎤'; aktifMic = null; }; r.start(); }
-    function projeYap() { const s = document.getElementById('chatInput').value.trim(), out = document.getElementById('aiOut'); if (!s) return; out.style.display = 'block'; out.innerHTML = `<b>✨ Proje Planı:</b> "${s}" için sahne hazır.<br><button class="btn-glow" style="margin-top:8px;padding:6px 14px;font-size:12px;" onclick="document.getElementById('pInp').value='${s}';mod('text');">🎬 Stüdyoya Aktar</button>`; }
-    function mod(m) { document.getElementById('cText').classList.remove('active'); document.getElementById('cImg').classList.remove('active'); if (m === 'image') { document.getElementById('cImg').classList.add('active'); document.getElementById('upBox').style.display = 'block'; document.getElementById('modTitle').innerText = "🖼️ Fotoğrafı Videoya Dönüştür"; } else { document.getElementById('cText').classList.add('active'); document.getElementById('upBox').style.display = 'none'; document.getElementById('modTitle').innerText = "✍️ Metinden Video / Görsel Üretimi"; } }
-    function fotoSec(i) { if (i.files && i.files[0]) { document.getElementById('fName').innerText = i.files[0].name; fotoUrl = URL.createObjectURL(i.files[0]); } }
-    function stil(el) { document.querySelectorAll('.chip').forEach(c => c.classList.remove('selected')); el.classList.add('selected'); stilEn = el.getAttribute('data-en'); }
-    function uret() { const p = document.getElementById('pInp').value.trim(); if (!p && !fotoUrl) { alert("Metin yazın veya fotoğraf seçin!"); return; } const imgUrl = fotoUrl || "dino.jpg.png"; document.getElementById('resView').innerHTML = `<img src="${imgUrl}" style="max-width:100%;max-height:360px;border-radius:12px;">`; document.getElementById('dlBtn').href = imgUrl; ac('resModal'); const g = document.getElementById('galGrid'); if (ilkGal) { g.innerHTML = ''; ilkGal = false; } g.innerHTML = `<div class="show-item"><img src="${imgUrl}"><p style="font-size:12px;padding:8px;">${p.substring(0,25) || 'Görsel'}</p></div>` + g.innerHTML; }
-    function yasalAc(t) { document.getElementById('legTitle').innerText = t; ac('legalModal'); }
+    let fUrl = "", ilk = true;
+    function ac(i) { document.getElementById(i).style.display = 'flex'; }
+    function kapat(i) { document.getElementById(i).style.display = 'none'; }
+    function ana() { ['lMod','rMod'].forEach(kapat); mod('text'); window.scrollTo({top:0,behavior:'smooth'}); }
+    function eGiris() { const a = document.getElementById('adI').value.trim(); if(!a) return; kapat('lMod'); document.getElementById('lBtn').style.display='none'; document.getElementById('uArea').style.display='flex'; document.getElementById('uName').innerText="👋 " + a; }
+    function mod(m) { document.getElementById('c1').classList.remove('active'); document.getElementById('c2').classList.remove('active'); if(m==='img'){ document.getElementById('c2').classList.add('active'); document.getElementById('up').style.display='block'; document.getElementById('mTitle').innerText="🖼️ Fotoğrafı Videoya Dönüştür"; } else { document.getElementById('c1').classList.add('active'); document.getElementById('up').style.display='none'; document.getElementById('mTitle').innerText="✍️ Metinden Video / Görsel Üretimi"; } }
+    function fSec(i) { if(i.files && i.files[0]){ document.getElementById('fAd').innerText=i.files[0].name; fUrl=URL.createObjectURL(i.files[0]); } }
+    function stil(e) { document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on')); e.classList.add('on'); }
+    function ornek(t) { mod('text'); document.getElementById('pInp').value=t; document.getElementById('pInp').scrollIntoView({behavior:'smooth'}); }
+    function proje() { const s=document.getElementById('cInp').value.trim(), o=document.getElementById('aiOut'); if(!s) return; o.style.display='block'; o.innerHTML=`<b>✨ Sahne Hazır:</b> "${s}" <button class="btn-s" style="margin-left:8px;" onclick="ornek('${s}')">Stüdyoya Aktar</button>`; }
+    function dinle(id) { const SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR) return; const r=new SR(); r.lang='tr-TR'; r.onresult=(e)=>{ document.getElementById(id).value += ' ' + e.results[0][0].transcript; }; r.start(); }
+    function uret() { const p=document.getElementById('pInp').value.trim(); if(!p && !fUrl){ alert("Metin yazın veya fotoğraf seçin!"); return; } const u=fUrl||"dino.jpg.png"; document.getElementById('rView').innerHTML=`<img src="${u}" style="max-width:100%;max-height:340px;border-radius:12px;">`; document.getElementById('dl').href=u; ac('rMod'); const g=document.getElementById('gal'); if(ilk){ g.innerHTML=''; ilk=false; } g.innerHTML=`<div class="card"><img src="${u}"><div style="padding:10px;font-size:13px;">${p.substring(0,25)||'Eser'}</div></div>`+g.innerHTML; }
 </script>
 </body>
 </html>
