@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="KadirAI Stüdyo — Türkiye'nin Yapay Zeka Sohbet, 4K Görsel, 10 Saniyelik Video ve Türkçe Seslendirme Merkezi.">
+    <meta name="keywords" content="yapay zeka video, ai görsel üretme, kadirai stüdyo, metinden video, yapay zeka sohbet">
     <title>KADİR AI STÜDYO — Yapay Zeka Sohbet, Video, Görsel & Ses Merkezi</title>
     <script>
         (function(){
@@ -13,25 +15,30 @@
     </script>
     <style>
         :root { --bg: #03050c; --panel: rgba(15, 23, 42, 0.88); --card: #0f172a; --txt: #f8fafc; --muted: #94a3b8; --brd: rgba(148, 163, 184, 0.22); --inp: #050811; }
-        body.light { --bg: #f1f5f9; --panel: rgba(255, 255, 255, 0.92); --card: #ffffff; --txt: #0f172a; --muted: #475569; --brd: #cbd5e1; --inp: #f8fafc; }
+        body.light { --bg: #f1f5f9; --panel: rgba(255, 255, 255, 0.94); --card: #ffffff; --txt: #0f172a; --muted: #475569; --brd: #cbd5e1; --inp: #f8fafc; }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
         body { background: var(--bg); color: var(--txt); overflow-x: hidden; transition: 0.3s; }
-        .bg-glow { position: fixed; inset: 0; background: radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.2), transparent 45%), radial-gradient(circle at 85% 75%, rgba(236, 72, 153, 0.16), transparent 45%); pointer-events: none; z-index: -1; }
+        .bg-glow { position: fixed; inset: 0; background: radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.22), transparent 45%), radial-gradient(circle at 85% 75%, rgba(236, 72, 153, 0.18), transparent 45%); pointer-events: none; z-index: -1; }
         .nav { background: var(--panel); backdrop-filter: blur(16px); border-bottom: 1px solid var(--brd); padding: 12px 4%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; flex-wrap: wrap; gap: 8px; }
         .logo { font-size: 22px; font-weight: 900; background: linear-gradient(90deg, #38bdf8, #c084fc, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         .quota-bar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: 12px; }
-        .q-badge { background: rgba(30, 41, 59, 0.85); border: 1px solid #475569; padding: 4px 10px; border-radius: 99px; color: #f8fafc; }
+        .q-badge { background: rgba(30, 41, 59, 0.9); border: 1px solid #475569; padding: 4px 10px; border-radius: 99px; color: #f8fafc; }
         .btn { background: linear-gradient(135deg, #6366f1, #ec4899); border: none; color: #fff; padding: 9px 16px; border-radius: 12px; cursor: pointer; font-weight: 700; text-decoration: none; display: inline-block; text-align: center; font-size: 13px; }
         .btn-s { background: rgba(30, 41, 59, 0.85); border: 1px solid #38bdf8; color: #38bdf8; padding: 7px 12px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 12px; }
+        .btn-ad { background: linear-gradient(135deg, #f59e0b, #ea580c); border: none; color: #fff; padding: 9px 16px; border-radius: 12px; cursor: pointer; font-weight: 700; font-size: 13px; }
         .btn-bank { background: transparent; border: 1px solid #10b981; color: #10b981; padding: 8px 14px; border-radius: 12px; cursor: pointer; font-weight: 700; width: 100%; margin-top: 8px; }
         .layout { display: flex; max-width: 1320px; margin: 0 auto; }
-        .sidebar { width: 260px; background: var(--panel); border-right: 1px solid var(--brd); padding: 18px; min-height: calc(100vh - 60px); flex-shrink: 0; transition: 0.3s; }
+        .sidebar { width: 260px; background: var(--panel); border-right: 1px solid var(--brd); padding: 18px; min-height: calc(100vh - 60px); flex-shrink: 0; }
         .sidebar.hide { display: none; }
         .side-item { padding: 9px 12px; border-radius: 10px; cursor: pointer; font-size: 13px; margin-bottom: 6px; border: 1px solid transparent; color: var(--txt); }
         .side-item:hover { background: rgba(99, 102, 241, 0.15); border-color: #6366f1; }
         .wrap { flex: 1; padding: 20px; max-width: 1060px; margin: 0 auto; }
+        .hero { position: relative; border-radius: 24px; overflow: hidden; border: 1px solid #a855f7; padding: 36px 22px; text-align: center; margin-bottom: 22px; background: rgba(15, 23, 42, 0.72); }
+        .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.25; z-index: -1; animation: camZoom 16s infinite alternate ease-in-out; }
+        .trust-bar { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; font-size: 12px; }
+        .trust-pill { background: rgba(9, 13, 24, 0.8); border: 1px solid rgba(192, 132, 252, 0.4); padding: 5px 12px; border-radius: 99px; color: #e2e8f0; }
         .panel { background: var(--panel); backdrop-filter: blur(12px); border: 1px solid var(--brd); border-radius: 22px; padding: 22px; margin-bottom: 22px; }
-        .chat-box { height: 260px; overflow-y: auto; background: var(--inp); border: 1px solid var(--brd); border-radius: 14px; padding: 14px; margin: 12px 0; display: flex; flex-direction: column; gap: 10px; }
+        .chat-box { height: 240px; overflow-y: auto; background: var(--inp); border: 1px solid var(--brd); border-radius: 14px; padding: 14px; margin: 12px 0; display: flex; flex-direction: column; gap: 10px; }
         .msg-u { align-self: flex-end; background: #312e81; color: #fff; padding: 10px 14px; border-radius: 14px 14px 2px 14px; max-width: 80%; font-size: 14px; }
         .msg-a { align-self: flex-start; background: var(--card); border: 1px solid var(--brd); padding: 12px 14px; border-radius: 14px 14px 14px 2px; max-width: 88%; font-size: 14px; }
         .code-card { background: #020617; border: 1px solid #38bdf8; border-radius: 10px; padding: 10px; margin-top: 8px; font-family: monospace; font-size: 12px; color: #7dd3fc; overflow-x: auto; }
@@ -47,8 +54,9 @@
         .chip.on { background: linear-gradient(135deg, #4f46e5, #db2777); border-color: #f472b6; font-weight: 700; }
         .p-card { background: var(--card); border: 1px solid #6366f1; padding: 22px; border-radius: 20px; text-align: left; }
         .price { font-size: 28px; font-weight: 900; color: #f472b6; margin: 8px 0 12px; }
+        .ad-slot { background: rgba(9, 13, 24, 0.9); border: 1px dashed #f59e0b; border-radius: 14px; padding: 14px; text-align: center; margin: 12px 0; color: #fcd34d; font-size: 13px; }
         .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); justify-content: center; align-items: center; z-index: 250; padding: 16px; }
-        .m-box { background: #0f172a; color: #fff; border: 1px solid #a855f7; border-radius: 20px; padding: 22px; width: 100%; max-width: 450px; text-align: center; }
+        .m-box { background: #0f172a; color: #fff; border: 1px solid #a855f7; border-radius: 20px; padding: 22px; width: 100%; max-width: 460px; text-align: center; }
         .m-box input { width: 100%; padding: 10px; margin: 7px 0; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #fff; }
         .iban-row { background: #090d16; border: 1px solid #334155; padding: 9px 12px; border-radius: 10px; margin: 7px 0; display: flex; justify-content: space-between; align-items: center; text-align: left; font-size: 13px; }
         .vid-anim { animation: camZoom 10s ease-in-out infinite alternate; }
@@ -60,16 +68,15 @@
 </head>
 <body>
 <div class="bg-glow"></div>
-
 <nav class="nav">
     <div style="display:flex; gap:10px; align-items:center;">
         <button class="btn-s" onclick="document.getElementById('side').classList.toggle('hide')">☰</button>
         <div class="logo">⚡ KADİR AI STÜDYO</div>
     </div>
     <div class="quota-bar">
-        <span class="q-badge">💬 <span data-t="q_chat">Sohbet</span>: <b id="qChat" style="color:#38bdf8;">10/10</b></span>
-        <span class="q-badge">🖼️ <span data-t="q_img">Resim</span>: <b id="qImg" style="color:#c084fc;">1/1</b></span>
-        <span class="q-badge">🎬 <span data-t="q_vid">Video (10sn)</span>: <b id="qVid" style="color:#f472b6;">1/1</b></span>
+        <span class="q-badge">💬 Sohbet: <b id="qChat" style="color:#38bdf8;">10/10</b></span>
+        <span class="q-badge">🖼️ Resim: <b id="qImg" style="color:#c084fc;">1/1</b></span>
+        <span class="q-badge">🎬 Video (10sn): <b id="qVid" style="color:#f472b6;">1/1</b></span>
     </div>
     <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
         <select id="langSel" onchange="dilDegis(this.value)" style="background:#1e293b;color:#fff;padding:6px 8px;border-radius:8px;border:1px solid #475569;font-size:12px;">
@@ -88,7 +95,8 @@
 
 <div class="layout">
     <aside class="sidebar" id="side">
-        <button class="btn" style="width:100%; margin-bottom:14px;" onclick="yeniSohbet()">+ Yeni Sohbet</button>
+        <button class="btn" style="width:100%; margin-bottom:12px;" onclick="yeniSohbet()">+ Yeni Sohbet</button>
+        <button class="btn-ad" style="width:100%; margin-bottom:14px;" onclick="odulReklamAc()">📺 30 Sn Reklam İzle (+1 Hak)</button>
         <p style="font-size:11px; color:var(--muted); font-weight:bold; margin-bottom:8px;">HAZIR ŞABLONLAR</p>
         <div class="side-item" onclick="hazirSor('Bana etkileyici bir YouTube shorts video senaryosu yaz')">🎬 YouTube Senaryosu</div>
         <div class="side-item" onclick="hazirSor('Bana modern bir web sitesi HTML kodu üret')">💻 Web Sitesi Kodu Üret</div>
@@ -102,6 +110,18 @@
     </aside>
 
     <div class="wrap">
+        <div class="hero">
+            <img src="dino.jpg.png" class="hero-bg" alt="Sinema Sahnesi">
+            <h1>Hayalindeki Sahneleri Saniyeler İçinde Sinemaya Dönüştür</h1>
+            <p style="color:#cbd5e1; margin-top:8px;">Sesli yapay zeka sohbeti, 4K görsel ve 10 saniyelik video stüdyosu tek merkezde.</p>
+            <div class="trust-bar">
+                <span class="trust-pill">⚡ 4K Ultra HD Motor</span>
+                <span class="trust-pill">🔒 256-Bit SSL & 3D Secure</span>
+                <span class="trust-pill">🇹🇷 Yerli Yapay Zeka Stüdyosu</span>
+                <span class="trust-pill">🎁 Ücretsiz Deneme & Ödüllü Reklam</span>
+            </div>
+        </div>
+
         <div class="panel">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                 <h3 data-t="ai_head">🤖 KadirAI Asistan — Sesli & Görselli Araştırma, Senaryo & Kod</h3>
@@ -163,39 +183,37 @@
                 <button class="btn" onclick="metinSeslendir()">🔊 Seslendir</button>
             </div>
         </div>
-
         <div class="panel">
-            <h3>🌟 Örnek Stüdyo Sahneleri & Hazır Komutlar</h3>
-            <div class="grid" style="margin-top:14px; margin-bottom:0;">
-                <div class="card" onclick="ornek('Sisli dağ şehri üzerinde süzülen teleferik kabinleri, sinematik çekim')">
+            <h3>🌟 Örnek Sahneler</h3>
+            <div class="grid" style="margin-top:12px;">
+                <div class="card" onclick="ornek('Sisli dağ şehri teleferik, 8k')">
                     <img src="download.jpg" alt="Teleferik">
-                    <div style="padding:12px;"><b>🚠 Sisli Şehir & Teleferik</b></div>
+                    <div style="padding:10px;"><b>🚠 Sisli Teleferik</b></div>
                 </div>
-                <div class="card" onclick="ornek('Yoğun sis altında yalnız ağaç ve yürüyen adam, sinema karesi')">
-                    <img src="pexels-thehumantra-13516216.jpg" alt="Sisli Sokak">
-                    <div style="padding:12px;"><b>🌫️ Dramatik Sisli Sokak</b></div>
+                <div class="card" onclick="ornek('Sisli sokakta yürüyen adam')">
+                    <img src="pexels-thehumantra-13516216.jpg" alt="Sokak">
+                    <div style="padding:10px;"><b>🌫️ Sisli Sokak</b></div>
                 </div>
             </div>
         </div>
 
         <div class="panel">
-            <h3>🖼️ Ürettiklerim (Kişisel Galerim)</h3>
-            <div class="grid" id="gal" style="margin-top:14px; margin-bottom:0;"><p style="color:var(--muted); font-size:13px;">Henüz üretim yapılmadı.</p></div>
+            <h3>🖼️ Galerim</h3>
+            <div class="grid" id="gal"><p style="color:var(--muted);">Henüz üretim yok.</p></div>
         </div>
 
         <div class="panel" id="pkg" style="text-align:center;">
-            <h2 style="margin-bottom:8px;">Profesyonel Stüdyo Paketleri</h2>
-            <p style="color:var(--muted); font-size:13px; margin-bottom:18px;">Ücretsiz deneme haklarınız dolduğunda sınırsız erişim için paket seçin.</p>
-            <div class="grid" style="margin-bottom:0;">
-                <div class="p-card"><h3>Günlük Paket</h3><div class="price">99 ₺ / gün</div><p style="font-size:13px;color:var(--muted);margin-bottom:14px;">✔ Sınırsız Araştırma Sohbeti<br>✔ 15 Video (10 Sn) + 40 Görsel</p><a href="https://shopier.com" target="_blank" class="btn" style="width:100%">💳 Kartla Satın Al (3D Secure)</a><button class="btn-bank" onclick="havaleAc('KadirAI Günlük Paket (99 TL)', '99 ₺')">🏦 Havale / EFT (IBAN) ile Öde</button></div>
-                <div class="p-card" style="border-color:#ec4899;"><h3>Aylık Pro</h3><div class="price">499 ₺ / ay</div><p style="font-size:13px;color:var(--muted);margin-bottom:14px;">✔ Sınırsız Araştırma & Kod Üretici<br>✔ 180 Video + Sınırsız Görsel</p><a href="https://shopier.com" target="_blank" class="btn" style="width:100%">💳 Kartla Satın Al (3D Secure)</a><button class="btn-bank" onclick="havaleAc('KadirAI Aylık Pro (499 TL)', '499 ₺')">🏦 Havale / EFT (IBAN) ile Öde</button></div>
-                <div class="p-card"><h3>Yıllık Ajans</h3><div class="price">3.990 ₺ / yıl</div><p style="font-size:13px;color:var(--muted);margin-bottom:14px;">✔ Sınırsız Tüm Yapay Zeka Araçları<br>✔ 4K Video + Ticari Lisans</p><a href="https://shopier.com" target="_blank" class="btn" style="width:100%">💳 Kartla Satın Al (3D Secure)</a><button class="btn-bank" onclick="havaleAc('KadirAI Yıllık Ajans (3.990 TL)', '3.990 ₺')">🏦 Havale / EFT (IBAN) ile Öde</button></div>
+            <h2>Stüdyo Paketleri</h2>
+            <p style="color:var(--muted);margin-bottom:14px;">Reklam beklemeden sınırsız erişim için paket seçin.</p>
+            <div class="grid">
+                <div class="p-card"><h3>Günlük</h3><div class="price">49 ₺</div><button class="btn" style="width:100%" onclick="git('54754168')">💳 Kartla Al</button><button class="btn-bank" onclick="havale('Günlük (49 TL)')">🏦 IBAN Öde</button></div>
+                <div class="p-card"><h3>Aylık Pro</h3><div class="price">499 ₺</div><button class="btn" style="width:100%" onclick="git('54754225')">💳 Kartla Al</button><button class="btn-bank" onclick="havale('Aylık (499 TL)')">🏦 IBAN Öde</button></div>
+                <div class="p-card"><h3>Yıllık Ajans</h3><div class="price">3.990 ₺</div><button class="btn" style="width:100%" onclick="git('54754257')">💳 Kartla Al</button><button class="btn-bank" onclick="havale('Yıllık (3.990 TL)')">🏦 IBAN Öde</button></div>
             </div>
         </div>
     </div>
 </div>
-
-<a href="https://wa.me" target="_blank" class="wa-float">💬 Canlı Destek / Dekont</a>
+<a href="#" onclick="waAc();return false;" class="wa-float">💬 Canlı Destek / Dekont</a>
 
 <footer>
     <p><b>⚡ KADİR AI STÜDYO</b> — Osmangazi / Bursa, Türkiye | 256-Bit SSL & 3D Secure</p>
@@ -204,8 +222,8 @@
 
 <div class="modal" id="lMod"><div class="m-box"><div style="display:flex;justify-content:space-between;margin-bottom:12px;"><button class="btn-s" onclick="kapat('lMod')">← Geri</button><b>Üye Girişi</b><span></span></div><button class="btn" style="width:100%;background:#fff;color:#111;margin-bottom:10px;" onclick="gGiris()">🔵 Google (Gmail) ile Devam Et</button><input type="text" id="adI" placeholder="Adınız Soyadınız"><button class="btn" style="width:100%;margin-top:8px;" onclick="eGiris()">Giriş Yap</button></div></div>
 <div class="modal" id="rMod"><div class="m-box" style="max-width:560px;"><div style="display:flex;justify-content:space-between;margin-bottom:10px;"><button class="btn-s" onclick="kapat('rMod')">← Geri</button><b id="rHead">🎉 Üretim Hazır</b><span></span></div><div id="rView" style="margin:12px 0; overflow:hidden; border-radius:12px;"></div><a id="dl" href="#" target="_blank" download="KadirAI" class="btn">⬇️ İndir</a></div></div>
-<div class="modal" id="hMod"><div class="m-box"><div style="display:flex;justify-content:space-between;margin-bottom:12px;"><button class="btn-s" onclick="kapat('hMod')">← Geri</button><b>🏦 Havale / EFT Bilgileri</b><span></span></div><p id="hTutar" style="color:#f472b6;font-weight:bold;font-size:18px;margin-bottom:8px;"></p><div class="iban-row"><div><small style="color:#94a3b8;">Banka</small><br><b>Garanti BBVA</b></div></div><div class="iban-row"><div><small style="color:#94a3b8;">Alıcı Adı Soyadı</small><br><b>Murat Şahin</b></div><button class="btn-s" onclick="kopyala('Murat Şahin', this)">Kopyala</button></div><div class="iban-row"><div><small style="color:#94a3b8;">IBAN Numarası</small><br><b>TR70 0006 2000 0450 0006 8358 93</b></div><button class="btn-s" onclick="kopyala('TR700006200004500006835893', this)">Kopyala</button></div><div class="iban-row"><div><small style="color:#94a3b8;">Havale Açıklaması (Zorunlu)</small><br><b id="aciklamaTxt" style="color:#38bdf8;"></b></div><button class="btn-s" onclick="kopyala(document.getElementById('aciklamaTxt').innerText, this)">Kopyala</button></div></div></div>
-
+<div class="modal" id="hMod"><div class="m-box"><div style="display:flex;justify-content:space-between;margin-bottom:12px;"><button class="btn-s" onclick="kapat('hMod')">← Geri</button><b>🏦 Havale / EFT Bilgileri</b><span></span></div><p id="hTutar" style="color:#f472b6;font-weight:bold;font-size:16px;margin-bottom:6px;"></p><p style="color:#fca5a5;font-size:11px;margin-bottom:8px;">⚠️ Alıcı adına Murat Şahin ve açıklamaya sipariş kodunu mutlaka yazınız.</p><div class="iban-row"><div><small style="color:#94a3b8;">Banka</small><br><b>Garanti BBVA</b></div></div><div class="iban-row"><div><small style="color:#94a3b8;">Alıcı Adı Soyadı</small><br><b>Murat Şahin</b></div><button class="btn-s" onclick="kopyala('Murat Şahin', this)">Kopyala</button></div><div class="iban-row"><div><small style="color:#94a3b8;">IBAN Numarası</small><br><b>TR70 0006 2000 0450 0006 8358 93</b></div><button class="btn-s" onclick="kopyala('TR700006200004500006835893', this)">Kopyala</button></div><div class="iban-row"><div><small style="color:#94a3b8;">Sipariş Açıklaması (Zorunlu)</small><br><b id="aciklamaTxt" style="color:#38bdf8;"></b></div><button class="btn-s" onclick="kopyala(document.getElementById('aciklamaTxt').innerText, this)">Kopyala</button></div></div></div>
+<div class="modal" id="adMod"><div class="m-box"><div style="display:flex;justify-content:space-between;margin-bottom:10px;"><button class="btn-s" onclick="kapat('adMod')">← Geri</button><b>📺 Ödüllü Reklam İzle</b><span></span></div><div class="ad-slot" id="adAlani"><b>⭐ SPONSORLU REKLAM ALANI</b><br><small>Google AdSense / Adsterra Reklam Kodunuz Burada Görünür</small></div><p id="adSayac" style="font-size:18px;font-weight:bold;color:#f59e0b;margin:10px 0;">Kalan Süre: 30 sn</p><button class="btn" id="adOdulBtn" style="display:none;width:100%;" onclick="odulAl()">🎁 +1 Ücretsiz Üretim Hakkını Al</button></div></div>
 <script>
     let sb = null;
     function getSb() { if(!sb && window.supabase){ sb = window.supabase.createClient("https:/" + "/iseujgtheywtwoqvelnl.supabase.co", "sb_publishable_KO09b5ARE9xql29A2cTBEg_LFcrAYDL"); sb.auth.onAuthStateChange((_e, s) => { if(s) goster(s.user); }); } return sb; }
@@ -224,18 +242,22 @@
         document.getElementById('qVid').innerText = localStorage.getItem('kai_vid') + "/1";
     }
 
-    let fUrl = "", chatFoto = "", ilk = true, stilEn = "cinematic movie scene, 8k", sesAcik = true;
+    let fUrl = "", chatFoto = "", ilk = true, stilEn = "cinematic movie scene, 8k", sesAcik = true, adTimer = null;
     function ac(i) { document.getElementById(i).style.display = 'flex'; }
-    function kapat(i) { document.getElementById(i).style.display = 'none'; }
-    function ana() { ['lMod','rMod','hMod'].forEach(kapat); mod('text'); window.scrollTo({top:0,behavior:'smooth'}); }
+    function kapat(i) { document.getElementById(i).style.display = 'none'; if(i==='adMod' && adTimer) clearInterval(adTimer); }
+    function ana() { ['lMod','rMod','hMod','adMod'].forEach(kapat); mod('text'); window.scrollTo({top:0,behavior:'smooth'}); }
     function temaDegis() { document.body.classList.toggle('light'); }
+    function git(id) { window.open("https:/" + "/https://shopier.com" + id, "_blank"); }
+    function waAc() { window.open("https:/" + "/wa.me/905448940912?text=" + encodeURIComponent("Merhaba KadirAI Stüdyo, paket ve dekont hakkında bilgi almak istiyorum."), "_blank"); }
+    function havale(paket) { const kod = "KAI-" + Math.floor(1000 + Math.random()*9000); document.getElementById('hTutar').innerText = paket; document.getElementById('aciklamaTxt').innerText = kod + " " + paket; ac('hMod'); }
+    function kopyala(metin, btn) { navigator.clipboard.writeText(metin); btn.innerText = "✓ Kopyalandı"; setTimeout(() => { btn.innerText = "Kopyala"; }, 1800); }
     function sesToggle() { sesAcik = !sesAcik; document.getElementById('ttsBtn').innerText = sesAcik ? "🔊 Sesli Yanıt: Açık" : "🔇 Sesli Yanıt: Kapalı"; if(!sesAcik) speechSynthesis.cancel(); }
     function konus(metin) { if(!sesAcik || !('speechSynthesis' in window)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(metin.replace(/<[^>]*>/g,'').substring(0,300)); u.lang = 'tr-TR'; speechSynthesis.speak(u); }
     function metinSeslendir() { const t = document.getElementById('ttsInp').value.trim(); if(!t) return; const u = new SpeechSynthesisUtterance(t); u.lang = 'tr-TR'; speechSynthesis.speak(u); }
-    function davetEt() { navigator.clipboard.writeText(window.location.href); let h = parseInt(localStorage.getItem('kai_img')||'0'); localStorage.setItem('kai_img', (h+1).toString()); hakGuncelle(); alert("Davet linkiniz kopyalandı! Hediyeniz olarak +1 Ücretsiz AI Görsel Hakkı hesabınıza tanımlandı."); }
-    function dilDegis(d) { const t = { tr:{ai_head:"🤖 KadirAI Asistan — Sesli & Görselli Araştırma, Senaryo & Kod"}, en:{ai_head:"🤖 KadirAI Assistant — Voice & Vision Research, Script & Code"}, ar:{ai_head:"🤖 مساعد KadirAI — البحث الصوتي والمرئي والبرمجة"}, ru:{ai_head:"🤖 Помощник KadirAI — Голосовой поиск, сценарии и код"} }; document.querySelector('[data-t="ai_head"]').innerText = t[d].ai_head; }
-    function havaleAc(paket, tutar) { document.getElementById('hTutar').innerText = paket + " — " + tutar; document.getElementById('aciklamaTxt').innerText = paket; ac('hMod'); }
-    function kopyala(metin, btn) { navigator.clipboard.writeText(metin); btn.innerText = "✓ Kopyalandı"; setTimeout(() => { btn.innerText = "Kopyala"; }, 1800); }
+    function davetEt() { navigator.clipboard.writeText(window.location.href); let h = parseInt(localStorage.getItem('kai_img')||'0'); localStorage.setItem('kai_img', (h+1).toString()); hakGuncelle(); alert("Davet linkiniz kopyalandı! Hediyeniz olarak +1 Ücretsiz AI Görsel Hakkı tanımlandı."); }
+    function dilDegis(d) { const t = { tr:"🤖 KadirAI Asistan — Sesli & Görselli Araştırma, Senaryo & Kod", en:"🤖 KadirAI Assistant — Voice & Vision Research, Script & Code", ar:"🤖 مساعد KadirAI — البحث الصوتي والمرئي والبرمجة", ru:"🤖 Помощник KadirAI — Голосовой поиск, сценарии и код" }; document.querySelector('[data-t="ai_head"]').innerText = t[d]; }
+    function odulReklamAc() { ac('adMod'); document.getElementById('adOdulBtn').style.display='none'; let sn = 30; document.getElementById('adSayac').innerText = "Kalan Süre: " + sn + " sn"; if(adTimer) clearInterval(adTimer); adTimer = setInterval(() => { sn--; document.getElementById('adSayac').innerText = "Kalan Süre: " + sn + " sn"; if(sn <= 0) { clearInterval(adTimer); document.getElementById('adSayac').innerText = "✅ Süre Tamamlandı!"; document.getElementById('adOdulBtn').style.display='block'; } }, 1000); }
+    function odulAl() { kapat('adMod'); let h = parseInt(localStorage.getItem('kai_img')||'0'); localStorage.setItem('kai_img', (h+1).toString()); hakGuncelle(); alert("🎉 Tebrikler! +1 Ücretsiz Üretim Hakkı hesabınıza eklendi."); }
     function eGiris() { const a = document.getElementById('adI').value.trim(); if(!a) return; kapat('lMod'); document.getElementById('lBtn').style.display='none'; document.getElementById('uArea').style.display='flex'; document.getElementById('uName').innerText="👋 " + a; }
     function mod(m) { document.getElementById('c1').classList.remove('active'); document.getElementById('c2').classList.remove('active'); if(m==='img'){ document.getElementById('c2').classList.add('active'); document.getElementById('up').style.display='block'; document.getElementById('turSel').value='video'; } else { document.getElementById('c1').classList.add('active'); document.getElementById('up').style.display='none'; document.getElementById('turSel').value='resim'; } }
     function fSec(i) { if(i.files && i.files[0]){ document.getElementById('fAd').innerText=i.files[0].name; fUrl=URL.createObjectURL(i.files[0]); } }
@@ -271,11 +293,11 @@
         if(!p && !fUrl) { alert("Sahne tarifi yazın veya fotoğraf seçin!"); return; }
         if(tur === 'resim') {
             let h = parseInt(localStorage.getItem('kai_img') || '0');
-            if(h <= 0) { alert("Ücretsiz AI görsel hakkınız doldu!"); document.getElementById('pkg').scrollIntoView({behavior:'smooth'}); return; }
+            if(h <= 0) { alert("Ücretsiz AI görsel hakkınız doldu! 30 sn reklam izleyerek +1 hak kazanabilir veya paket alabilirsiniz."); document.getElementById('pkg').scrollIntoView({behavior:'smooth'}); return; }
             localStorage.setItem('kai_img', (h-1).toString());
         } else {
             let h = parseInt(localStorage.getItem('kai_vid') || '0');
-            if(h <= 0) { alert("Ücretsiz 10 saniyelik video hakkınız doldu!"); document.getElementById('pkg').scrollIntoView({behavior:'smooth'}); return; }
+            if(h <= 0) { alert("Ücretsiz 10 saniyelik video hakkınız doldu! 30 sn reklam izleyerek +1 hak kazanabilir veya paket alabilirsiniz."); document.getElementById('pkg').scrollIntoView({behavior:'smooth'}); return; }
             localStorage.setItem('kai_vid', (h-1).toString());
         }
         hakGuncelle();
@@ -289,4 +311,3 @@
 </script>
 </body>
 </html>
-
