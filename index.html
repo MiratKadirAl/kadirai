@@ -4,7 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KADİR AI STÜDYO — Yapay Zeka Video & Görsel Merkezi</title>
-    <script src="https://jsdelivr.net"></script>
+    <script>
+        var s = document.createElement('script');
+        s.src = "https://" + "https://unpkg.com";
+        document.head.appendChild(s);
+    </script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
         body { background: radial-gradient(circle at top, #1e1b4b 0%, #050811 65%); color: #ffffff; line-height: 1.6; }
@@ -165,15 +169,21 @@
 <div class="modal" id="legalModal"><div class="modal-box"><div style="display:flex;justify-content:space-between;margin-bottom:10px;"><button class="btn-back" onclick="kapat('legalModal')">← Geri</button><b id="legTitle"></b><span></span></div><p style="font-size:13px;color:#cbd5e1;text-align:left;">6698 sayılı KVKK ve Mesafeli Satış Yönetmeliği kapsamında bilgileriniz şifrelenerek korunmakta olup dijital hizmet teslimatları anında yapılmaktadır. Kullanılmayan paketlerde 14 gün içinde iade hakkınız saklıdır.</p></div></div>
 
 <script>
-    const sb = window.supabase.createClient("https://" + "iseujgtheywtwoqvelnl.supabase.co", "sb_publishable_KO09b5ARE9xql29A2cTBEg_LFcrAYDL");
-    sb.auth.getSession().then(({data}) => { if(data.session) kullaniciGoster(data.session.user); });
-    sb.auth.onAuthStateChange((_e, session) => { if(session) kullaniciGoster(session.user); });
-    function googleGiris() { sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.href } }); }
+    let sb = null;
+    function getSb() {
+        if (!sb && window.supabase) {
+            sb = window.supabase.createClient("https://" + "iseujgtheywtwoqvelnl.supabase.co", "sb_publishable_KO09b5ARE9xql29A2cTBEg_LFcrAYDL");
+            sb.auth.onAuthStateChange((_e, session) => { if(session) kullaniciGoster(session.user); });
+        }
+        return sb;
+    }
+    window.addEventListener('load', () => { const c = getSb(); if(c) c.auth.getSession().then(({data}) => { if(data.session) kullaniciGoster(data.session.user); }); });
+    function googleGiris() { const c = getSb(); if(c) c.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.href } }); else alert("Bağlantı hazırlanıyor, 2 saniye sonra tekrar basın."); }
     function kullaniciGoster(u) { kapat('loginModal'); document.getElementById('loginBtn').style.display='none'; document.getElementById('userArea').style.display='flex'; document.getElementById('userName').innerText="👋 " + (u.user_metadata.full_name || u.email); }
-    async function cikisYap() { await sb.auth.signOut(); document.getElementById('userArea').style.display='none'; document.getElementById('loginBtn').style.display='inline-block'; }
+    async function cikisYap() { const c = getSb(); if(c) await c.auth.signOut(); document.getElementById('userArea').style.display='none'; document.getElementById('loginBtn').style.display='inline-block'; }
 
     let stilEn = "cinematic movie scene, 8k", fotoUrl = "", aktifMic = null, ilkGal = true;
-    function ode(id) { window.open("https://" + "https://shopier.com" + id, "_blank"); }
+    function ode(id) { window.open(["https:/", "https://shopier.com", id].join("/"), "_blank"); }
     function ac(id) { document.getElementById(id).style.display = 'flex'; }
     function kapat(id) { document.getElementById(id).style.display = 'none'; }
     function anaEkran() { ['loginModal','resModal','legalModal'].forEach(kapat); mod('text'); window.scrollTo({top:0,behavior:'smooth'}); }
