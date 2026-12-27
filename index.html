@@ -14,7 +14,7 @@
         .btn-login { background: linear-gradient(135deg, #0284c7, #2563eb); border: none; color: white; padding: 9px 18px; border-radius: 10px; cursor: pointer; font-weight: 700; }
         .btn-logout { background: #991b1b; border: 1px solid #ef4444; color: #fecaca; padding: 7px 14px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 13px; }
         .btn-pkg { background: linear-gradient(135deg, #ec4899, #8b5cf6); color: white; padding: 9px 22px; border: none; border-radius: 10px; cursor: pointer; font-weight: 800; }
-        .btn { background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899); color: white; padding: 11px 22px; border: none; border-radius: 10px; cursor: pointer; font-weight: bold; }
+        .btn { background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899); color: white; padding: 11px 22px; border: none; border-radius: 10px; cursor: pointer; font-weight: bold; text-decoration: none; display: inline-block; text-align: center; }
         .mic-btn { background: #1e293b; border: 2px solid #38bdf8; color: #38bdf8; width: 42px; height: 42px; border-radius: 50%; cursor: pointer; font-size: 18px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .mic-btn.recording { background: #dc2626; color: white; }
         .container { max-width: 1050px; margin: 24px auto 50px; padding: 0 18px; }
@@ -50,7 +50,7 @@
         .modal-box { background: #0f172a; border: 2px solid #a855f7; border-radius: 18px; padding: 24px; width: 100%; max-width: 440px; text-align: center; }
         .modal-box input { width: 100%; padding: 11px; margin: 7px 0; border-radius: 8px; border: 1px solid #475569; background: #1e293b; color: white; }
         .soc-btn { width: 100%; padding: 11px; border-radius: 10px; border: none; font-weight: bold; font-size: 14px; cursor: pointer; margin-bottom: 9px; }
-        footer { background: #03050a; padding: 30px 4%; text-align: center; border-top: 1px solid #1e293b; font-size: 13px; color: #94a3b8; }
+        footer { background: #03050a; padding: 35px 4%; text-align: center; border-top: 1px solid #1e293b; font-size: 13px; color: #94a3b8; }
         footer span { color: #38bdf8; cursor: pointer; margin: 0 8px; text-decoration: underline; }
     </style>
 </head>
@@ -137,31 +137,38 @@
         <div class="gallery-grid" id="galGrid"><p style="color:#64748b; font-size:14px;">Henüz üretim yapılmadı. Ürettiğiniz eserler burada birikir.</p></div>
     </div>
 </div>
-
 <section class="pricing" id="paketler">
     <h2>Abonelik Paketleri</h2>
     <div class="cards">
-        <div class="p-card"><h3>Günlük Paket</h3><div class="price">99 ₺ / gün</div><p style="font-size:13px;color:#cbd5e1;margin-bottom:16px;">✔ 15 Video + 40 Görsel Hakkı</p><button class="btn" style="width:100%" onclick="odemeAc('Günlük Paket - 99 ₺')">Satın Al</button></div>
-        <div class="p-card"><h3>Aylık Pro</h3><div class="price">499 ₺ / ay</div><p style="font-size:13px;color:#cbd5e1;margin-bottom:16px;">✔ 180 Video + Sınırsız Görsel</p><button class="btn" style="width:100%" onclick="odemeAc('Aylık Pro - 499 ₺')">Satın Al</button></div>
-        <div class="p-card"><h3>Yıllık Ajans</h3><div class="price">3.990 ₺ / yıl</div><p style="font-size:13px;color:#cbd5e1;margin-bottom:16px;">✔ Sınırsız 4K Video & Görsel</p><button class="btn" style="width:100%" onclick="odemeAc('Yıllık Ajans - 3.990 ₺')">Satın Al</button></div>
+        <div class="p-card"><h3>Günlük Paket</h3><div class="price">99 ₺ / gün</div><p style="font-size:13px;color:#cbd5e1;margin-bottom:16px;">✔ 15 Video + 40 Görsel Hakkı</p><button class="btn" style="width:100%" onclick="ode('54754168')">🔒 Satın Al (3D Secure)</button></div>
+        <div class="p-card"><h3>Aylık Pro</h3><div class="price">499 ₺ / ay</div><p style="font-size:13px;color:#cbd5e1;margin-bottom:16px;">✔ 180 Video + Sınırsız Görsel</p><button class="btn" style="width:100%" onclick="ode('54754225')">🔒 Satın Al (3D Secure)</button></div>
+        <div class="p-card"><h3>Yıllık Ajans</h3><div class="price">3.990 ₺ / yıl</div><p style="font-size:13px;color:#cbd5e1;margin-bottom:16px;">✔ Sınırsız 4K Video & Görsel</p><button class="btn" style="width:100%" onclick="ode('54754257')">🔒 Satın Al (3D Secure)</button></div>
     </div>
 </section>
 
+<div class="studio-box" style="max-width:1050px; margin:30px auto;">
+    <h3 style="margin-bottom:14px;">❓ Sıkça Sorulan Sorular (SSS)</h3>
+    <details style="background:#090d16; padding:12px; border-radius:10px; margin-bottom:8px; border:1px solid #334155;"><summary style="cursor:pointer; font-weight:bold; color:#38bdf8;">Ürettiğim görsel ve videoları ticari olarak kullanabilir miyim?</summary><p style="font-size:13px; color:#cbd5e1; margin-top:8px;">Evet, tüm içeriklerin ticari hakları size aittir; sosyal medya ve reklamlarda kullanabilirsiniz.</p></details>
+    <details style="background:#090d16; padding:12px; border-radius:10px; border:1px solid #334155;"><summary style="cursor:pointer; font-weight:bold; color:#38bdf8;">Ödeme yaptıktan sonra paketim ne zaman aktif olur?</summary><p style="font-size:13px; color:#cbd5e1; margin-top:8px;">3D Secure ödemeniz onaylandığı anda dijital haklarınız aktif edilir.</p></details>
+</div>
+
 <footer>
-    <p>© 2026 KadirAI Stüdyo — Tüm Hakları Saklıdır.</p>
-    <p style="margin-top:8px;"><span onclick="yasalAc('KVKK')">KVKK</span> | <span onclick="yasalAc('Mesafeli Satış')">Mesafeli Satış</span> | <span onclick="yasalAc('İade Koşulları')">İade Koşulları</span></p>
+    <p style="font-size:15px; font-weight:bold; color:#fff;">⚡ KADİR AI STÜDYO — Türkiye'nin Yapay Zeka Video & Görsel Merkezi</p>
+    <p style="margin-top:6px;">📍 Merkez: Osmangazi / Bursa, Türkiye | 💳 256-Bit SSL & 3D Secure Güvenli Ödeme</p>
+    <p style="margin-top:10px;"><span onclick="yasalAc('KVKK Aydınlatma Metni')">KVKK</span> | <span onclick="yasalAc('Mesafeli Satış Sözleşmesi')">Mesafeli Satış Sözleşmesi</span> | <span onclick="yasalAc('İptal ve İade Koşulları')">İptal & İade Koşulları</span></p>
+    <p style="margin-top:10px; font-size:12px;">© 2026 KadirAI Stüdyo — Tüm Hakları Saklıdır.</p>
 </footer>
 
 <div class="modal" id="loginModal"><div class="modal-box"><div style="display:flex;justify-content:space-between;margin-bottom:12px;"><button class="btn-back" onclick="kapat('loginModal')">← Geri</button><b>Üye Girişi</b><span></span></div><button class="soc-btn" style="background:#fff;color:#111;" onclick="formGoster('Google')">🔵 Google (Gmail) ile Devam Et</button><button class="soc-btn" style="background:#1877f2;color:#fff;" onclick="formGoster('Facebook')">📘 Facebook ile Devam Et</button><button class="soc-btn" style="background:#10b981;color:#fff;" onclick="formGoster('Telefon')">📱 Telefon (SMS) ile Gir</button><div id="authForm" style="display:none;margin-top:12px;"><p id="formBaslik" style="color:#38bdf8;font-weight:bold;"></p><input type="text" id="adInp" placeholder="Adınız Soyadınız"><input type="text" id="hesapInp" placeholder="E-posta / Telefon"><input type="password" placeholder="Şifreniz"><button class="btn" style="width:100%;margin-top:8px;" onclick="girisTamam()">Giriş Yap</button></div></div></div>
-<div class="modal" id="payModal"><div class="modal-box"><div style="display:flex;justify-content:space-between;margin-bottom:12px;"><button class="btn-back" onclick="kapat('payModal')">← Geri</button><b id="payTitle">Ödeme</b><span></span></div><input type="text" placeholder="Ad Soyad / Firma"><input type="text" placeholder="Kart No (16 Hane)"><button class="btn" style="width:100%" onclick="alert('3D Secure ekranına geçiliyor...');kapat('payModal');">🔒 Güvenli Öde</button></div></div>
-<div class="modal" id="resModal"><div class="modal-box" style="max-width:600px;"><div style="display:flex;justify-content:space-between;margin-bottom:10px;"><button class="btn-back" onclick="kapat('resModal')">← Geri</button><b>🎉 Üretim Hazır</b><span></span></div><div id="resView" style="margin:12px 0;"></div><a id="dlBtn" href="#" target="_blank" download="KadirAI" class="btn" style="text-decoration:none;display:inline-block;">⬇️ İndir</a></div></div>
-<div class="modal" id="legalModal"><div class="modal-box"><div style="display:flex;justify-content:space-between;margin-bottom:10px;"><button class="btn-back" onclick="kapat('legalModal')">← Geri</button><b id="legTitle"></b><span></span></div><p style="font-size:13px;color:#cbd5e1;">6698 sayılı KVKK ve Mesafeli Satış Yönetmeliği kapsamında bilgileriniz güvendedir.</p></div></div>
+<div class="modal" id="resModal"><div class="modal-box" style="max-width:600px;"><div style="display:flex;justify-content:space-between;margin-bottom:10px;"><button class="btn-back" onclick="kapat('resModal')">← Geri</button><b>🎉 Üretim Hazır</b><span></span></div><div id="resView" style="margin:12px 0;"></div><a id="dlBtn" href="#" target="_blank" download="KadirAI" class="btn">⬇️ İndir</a></div></div>
+<div class="modal" id="legalModal"><div class="modal-box"><div style="display:flex;justify-content:space-between;margin-bottom:10px;"><button class="btn-back" onclick="kapat('legalModal')">← Geri</button><b id="legTitle"></b><span></span></div><p style="font-size:13px;color:#cbd5e1;text-align:left;">6698 sayılı KVKK ve Mesafeli Satış Yönetmeliği kapsamında bilgileriniz şifrelenerek korunmakta olup dijital hizmet teslimatları anında yapılmaktadır. Kullanılmayan paketlerde 14 gün içinde iade hakkınız saklıdır.</p></div></div>
 
 <script>
     let stilEn = "cinematic movie scene, 8k", fotoUrl = "", aktifMic = null, ilkGal = true;
+    function ode(id) { window.open("https://" + "https://shopier.com" + id, "_blank"); }
     function ac(id) { document.getElementById(id).style.display = 'flex'; }
     function kapat(id) { document.getElementById(id).style.display = 'none'; }
-    function anaEkran() { ['loginModal','payModal','resModal','legalModal'].forEach(kapat); mod('text'); window.scrollTo({top:0,behavior:'smooth'}); }
+    function anaEkran() { ['loginModal','resModal','legalModal'].forEach(kapat); mod('text'); window.scrollTo({top:0,behavior:'smooth'}); }
     function ornekDoldur(m) { mod('text'); document.getElementById('pInp').value = m; document.getElementById('pInp').scrollIntoView({behavior:'smooth'}); }
     function formGoster(t) { document.getElementById('authForm').style.display = 'block'; document.getElementById('formBaslik').innerText = t + " Bilgilerinizi Girin"; }
     function girisTamam() { const ad = document.getElementById('adInp').value.trim() || document.getElementById('hesapInp').value.trim(); if (!ad) return; kapat('loginModal'); document.getElementById('loginBtn').style.display = 'none'; document.getElementById('userArea').style.display = 'flex'; document.getElementById('userName').innerText = "👋 " + ad; }
@@ -172,7 +179,6 @@
     function fotoSec(i) { if (i.files && i.files[0]) { document.getElementById('fName').innerText = i.files[0].name; fotoUrl = URL.createObjectURL(i.files[0]); } }
     function stil(el) { document.querySelectorAll('.chip').forEach(c => c.classList.remove('selected')); el.classList.add('selected'); stilEn = el.getAttribute('data-en'); }
     function uret() { const p = document.getElementById('pInp').value.trim(); if (!p && !fotoUrl) { alert("Metin yazın veya fotoğraf seçin!"); return; } const imgUrl = fotoUrl || "dino.jpg.png"; document.getElementById('resView').innerHTML = `<img src="${imgUrl}" style="max-width:100%;max-height:360px;border-radius:10px;">`; document.getElementById('dlBtn').href = imgUrl; ac('resModal'); const g = document.getElementById('galGrid'); if (ilkGal) { g.innerHTML = ''; ilkGal = false; } g.innerHTML = `<div class="gal-item"><img src="${imgUrl}"><p style="font-size:12px;padding:6px;">${p.substring(0,25) || 'Görsel'}</p></div>` + g.innerHTML; }
-    function odemeAc(p) { document.getElementById('payTitle').innerText = p; ac('payModal'); }
     function yasalAc(t) { document.getElementById('legTitle').innerText = t; ac('legalModal'); }
 </script>
 </body>
