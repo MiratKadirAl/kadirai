@@ -10,8 +10,10 @@
         body { background: radial-gradient(circle at top, #1e1b4b 0%, #050811 70%); color: #fff; }
         .nav { background: rgba(15, 23, 42, 0.9); border-bottom: 1px solid #334155; padding: 14px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 99; flex-wrap: wrap; gap: 10px; }
         .logo { font-size: 26px; font-weight: 900; background: linear-gradient(90deg, #38bdf8, #c084fc, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .btn { background: linear-gradient(135deg, #6366f1, #ec4899); border: none; color: #fff; padding: 10px 20px; border-radius: 12px; cursor: pointer; font-weight: 700; text-decoration: none; display: inline-block; }
+        .btn { background: linear-gradient(135deg, #6366f1, #ec4899); border: none; color: #fff; padding: 10px 20px; border-radius: 12px; cursor: pointer; font-weight: 700; text-decoration: none; display: inline-block; text-align: center; }
         .btn-s { background: #1e293b; border: 1px solid #38bdf8; color: #38bdf8; padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; }
+        .btn-bank { background: #0f172a; border: 1px solid #10b981; color: #34d399; padding: 9px 16px; border-radius: 12px; cursor: pointer; font-weight: 700; width: 100%; margin-top: 8px; }
+        .btn-bank:hover { background: rgba(16, 185, 129, 0.15); }
         .wrap { max-width: 1100px; margin: 24px auto; padding: 0 18px; }
         .hero { position: relative; border-radius: 24px; overflow: hidden; border: 1px solid #a855f7; padding: 40px 24px; text-align: center; margin-bottom: 24px; background: rgba(15, 23, 42, 0.75); }
         .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.25; z-index: -1; }
@@ -23,14 +25,15 @@
         .card img { width: 100%; height: 220px; object-fit: cover; display: block; }
         .box { background: rgba(15, 23, 42, 0.9); border: 1px solid #334155; border-radius: 20px; padding: 24px; margin-bottom: 24px; }
         textarea { width: 100%; height: 110px; background: #050811; border: 1px solid #475569; color: #fff; padding: 14px; border-radius: 12px; margin: 12px 0; font-size: 15px; resize: none; }
-        .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+        .chips { display: flex; gap: 8px; flex-wrap: wrap; }
         .chip { background: #1e293b; border: 1px solid #475569; padding: 6px 14px; border-radius: 20px; font-size: 13px; cursor: pointer; }
         .chip.on { background: linear-gradient(135deg, #4f46e5, #db2777); border-color: #f472b6; font-weight: 700; }
         .p-card { background: #0f172a; border: 1px solid #6366f1; padding: 26px; border-radius: 20px; text-align: left; }
         .price { font-size: 32px; font-weight: 900; color: #f472b6; margin: 10px 0 16px; }
         .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); justify-content: center; align-items: center; z-index: 200; padding: 16px; }
-        .m-box { background: #0f172a; border: 1px solid #a855f7; border-radius: 20px; padding: 24px; width: 100%; max-width: 420px; text-align: center; }
+        .m-box { background: #0f172a; border: 1px solid #a855f7; border-radius: 20px; padding: 24px; width: 100%; max-width: 440px; text-align: center; }
         .m-box input { width: 100%; padding: 11px; margin: 7px 0; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #fff; }
+        .iban-row { background: #090d16; border: 1px solid #334155; padding: 10px 12px; border-radius: 10px; margin: 8px 0; display: flex; justify-content: space-between; align-items: center; text-align: left; font-size: 13px; }
         footer { text-align: center; padding: 30px; border-top: 1px solid #1e293b; font-size: 13px; color: #94a3b8; }
     </style>
 </head>
@@ -55,7 +58,7 @@
         <p style="color:#cbd5e1; margin-top:8px;">Metinden sinematik videolar üretin, fotoğraflarınızı canlandırın.</p>
         <div class="bar">
             <input type="text" id="cInp" placeholder="Aklındaki video sahnesini yaz..." onkeypress="if(event.key==='Enter') proje()">
-            <button class="btn-s" onclick="dinle('cInp')">🎤</button>
+            <button class="btn-s" onclick="dinle('cInp')" title="Sesle Konuş">🎤</button>
             <button class="btn" onclick="proje()">Proje Üret</button>
         </div>
         <div id="aiOut" style="display:none; margin-top:12px; background:#090d16; padding:12px; border-radius:12px;"></div>
@@ -78,16 +81,16 @@
             <input type="file" id="fInp" style="display:none" accept="image/*" onchange="fSec(this)">
             <div id="fAd" style="color:#f472b6; font-weight:bold; margin-top:5px;"></div>
         </div>
-        <textarea id="pInp" placeholder="Sahneyi tarif et veya sağ alttaki mikrofona bas..."></textarea>
+        <textarea id="pInp" placeholder="Sahneyi tarif et veya mikrofona basıp konuş..."></textarea>
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-            <div class="chips" style="margin:0;">
+            <div class="chips">
                 <div class="chip on" onclick="stil(this)">🎬 Sinematik</div>
                 <div class="chip" onclick="stil(this)">📸 Gerçekçi</div>
                 <div class="chip" onclick="stil(this)">🎨 3D Animasyon</div>
                 <div class="chip" onclick="stil(this)">🌃 Siberpunk</div>
             </div>
-            <div style="display:flex; gap:8px;">
-                <button class="btn-s" onclick="dinle('pInp')">🎤 Sesle Yaz</button>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <button class="btn-s" style="border-radius:50%; width:40px; height:40px; padding:0;" onclick="dinle('pInp')" title="Sesle Konuş">🎤</button>
                 <button class="btn" onclick="uret()">✨ Üretimi Başlat</button>
             </div>
         </div>
@@ -115,9 +118,9 @@
     <div class="box" id="pkg" style="text-align:center;">
         <h2 style="margin-bottom:18px;">Profesyonel Stüdyo Paketleri</h2>
         <div class="grid" style="margin-bottom:0;">
-            <div class="p-card"><h3>Günlük Paket</h3><div class="price">99 ₺ / gün</div><p style="font-size:13px;color:#cbd5e1;margin-bottom:16px;">✔ 15 Video + 40 Görsel Hakkı</p><a href="https://shopier.com" target="_blank" class="btn" style="width:100%">🔒 Satın Al (3D Secure)</a></div>
-            <div class="p-card" style="border-color:#ec4899;"><h3>Aylık Pro</h3><div class="price">499 ₺ / ay</div><p style="font-size:13px;color:#cbd5e1;margin-bottom:16px;">✔ 180 Video + Sınırsız Görsel</p><a href="https://shopier.com" target="_blank" class="btn" style="width:100%">🔒 Satın Al (3D Secure)</a></div>
-            <div class="p-card"><h3>Yıllık Ajans</h3><div class="price">3.990 ₺ / yıl</div><p style="font-size:13px;color:#cbd5e1;margin-bottom:16px;">✔ Sınırsız 4K Video & Görsel</p><a href="https://shopier.com" target="_blank" class="btn" style="width:100%">🔒 Satın Al (3D Secure)</a></div>
+            <div class="p-card"><h3>Günlük Paket</h3><div class="price">99 ₺ / gün</div><p style="font-size:13px;color:#cbd5e1;margin-bottom:16px;">✔ 15 Video + 40 Görsel Hakkı</p><a href="https://shopier.com" target="_blank" class="btn" style="width:100%">💳 Kartla Satın Al (3D Secure)</a><button class="btn-bank" onclick="havaleAc('KadirAI Günlük Paket (99 TL)', '99 ₺')">🏦 Havale / EFT (IBAN) ile Öde</button></div>
+            <div class="p-card" style="border-color:#ec4899;"><h3>Aylık Pro</h3><div class="price">499 ₺ / ay</div><p style="font-size:13px;color:#cbd5e1;margin-bottom:16px;">✔ 180 Video + Sınırsız Görsel</p><a href="https://shopier.com" target="_blank" class="btn" style="width:100%">💳 Kartla Satın Al (3D Secure)</a><button class="btn-bank" onclick="havaleAc('KadirAI Aylık Pro (499 TL)', '499 ₺')">🏦 Havale / EFT (IBAN) ile Öde</button></div>
+            <div class="p-card"><h3>Yıllık Ajans</h3><div class="price">3.990 ₺ / yıl</div><p style="font-size:13px;color:#cbd5e1;margin-bottom:16px;">✔ Sınırsız 4K Video & Görsel</p><a href="https://shopier.com" target="_blank" class="btn" style="width:100%">💳 Kartla Satın Al (3D Secure)</a><button class="btn-bank" onclick="havaleAc('KadirAI Yıllık Ajans (3.990 TL)', '3.990 ₺')">🏦 Havale / EFT (IBAN) ile Öde</button></div>
         </div>
     </div>
 </div>
@@ -128,6 +131,7 @@
 
 <div class="modal" id="lMod"><div class="m-box"><div style="display:flex;justify-content:space-between;margin-bottom:12px;"><button class="btn-s" onclick="kapat('lMod')">← Geri</button><b>Üye Girişi</b><span></span></div><button class="btn" style="width:100%;background:#fff;color:#111;margin-bottom:10px;" onclick="gGiris()">🔵 Google (Gmail) ile Devam Et</button><input type="text" id="adI" placeholder="Adınız Soyadınız"><button class="btn" style="width:100%;margin-top:8px;" onclick="eGiris()">Giriş Yap</button></div></div>
 <div class="modal" id="rMod"><div class="m-box" style="max-width:560px;"><div style="display:flex;justify-content:space-between;margin-bottom:10px;"><button class="btn-s" onclick="kapat('rMod')">← Geri</button><b>🎉 Üretim Hazır</b><span></span></div><div id="rView" style="margin:12px 0;"></div><a id="dl" href="#" download="KadirAI" class="btn">⬇️ İndir</a></div></div>
+<div class="modal" id="hMod"><div class="m-box"><div style="display:flex;justify-content:space-between;margin-bottom:12px;"><button class="btn-s" onclick="kapat('hMod')">← Geri</button><b>🏦 Havale / EFT Bilgileri</b><span></span></div><p id="hTutar" style="color:#f472b6;font-weight:bold;font-size:18px;margin-bottom:8px;"></p><div class="iban-row"><div><small style="color:#94a3b8;">Banka</small><br><b>Garanti BBVA</b></div></div><div class="iban-row"><div><small style="color:#94a3b8;">Alıcı Adı Soyadı</small><br><b id="aliciTxt">Murat Şahin</b></div><button class="btn-s" onclick="kopyala('Murat Şahin', this)">Kopyala</button></div><div class="iban-row"><div><small style="color:#94a3b8;">IBAN Numarası</small><br><b>TR70 0006 2000 0450 0006 8358 93</b></div><button class="btn-s" onclick="kopyala('TR700006200004500006835893', this)">Kopyala</button></div><div class="iban-row"><div><small style="color:#94a3b8;">Havale Açıklaması (Zorunlu)</small><br><b id="aciklamaTxt" style="color:#38bdf8;"></b></div><button class="btn-s" onclick="kopyala(document.getElementById('aciklamaTxt').innerText, this)">Kopyala</button></div><p style="font-size:12px;color:#94a3b8;margin-top:10px;">Transfer sonrası açıklama kodunuzla birlikte paketiniz otomatik tanımlanır.</p></div></div>
 
 <script>
     const sb = window.supabase ? window.supabase.createClient("https://supabase.co", "sb_publishable_KO09b5ARE9xql29A2cTBEg_LFcrAYDL") : null;
@@ -142,7 +146,9 @@
     let fUrl = "", ilk = true;
     function ac(i) { document.getElementById(i).style.display = 'flex'; }
     function kapat(i) { document.getElementById(i).style.display = 'none'; }
-    function ana() { ['lMod','rMod'].forEach(kapat); mod('text'); window.scrollTo({top:0,behavior:'smooth'}); }
+    function ana() { ['lMod','rMod','hMod'].forEach(kapat); mod('text'); window.scrollTo({top:0,behavior:'smooth'}); }
+    function havaleAc(paket, tutar) { document.getElementById('hTutar').innerText = paket + " — " + tutar; document.getElementById('aciklamaTxt').innerText = paket; ac('hMod'); }
+    function kopyala(metin, btn) { navigator.clipboard.writeText(metin); btn.innerText = "✓ Kopyalandı"; setTimeout(() => { btn.innerText = "Kopyala"; }, 1800); }
     function eGiris() { const a = document.getElementById('adI').value.trim(); if(!a) return; kapat('lMod'); document.getElementById('lBtn').style.display='none'; document.getElementById('uArea').style.display='flex'; document.getElementById('uName').innerText="👋 " + a; }
     function mod(m) { document.getElementById('c1').classList.remove('active'); document.getElementById('c2').classList.remove('active'); if(m==='img'){ document.getElementById('c2').classList.add('active'); document.getElementById('up').style.display='block'; document.getElementById('mTitle').innerText="🖼️ Fotoğrafı Videoya Dönüştür"; } else { document.getElementById('c1').classList.add('active'); document.getElementById('up').style.display='none'; document.getElementById('mTitle').innerText="✍️ Metinden Video / Görsel Üretimi"; } }
     function fSec(i) { if(i.files && i.files[0]){ document.getElementById('fAd').innerText=i.files[0].name; fUrl=URL.createObjectURL(i.files[0]); } }
