@@ -35,10 +35,10 @@
         .chip.selected { background: linear-gradient(135deg, #2563eb, #db2777); border-color: #f472b6; font-weight: bold; }
         .controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: space-between; align-items: center; }
         select { background: #1e293b; color: white; padding: 10px 14px; border-radius: 10px; border: 1px solid #475569; font-size: 14px; }
-        .showcase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 16px; }
+        .showcase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 16px; }
         .show-card { border-radius: 16px; overflow: hidden; border: 1px solid #475569; background: #090d16; cursor: pointer; transition: 0.3s; }
         .show-card:hover { transform: scale(1.03); border-color: #38bdf8; }
-        .show-card img { width: 100%; height: 190px; object-fit: cover; display: block; }
+        .show-card img { width: 100%; height: 185px; object-fit: cover; display: block; }
         .show-info { padding: 12px; }
         .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-top: 16px; }
         .gal-item { background: #0f172a; border: 1px solid #334155; border-radius: 14px; overflow: hidden; text-align: center; padding-bottom: 10px; }
@@ -84,7 +84,7 @@
 
     <div class="two-grid">
         <div class="visual-card active" id="cText" onclick="mod('text')">
-            <img src="T-Rex_kaçan_insanları_kovalıyor_6551b0ac.png" alt="Şehirde Dinozor">
+            <img src="dino1.png" alt="Dinozor Sahnesi">
             <div class="card-txt"><h3>🎬 Metinden Video / Görsel</h3><p style="font-size:13px;color:#cbd5e1;">Dinozorlardan aksiyon sahnelerine kadar hayal ettiğin her şeyi sıfırdan oluştur</p></div>
         </div>
 
@@ -123,9 +123,13 @@
     <div class="studio-box">
         <h3>🌟 Bu Sitede Neler Üretebilirsiniz? (Fotoğrafa Tıkla & Hemen Dene)</h3>
         <div class="showcase-grid">
+            <div class="show-card" onclick="ornekDoldur('Ormanda insanları kovalayan dev dinozor, sinematik aksiyon sahnesi, 8K')">
+                <img src="dino1.png" alt="Orman Dinozoru">
+                <div class="show-info"><b>🦖 Orman Dinozor Takibi</b><p style="font-size:12px;color:#94a3b8;">Tıkla, sahneyi otomatik yazsın</p></div>
+            </div>
             <div class="show-card" onclick="ornekDoldur('New York sokaklarında insanları kovalayan dev T-Rex dinozor, sinematik film sahnesi, 8K')">
-                <img src="T-Rex_kaçan_insanları_kovalıyor_6551b0ac.png" alt="T-Rex">
-                <div class="show-info"><b>🦖 Şehirde Dinozor Kaosu</b><p style="font-size:12px;color:#94a3b8;">Tıkla, sahneyi otomatik yazsın</p></div>
+                <img src="dino2.png" alt="Şehir Dinozoru">
+                <div class="show-info"><b>🏙️ Şehirde T-Rex Kaosu</b><p style="font-size:12px;color:#94a3b8;">Tıkla, sahneyi otomatik yazsın</p></div>
             </div>
             <div class="show-card" onclick="ornekDoldur('Sisli dağ şehri üzerinde süzülen teleferik kabinleri, sinematik atmosferik çekim')">
                 <img src="download.jpg" alt="Teleferik">
@@ -177,7 +181,7 @@
     function mod(m) { document.getElementById('cText').classList.remove('active'); document.getElementById('cImg').classList.remove('active'); if (m === 'image') { document.getElementById('cImg').classList.add('active'); document.getElementById('upBox').style.display = 'block'; document.getElementById('modTitle').innerText = "🖼️ Fotoğrafı Videoya Dönüştür"; } else { document.getElementById('cText').classList.add('active'); document.getElementById('upBox').style.display = 'none'; document.getElementById('modTitle').innerText = "✍️ Metinden Video / Görsel Üretimi"; } }
     function fotoSec(i) { if (i.files && i.files[0]) { document.getElementById('fName').innerText = i.files[0].name; fotoUrl = URL.createObjectURL(i.files[0]); } }
     function stil(el) { document.querySelectorAll('.chip').forEach(c => c.classList.remove('selected')); el.classList.add('selected'); stilEn = el.getAttribute('data-en'); }
-    function uret() { const p = document.getElementById('pInp').value.trim(), r = document.getElementById('rSel').value; if (!p && !fotoUrl) { alert("Metin yazın veya fotoğraf seçin!"); return; } const imgUrl = fotoUrl || "T-Rex_kaçan_insanları_kovalıyor_6551b0ac.png"; document.getElementById('resView').innerHTML = `<img src="${imgUrl}" style="max-width:100%;max-height:360px;border-radius:10px;">`; document.getElementById('dlBtn').href = imgUrl; ac('resModal'); const g = document.getElementById('galGrid'); if (ilkGal) { g.innerHTML = ''; ilkGal = false; } g.innerHTML = `<div class="gal-item"><img src="${imgUrl}"><p style="font-size:12px;padding:6px;">${p.substring(0,25) || 'Görsel'}</p></div>` + g.innerHTML; }
+    function uret() { const p = document.getElementById('pInp').value.trim(), r = document.getElementById('rSel').value; if (!p && !fotoUrl) { alert("Metin yazın veya fotoğraf seçin!"); return; } const imgUrl = fotoUrl || "dino1.png"; document.getElementById('resView').innerHTML = `<img src="${imgUrl}" style="max-width:100%;max-height:360px;border-radius:10px;">`; document.getElementById('dlBtn').href = imgUrl; ac('resModal'); const g = document.getElementById('galGrid'); if (ilkGal) { g.innerHTML = ''; ilkGal = false; } g.innerHTML = `<div class="gal-item"><img src="${imgUrl}"><p style="font-size:12px;padding:6px;">${p.substring(0,25) || 'Görsel'}</p></div>` + g.innerHTML; }
     function odemeAc(p) { document.getElementById('payTitle').innerText = p; ac('payModal'); }
     function yasalAc(t) { document.getElementById('legTitle').innerText = t; ac('legalModal'); }
 </script>
