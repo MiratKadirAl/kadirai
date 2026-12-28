@@ -1125,5 +1125,68 @@ setInterval(function(){
     }
 }, 500);
 </script>
+<style>
+  @media (min-width: 900px) {
+    /* 1. ÜST HOŞ GELDİNİZ VE HEDİYELER ŞERİDİ ASLA TAŞMASIN */
+    #kadirHosgeldinSerit {
+      left: 0 !important;
+      right: 0 !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
+      padding: 6px 12px !important;
+      display: flex !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      gap: 10px !important;
+    }
+    .hg-sol-alan {
+      flex: 1 !important;
+      width: auto !important;
+      min-width: 0 !important;
+      padding: 0 6px !important;
+    }
+    .hg-harfler {
+      font-size: clamp(18px, 2.2vw, 30px) !important;
+      letter-spacing: 0.12em !important;
+      width: 100% !important;
+      display: flex !important;
+      justify-content: space-around !important;
+    }
+    .hg-sag-hediye {
+      width: 270px !important;
+      max-width: 270px !important;
+      flex-shrink: 0 !important;
+    }
+
+    /* 2. SOL STÜDYO DARALTILIP SOL KENARA TAM KİLİTLENSİN */
+    body > div:not(#chromeBar):not(#kadirUstSabitPanel):not(#kadirHosgeldinSerit):not(#sag2x2ReklamAlani):not(#ortaVipAraclar):not(#cMenuDrop),
+    .wrap, .container {
+      margin-left: 12px !important;
+      margin-right: auto !important;
+      width: calc(100vw - 565px) !important;
+      max-width: calc(100vw - 565px) !important;
+    }
+
+    /* 3. ORTADAKİ 3 VIP ARAÇ SOL STÜDYONUN SAĞINA, REKLAMLARIN HEMEN SOLUNA OTURSUN */
+    #ortaVipAraclar {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 8px !important;
+      position: fixed !important;
+      top: 184px !important;
+      left: auto !important;
+      right: 288px !important;
+      width: 250px !important;
+      z-index: 8999 !important;
+    }
+
+    /* 4. SAĞDAKİ 2x2 REKLAM KUTULARI EKRAN İÇİNDE TAM HİZALI DURSUN */
+    #sag2x2ReklamAlani {
+      width: 268px !important;
+      right: 10px !important;
+      top: 184px !important;
+    }
+  }
+</style>
 
 </html>
