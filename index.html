@@ -626,5 +626,30 @@
     pre, code, table { white-space: pre-wrap !important; word-break: break-word !important; max-width: 100% !important; }
   }
 </style>
+<style>
+  .yan-rek-kolon { display: none; }
+  @media (min-width: 1150px) {
+    .yan-rek-kolon { display: flex; flex-direction: column; gap: 12px; position: fixed; top: 52px; width: 155px; z-index: 9000; }
+    #solRekKolon { left: 10px; }
+    #sagRekKolon { right: 10px; }
+    .rek-slot { width: 155px; height: 250px; background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(99, 102, 241, 0.45); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #cbd5e1; font-size: 11px; padding: 8px; backdrop-filter: blur(6px); overflow: hidden; }
+    .rek-ver-btn { background: linear-gradient(135deg,#6366f1,#ec4899); color: #fff; border: none; border-radius: 8px; padding: 8px; font-size: 11px; font-weight: bold; cursor: pointer; text-align: center; }
+  }
+</style>
+<script>(function(s){s.dataset.zone='12585361',s.src='https://nap5k.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+<script>(function(s){s.dataset.zone='12585391',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+<script>
+(function(){
+    if(!document.getElementById('solRekKolon')) {
+        const sol = document.createElement('div'); sol.id = 'solRekKolon'; sol.className = 'yan-rek-kolon';
+        sol.innerHTML = `<div class="rek-slot">🌐<b style="color:#38bdf8;margin:4px 0;">Uluslararası Reklam #1</b><span>Ziyaretçi Diline Özel Otomatik Yayın</span></div><div class="rek-slot">🌐<b style="color:#34d399;margin:4px 0;">Uluslararası Reklam #2</b><span>Otomatik Gösterim Aktif</span></div>`;
+        document.body.appendChild(sol);
+
+        const sag = document.createElement('div'); sag.id = 'sagRekKolon'; sag.className = 'yan-rek-kolon';
+        sag.innerHTML = `<div class="rek-slot">🌐<b style="color:#f472b6;margin:4px 0;">Global Reklam #3</b><span>Otomatik Gösterim Aktif</span></div><div class="rek-slot">🌐<b style="color:#facc15;margin:4px 0;">Partner Alanı #4</b><span>Otomatik Gösterim Aktif</span></div><button class="rek-ver-btn" onclick="alert('📢 Sponsorluk & Reklam Alanı\\n\\nSitemizde reklam yayınlamak için sağ üst menüden bizimle iletişime geçebilirsiniz.')">📢 Buraya Reklam Verebilirsin</button>`;
+        document.body.appendChild(sag);
+    }
+})();
+</script>
 
 </html>
