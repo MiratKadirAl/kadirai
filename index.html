@@ -533,5 +533,88 @@
     if(yBtns.length > 1) yBtns[0].parentElement.style.display = 'none';
 })();
 </script>
+<script>
+(function(){
+    window.seciliOran = "width=1024&height=576";
+    const turSel = document.getElementById('turSel');
+    if(turSel && !document.getElementById('oranSel')) {
+        const d = document.createElement('div'); d.style.marginTop = "8px";
+        d.innerHTML = `<select id="oranSel" onchange="window.seciliOran=this.value" style="font-size:12px;"><option value="width=1024&height=576">🖥️ 16:9 Yatay (YouTube)</option><option value="width=576&height=1024">📱 9:16 Dikey (TikTok/Shorts)</option><option value="width=1024&height=1024">🖼️ 1:1 Kare (Instagram)</option></select>`;
+        turSel.parentNode.insertBefore(d, turSel.nextSibling);
+    }
+
+    const pInp = document.getElementById('pInp');
+    if(pInp && !document.getElementById('sihirliBtn')) {
+        const sb = document.createElement('button'); sb.id = 'sihirliBtn'; sb.className = 'btn-s';
+        sb.style.cssText = 'margin-top:6px;border-color:#a855f7;color:#e9d5ff;';
+        sb.innerText = '✨ Sihirli Sahne Zenginleştirici';
+        sb.onclick = () => {
+            if(!pInp.value.trim()) { alert("Önce sahnenizi kısaca yazın."); return; }
+            pInp.value = pInp.value.trim() + ", ultra gerçekçi sinematik kamera açısı, dramatik gölgeler, epik aksiyon atmosferi, 8k yüksek detay, fotorealistik";
+        };
+        pInp.parentNode.insertBefore(sb, pInp.nextSibling);
+    }
+
+    const sesBtn = Array.from(document.querySelectorAll('button')).find(b => b.innerText.includes('Sesli Yanıt'));
+    if(sesBtn && !document.getElementById('ytBtnInline')) {
+        const ytB = document.createElement('button'); ytB.id = 'ytBtnInline'; ytB.className = 'btn-s';
+        ytB.style.cssText = 'border-color:#ef4444;color:#fca5a5;margin-left:4px;';
+        ytB.innerText = '▶️ YouTube Başlık'; ytB.onclick = () => ytBaslikUret('YouTube');
+
+        const ttB = document.createElement('button'); ttB.id = 'ttBtnInline'; ttB.className = 'btn-s';
+        ttB.style.cssText = 'border-color:#38bdf8;color:#7dd3fc;margin-left:4px;';
+        ttB.innerText = '🎵 TikTok Başlık'; ttB.onclick = () => ytBaslikUret('TikTok / Reels');
+
+        sesBtn.parentNode.insertBefore(ttB, sesBtn.nextSibling);
+        sesBtn.parentNode.insertBefore(ytB, sesBtn.nextSibling);
+    }
+
+    window.ytBaslikUret = function(pl) {
+        const kalan = localStorage.getItem('kai_vip_sinirsiz') === 'EVET' ? 'Sınırsız' : (localStorage.getItem('kai_chat') || '10');
+        if(!confirm("⚠️ Dikkat: Bu işlem mevcut sohbet hakkınızdan 1 hak kullanacaktır.\n(Kalan hakkınız: " + kalan + ")\n\nDevam etmek istiyor musunuz?")) return;
+        const k = prompt(pl + " videonuzun konusu nedir?");
+        if(k && k.trim()){ document.getElementById('cInp').value = pl + " için şu konuda 5 viral başlık, kısa açıklama ve 10 hashtag yaz: " + k.trim(); sohbetEt(); }
+    };
+
+    const pkg = document.getElementById('pkg');
+    if(pkg && !document.getElementById('kadirSesStudyo')) {
+        const bugun = new Date().toLocaleDateString('tr-TR');
+        if(localStorage.getItem('kai_ses_tarih') !== bugun) { localStorage.setItem('kai_ses_tarih', bugun); localStorage.setItem('kai_ses_hak', '2'); }
+        const sesDiv = document.createElement('div');
+        sesDiv.id = 'kadirSesStudyo'; sesDiv.className = 'panel'; sesDiv.style.marginBottom = '14px';
+        sesDiv.innerHTML = `
+            <h3>🎙️ KadirAI Çok Dilli Ses Stüdyosu <small style="color:#38bdf8;">(Kalan Ücretsiz: <span id="sesHakTxt">${localStorage.getItem('kai_vip_sinirsiz')==='EVET'?'∞':localStorage.getItem('kai_ses_hak')}</span>/2)</small></h3>
+            <textarea id="ttsMetin" rows="3" placeholder="Seslendirmek istediğiniz metni yazın (Türkçe, İngilizce, Almanca, Fransızca, İspanyolca, Arapça)..."></textarea>
+            <div class="grid" style="margin-top:8px;">
+                <select id="ttsDil">
+                    <option value="tr-TR">🇹🇷 Türkçe</option><option value="en-US">🇺🇸 İngilizce (ABD)</option><option value="en-GB">🇬🇧 İngilizce (İngiltere)</option><option value="de-DE">🇩🇪 Almanca</option><option value="fr-FR">🇫🇷 Fransızca</option><option value="es-ES">🇪🇸 İspanyolca</option><option value="ar-SA">🇸🇦 Arapça</option>
+                </select>
+                <select id="ttsKarakter">
+                    <option value="1.0|1.0">👩 Doğal Kadın Spiker</option><option value="0.75|0.92">🧔 Derin Erkek Belgesel Sesi</option><option value="1.25|1.1">👧 Genç & Enerjik Kadın Sunucu</option><option value="0.65|0.85">🎬 Sinema Fragman Anlatıcısı</option><option value="1.15|1.05">📰 Hızlı Haber Bülteni Sesi</option><option value="0.9|0.95">📖 Sakin Masal & Hikaye Anlatıcısı</option>
+                </select>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+                <button class="btn" onclick="kadirSesOku()">▶️ Metni Seslendir</button>
+                <button class="btn-s" onclick="speechSynthesis.cancel()">⏹️ Durdur</button>
+            </div>`;
+        pkg.parentNode.insertBefore(sesDiv, pkg);
+    }
+
+    window.kadirSesOku = function() {
+        const txt = (document.getElementById('ttsMetin').value || '').trim();
+        if(!txt) { alert("Lütfen seslendirilecek metni yazın."); return; }
+        const vip = localStorage.getItem('kai_vip_sinirsiz') === 'EVET';
+        let hak = parseInt(localStorage.getItem('kai_ses_hak') || '2');
+        if(!vip && hak <= 0) { alert("⚠️ Günlük 2 ücretsiz seslendirme hakkınız doldu!"); return; }
+        if(!vip) { hak--; localStorage.setItem('kai_ses_hak', hak.toString()); document.getElementById('sesHakTxt').innerText = hak; }
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(txt);
+        u.lang = document.getElementById('ttsDil').value;
+        const ayar = document.getElementById('ttsKarakter').value.split('|');
+        u.pitch = parseFloat(ayar[0]); u.rate = parseFloat(ayar[1]);
+        speechSynthesis.speak(u);
+    };
+})();
+</script>
 
 </html>
