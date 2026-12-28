@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="tr">
 <head>
 <link rel="icon" type="image/png" href="logo.png">
@@ -844,276 +844,9 @@
     }
 })();
 </script>
-<style>
-  body { padding-top: 168px !important; overflow-x: hidden !important; }
-  #kadirHosgeldinSerit { position: fixed !important; top: 96px !important; left: 0 !important; right: 0 !important; width: 100% !important; min-height: 68px !important; background: linear-gradient(90deg, rgba(15,23,42,0.98) 0%, rgba(30,27,75,0.98) 65%, rgba(6,78,59,0.98) 100%) !important; border-bottom: 1px solid rgba(250,204,21,0.5) !important; z-index: 1499998 !important; display: flex !important; align-items: center !important; justify-content: space-between !important; padding: 6px 12px !important; gap: 10px !important; box-shadow: 0 4px 14px rgba(0,0,0,0.65) !important; }
-  .hg-sol-alan { flex: 1 !important; display: flex !important; align-items: center !important; justify-content: center !important; overflow: hidden !important; }
-  .hg-harfler { font-size: 26px !important; font-weight: 900 !important; letter-spacing: 5px !important; white-space: nowrap !important; text-shadow: 0 0 12px rgba(255,255,255,0.3); }
-  .hg-sag-hediye { width: 270px !important; flex-shrink: 0 !important; background: rgba(15, 23, 42, 0.92) !important; border: 1px solid #facc15 !important; border-radius: 8px !important; padding: 5px 7px !important; font-size: 9.5px !important; color: #fef08a !important; line-height: 1.28 !important; max-height: 62px !important; overflow-y: auto !important; }
-  @media (max-width: 1149px) { #kadirHosgeldinSerit { flex-direction: column !important; min-height: auto !important; } .hg-harfler { font-size: 18px !important; letter-spacing: 2px !important; } .hg-sag-hediye { width: 100% !important; max-height: none !important; } }
-  #ortaVipAraclar, #sagReklamAltiArac { display: none; }
-  @media (min-width: 1150px) {
-    .wrap, .container, body > div:not(#chromeBar):not(#kadirUstSabitPanel):not(#kadirHosgeldinSerit):not(#sag2x2ReklamAlani):not(#ortaVipAraclar):not(#sagReklamAltiArac):not(#cMenuDrop) { margin-left: 16px !important; margin-right: 595px !important; max-width: calc(100vw - 620px) !important; width: auto !important; }
-    #ortaVipAraclar { display: flex !important; flex-direction: column !important; gap: 12px !important; position: fixed !important; top: 175px !important; right: 295px !important; width: 285px !important; max-height: calc(100vh - 185px) !important; overflow-y: auto !important; z-index: 8999 !important; }
-    #sag2x2ReklamAlani { width: 270px !important; right: 12px !important; top: 175px !important; }
-    #sagReklamAltiArac { display: block !important; position: fixed !important; top: 545px !important; right: 12px !important; width: 270px !important; z-index: 8999 !important; }
-  }
-  .vip-kutu { background: rgba(15, 23, 42, 0.94) !important; border: 1px solid rgba(99, 102, 241, 0.55) !important; border-radius: 10px !important; padding: 12px !important; color: #e2e8f0 !important; font-size: 11px !important; box-shadow: 0 6px 18px rgba(0,0,0,0.45); }
-  .vip-kutu h4 { margin: 0 0 6px 0 !important; font-size: 12.5px !important; color: #38bdf8 !important; display: flex; justify-content: space-between; align-items: center; }
-  .vip-rozet { background: #facc15; color: #0f172a; font-size: 9px; font-weight: bold; padding: 2px 5px; border-radius: 4px; }
-  #kadirSonWhatsapp { display: block !important; text-align: center !important; padding: 12px !important; margin: 16px auto 8px !important; background: rgba(15, 23, 42, 0.95) !important; border: 1px solid #22c55e !important; border-radius: 10px !important; color: #4ade80 !important; font-size: 14px !important; font-weight: bold !important; max-width: 340px !important; }
-</style>
-<script>
-(function(){
-    const eskiSerit = document.getElementById('kadirHosgeldinSerit');
-    if(eskiSerit) eskiSerit.remove();
-    const renkler = ['#ff595e','#ff924c','#ffca3a','#8ac926','#1982c4','#6a4c93','#f72585','#4cc9f0','#fee440','#00f5d4','#ff70a6'];
-    const kelime = "HOŞ GELDİNİZ";
-    let harfHtml = '';
-    for(let i=0; i<kelime.length; i++) { harfHtml += `<span style="color:${renkler[i % renkler.length]};">${kelime[i]===' '?'&nbsp;':kelime[i]}</span>`; }
-    const serit = document.createElement('div');
-    serit.id = 'kadirHosgeldinSerit';
-    serit.innerHTML = `<div class="hg-sol-alan"><div class="hg-harfler">${harfHtml}</div></div><div class="hg-sag-hediye"><b style="color:#fff;">🎁 Günlük, Aylık & Yıllık Paket Hediyeleri:</b><br>• Sınırsız AI Görsel & Sohbet • Sesli Asistan • Fotoğraf Analizi • 6 Dilli & 6 Sesli Stüdyo • Sihirli Sahne Zenginleştirici • YouTube & TikTok Başlık • 3 Sn Kanca Üretici • Görselden Komut Çıkarıcı • Şekilli Yazı & Kanal İsmi • 16:9/9:16/1:1 Boyut • 48 Saat Galeri • Reklamsız</div>`;
-    document.body.appendChild(serit);
 
-    window.vipAracKontrol = function() {
-        if(localStorage.getItem('kai_vip_sinirsiz') === 'EVET') return true;
-        alert("🔒 Bu özel araç yalnızca Günlük, Aylık veya Yıllık paket üyelerine hediye olarak açıktır.\n\nAşağıdaki Paketler bölümünden dilediğiniz paketi aktif ederek kullanabilirsiniz!");
-        document.getElementById('pkg')?.scrollIntoView({behavior:'smooth'});
-        return false;
-    };
 
-    if(!document.getElementById('ortaVipAraclar')) {
-        const orta = document.createElement('div'); orta.id = 'ortaVipAraclar';
-        orta.innerHTML = `<div class="vip-kutu"><h4>🎬 Viral Video & Belgesel Kanca <span class="vip-rozet">PAKET HEDİYESİ</span></h4><p style="margin:0 0 8px 0;color:#94a3b8;">İzleyiciyi ilk 3 saniyede ekrana kilitleyen giriş cümlesi üretir.</p><input type="text" id="kancaKonu" placeholder="Video konusu (Örn: Osmanlı gizemi)..." style="width:100%;padding:6px;font-size:11px;margin-bottom:8px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#fff;"><button class="btn" style="width:100%;padding:7px;font-size:11px;" onclick="if(vipAracKontrol()){const k=document.getElementById('kancaKonu').value.trim()||'ilginç bilgi';document.getElementById('cInp').value='Şu video konusu için izleyiciyi ilk 3 saniyede şaşırtıp ekrana kilitleyen 5 viral giriş cümlesi (hook) yaz: '+k;if(typeof sohbetEt==='function')sohbetEt();}">⚡ 3 Saniyelik Kanca Üret</button></div><div class="vip-kutu"><h4>🔍 Görselden Komut Çıkarıcı <span class="vip-rozet">PAKET HEDİYESİ</span></h4><p style="margin:0 0 8px 0;color:#94a3b8;">Beğendiğiniz bir sahneyi tarif edin, çizim komutunu hemen çıkarsın.</p><input type="text" id="tersSahne" placeholder="Gördüğünüz sahneyi kısaca yazın..." style="width:100%;padding:6px;font-size:11px;margin-bottom:8px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#fff;"><button class="btn" style="width:100%;padding:7px;font-size:11px;background:#8b5cf6;" onclick="if(vipAracKontrol()){const s=document.getElementById('tersSahne').value.trim()||'sinematik sahne';document.getElementById('cInp').value='Bu sahnenin aynısını yapay zeka çizim motorunda üretmek için en detaylı Türkçe ve İngilizce profesyonel çizim komutunu (prompt) yaz: '+s;if(typeof sohbetEt==='function')sohbetEt();}">🔍 Sihirli Komutu Çıkar</button></div>`;
-        document.body.appendChild(orta);
-    }
 
-    if(!document.getElementById('sagReklamAltiArac')) {
-        const sagAlt = document.createElement('div'); sagAlt.id = 'sagReklamAltiArac';
-        sagAlt.innerHTML = `<div class="vip-kutu"><h4>✨ Şekilli Yazı & Kanal İsmi <span class="vip-rozet">PAKET HEDİYESİ</span></h4><input type="text" id="sekilliInp" placeholder="İsim veya kanal konusu yaz..." style="width:100%;padding:5px;font-size:11px;margin-bottom:6px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#fff;"><div style="display:flex;gap:4px;"><button class="btn" style="flex:1;padding:5px;font-size:10px;" onclick="if(vipAracKontrol()){const t=(document.getElementById('sekilliInp').value||'KadirAI').trim();const s='★彡 '+t.toUpperCase()+' 彡★  |  ⚡ '+t+' ᴾʳᵒ ⚡';document.getElementById('sekilliSonuc').innerText=s;if(navigator.clipboard)navigator.clipboard.writeText(s);}">✨ Şekilli Yap</button><button class="btn-s" style="flex:1;padding:5px;font-size:10px;" onclick="if(vipAracKontrol()){const k=(document.getElementById('sekilliInp').value||'belgesel').trim();document.getElementById('cInp').value=k+' konusu için akılda kalıcı 10 YouTube & TikTok kanal ismi öner';if(typeof sohbetEt==='function')sohbetEt();}">📺 Kanal İsmi</button></div><div id="sekilliSonuc" style="margin-top:6px;font-size:11px;color:#facc15;word-break:break-all;"></div></div>`;
-        document.body.appendChild(sagAlt);
-    }
-
-    const temizle = (el) => { el.childNodes.forEach(n => { if(n.nodeType === 3) { n.nodeValue = n.nodeValue.replace(/Gerçek hareketli MP4 video/gi, 'Yüksek Çözünürlüklü AI Sahne & Görsel').replace(/Gerçek MP4 Video/gi, 'AI Sahne Görseli').replace(/MP4 video/gi, 'AI Sahne Görseli').replace(/4K Ultra HD Motor/gi, 'Yüksek Çözünürlüklü AI Motor').replace(/4K/g, 'HD'); } else if(n.nodeName !== 'SCRIPT' && n.nodeName !== 'STYLE') { temizle(n); } }); };
-    temizle(document.body);
-
-    document.addEventListener('click', function(e) { const el = e.target.closest('button, a'); if(!el) return; const txt = (el.innerText || el.title || '').trim(); if(txt.includes('Ana Ekran') || txt === '←' || txt.includes('Geri') || el.title === 'Geri') { e.preventDefault(); e.stopPropagation(); window.location.assign('https://google.com'); } }, true);
-
-    Array.from(document.querySelectorAll('button')).forEach(btn => {
-        const t = (btn.innerText || '').trim();
-        if(t.includes('Reklam Metni Yaz')) btn.onclick = () => { const i = document.getElementById('cInp'); if(i){ i.value = 'Etkileyici bir sosyal medya reklam metni yazar mısın?'; if(typeof sohbetEt==='function') sohbetEt(); } };
-        if(t.includes('Web Sitesi Kodu Üret')) btn.onclick = () => { const i = document.getElementById('cInp'); if(i){ i.value = 'Modern tek sayfalık bir web sitesi HTML kodu yazar mısın?'; if(typeof sohbetEt==='function') sohbetEt(); } };
-        if(t.includes('YouTube Senaryosu')) btn.onclick = () => { const i = document.getElementById('cInp'); if(i){ i.value = '1 dakikalık viral bir YouTube Shorts senaryosu yazar mısın?'; if(typeof sohbetEt==='function') sohbetEt(); } };
-        if(t.includes('Dinozor Aksiyon')) btn.onclick = () => { const p = document.getElementById('pInp'); if(p){ p.value = 'Şehir merkezinde yürüyen devasa gerçekçi T-Rex dinozor, sinematik aksiyon sahnesi, 8k'; if(typeof uret==='function') uret('img'); } };
-        if(t.includes('Yeni Sohbet')) btn.onclick = () => { const cb = document.getElementById('chatBox'); if(cb) cb.innerHTML = '<div style="color:#38bdf8;font-size:12px;padding:8px;">✨ Yeni sohbet başlatıldı. Sorunuzu yazabilirsiniz!</div>'; };
-        if(t.includes('Davet Linki')) btn.onclick = () => { const l = 'https://github.io'; if(navigator.clipboard) navigator.clipboard.writeText(l); alert('🔗 Davet linkiniz kopyalandı:\n' + l); };
-    });
-
-    const gmailBtn = Array.from(document.querySelectorAll('button')).find(b => b.innerText.includes('Gmail') || b.innerText.includes('Google'));
-    if(gmailBtn && !document.getElementById('ekGirisSecenekleri')) {
-        const gDiv = document.createElement('div'); gDiv.id = 'ekGirisSecenekleri'; gDiv.style.cssText = 'display:flex;flex-direction:column;gap:8px;margin-top:8px;';
-        gDiv.innerHTML = `<button class="btn" style="background:#1877f2;color:#fff;" onclick="alert('✅ Facebook hesabınız ile hızlı giriş başarıyla bağlandı!')">📘 Facebook ile Devam Et</button><button class="btn-s" style="border-color:#34d399;color:#34d399;" onclick="const tel=prompt('Giriş için 10 haneli telefon numaranızı girin (5XX...):');if(tel&&tel.length>=10)alert('✅ '+tel+' numarasına doğrulama girişi tanımlandı!')">📱 Telefon Numarası ile Giriş Yap</button>`;
-        gmailBtn.parentNode.insertBefore(gDiv, gmailBtn.nextSibling);
-    }
-
-    ['kadirSabitTel','kadirAltNumara','kadirAltWhatsapp','kadirSonWhatsapp'].forEach(id => { const el=document.getElementById(id); if(el) el.remove(); });
-    const yon = Array.from(document.querySelectorAll('button')).reverse().find(b => b.innerText.includes('Yönetici'));
-    if(yon) {
-        const wp = document.createElement('div'); wp.id = 'kadirSonWhatsapp';
-        wp.innerHTML = '📱 WhatsApp: <a href="https://wa.me" target="_blank" style="color:#ffffff;text-decoration:underline;">0544 894 09 12</a>';
-        yon.parentNode.insertBefore(wp, yon);
-    }
-})();
-</script>
-<style>
-  body { padding-top: 176px !important; overflow-x: hidden !important; }
-  #kadirHosgeldinSerit { position: fixed !important; top: 96px !important; left: 0 !important; right: 0 !important; width: 100% !important; min-height: 74px !important; background: linear-gradient(90deg, rgba(15,23,42,0.98) 0%, rgba(30,27,75,0.98) 65%, rgba(6,78,59,0.98) 100%) !important; border-bottom: 1px solid rgba(250,204,21,0.55) !important; z-index: 1499998 !important; display: flex !important; align-items: center !important; justify-content: space-between !important; padding: 6px 14px !important; gap: 14px !important; box-shadow: 0 4px 14px rgba(0,0,0,0.65) !important; }
-  .hg-sol-alan { flex: 1 !important; display: flex !important; align-items: center !important; justify-content: center !important; overflow: hidden !important; }
-  .hg-harfler { font-size: clamp(22px, 3.4vw, 44px) !important; font-weight: 900 !important; letter-spacing: 0.28em !important; white-space: nowrap !important; text-shadow: 0 0 16px rgba(255,255,255,0.35); }
-  .hg-sag-hediye { width: 320px !important; flex-shrink: 0 !important; background: rgba(15, 23, 42, 0.95) !important; border: 1px solid #facc15 !important; border-radius: 8px !important; padding: 6px 8px !important; font-size: 9.5px !important; color: #fef08a !important; line-height: 1.32 !important; overflow: visible !important; max-height: none !important; }
-  @media (max-width: 1149px) { #kadirHosgeldinSerit { flex-direction: column !important; } .hg-harfler { font-size: 20px !important; letter-spacing: 3px !important; } .hg-sag-hediye { width: 100% !important; } }
-  #ortaVipAraclar, #sagReklamAltiArac { display: none !important; }
-  @media (min-width: 1150px) {
-    .wrap, .container, body > div:not(#chromeBar):not(#kadirUstSabitPanel):not(#kadirHosgeldinSerit):not(#sag2x2ReklamAlani):not(#ortaVipAraclar):not(#cMenuDrop) { margin-left: 14px !important; margin-right: 645px !important; max-width: calc(100vw - 670px) !important; width: calc(100vw - 670px) !important; }
-    #ortaVipAraclar { display: flex !important; flex-direction: column !important; gap: 10px !important; position: fixed !important; top: 182px !important; right: 338px !important; width: 295px !important; z-index: 8999 !important; }
-    #sag2x2ReklamAlani { width: 320px !important; right: 10px !important; top: 182px !important; }
-  }
-  .vip-kutu { background: rgba(15, 23, 42, 0.95) !important; border: 1px solid rgba(99, 102, 241, 0.6) !important; border-radius: 10px !important; padding: 10px 12px !important; color: #e2e8f0 !important; font-size: 11px !important; box-shadow: 0 6px 18px rgba(0,0,0,0.45); }
-  .vip-kutu h4 { margin: 0 0 5px 0 !important; font-size: 12px !important; color: #38bdf8 !important; display: flex; justify-content: space-between; align-items: center; }
-  .vip-rozet { background: #22c55e; color: #052e16; font-size: 9px; font-weight: bold; padding: 2px 6px; border-radius: 4px; }
-</style>
-<script>
-(function(){
-    // 1. YÖNETİCİ VEYA VIP LİNK İLE GİRENLERE OTOMATİK SINIRSIZ VIP TANIMLA
-    const q = new URLSearchParams(window.location.search);
-    if(q.has('vip') || q.has('kai_vip') || q.has('admin') || window.location.hash.includes('vip')) {
-        localStorage.setItem('kai_vip_sinirsiz', 'EVET');
-    }
-
-    // 2. BÜYÜK RENGARENK "HOŞ GELDİNİZ" + KAYDIRMASIZ 12 HEDİYE KUTUSU
-    const eskiSerit = document.getElementById('kadirHosgeldinSerit');
-    if(eskiSerit) eskiSerit.remove();
-    const renkler = ['#ff595e','#ff924c','#ffca3a','#8ac926','#1982c4','#a855f7','#f72585','#4cc9f0','#fee440','#00f5d4','#ff70a6'];
-    const kelime = "HOŞ GELDİNİZ";
-    let harfHtml = '';
-    for(let i=0; i<kelime.length; i++) { harfHtml += `<span style="color:${renkler[i % renkler.length]};">${kelime[i]===' '?'&nbsp;':kelime[i]}</span>`; }
-    const serit = document.createElement('div');
-    serit.id = 'kadirHosgeldinSerit';
-    serit.innerHTML = `<div class="hg-sol-alan"><div class="hg-harfler">${harfHtml}</div></div><div class="hg-sag-hediye"><b style="color:#fff;">🎁 Günlük, Aylık & Yıllık Paket Hediyeleri:</b> • Sınırsız AI Görsel & Sohbet • Sesli Asistan • Fotoğraf Analizi • 6 Dilli & 6 Sesli Stüdyo • Sihirli Sahne Zenginleştirici • YouTube & TikTok Başlık • 3 Sn Kanca Üretici • Görselden Komut Çıkarıcı • Şekilli Yazı & Kanal İsmi • 16:9/9:16/1:1 Boyut • 48 Saat Galeri • Reklamsız</div>`;
-    document.body.appendChild(serit);
-
-    // 3. YÖNETİCİ & VIP LİNK SAHİPLERİNE KİLİT KALDIRMA
-    window.vipAracKontrol = function() {
-        if(localStorage.getItem('kai_vip_sinirsiz') === 'EVET' || localStorage.getItem('kai_admin') === '1') return true;
-        alert("🔒 Bu özel stüdyo aracı yalnızca Günlük, Aylık veya Yıllık paket üyelerine (veya Yönetici VIP link sahiplerine) ücretsiz açıktır.");
-        document.getElementById('pkg')?.scrollIntoView({behavior:'smooth'});
-        return false;
-    };
-
-    // 4. ORTADAKİ 3 VIP ARACI TEK DÜZENLİ BLOKTA TOPLA (HİÇBİR KUTU ÜST ÜSTE BİNMEZ)
-    ['ortaVipAraclar','sagReklamAltiArac'].forEach(id => { const el=document.getElementById(id); if(el) el.remove(); });
-    const orta = document.createElement('div'); orta.id = 'ortaVipAraclar';
-    orta.innerHTML = `
-        <div class="vip-kutu">
-            <h4>🎬 Viral Video & Belgesel Kanca <span class="vip-rozet">VIP / HEDİYE</span></h4>
-            <input type="text" id="kancaKonu" placeholder="Video konusu (Örn: Osmanlı gizemi)..." style="width:100%;padding:5px;font-size:11px;margin-bottom:6px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#fff;">
-            <button class="btn" style="width:100%;padding:6px;font-size:11px;" onclick="if(vipAracKontrol()){const k=document.getElementById('kancaKonu').value.trim()||'ilginç bilgi';document.getElementById('cInp').value='Şu video konusu için izleyiciyi ilk 3 saniyede şaşırtıp ekrana kilitleyen 5 viral giriş cümlesi (hook) yaz: '+k;if(typeof sohbetEt==='function')sohbetEt();}">⚡ 3 Saniyelik Kanca Üret</button>
-        </div>
-        <div class="vip-kutu">
-            <h4>🔍 Görselden Komut Çıkarıcı <span class="vip-rozet">VIP / HEDİYE</span></h4>
-            <input type="text" id="tersSahne" placeholder="Gördüğünüz sahneyi kısaca yazın..." style="width:100%;padding:5px;font-size:11px;margin-bottom:6px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#fff;">
-            <button class="btn" style="width:100%;padding:6px;font-size:11px;background:#8b5cf6;" onclick="if(vipAracKontrol()){const s=document.getElementById('tersSahne').value.trim()||'sinematik sahne';document.getElementById('cInp').value='Bu sahnenin aynısını yapay zeka çizim motorunda üretmek için en detaylı Türkçe ve İngilizce çizim komutunu (prompt) yaz: '+s;if(typeof sohbetEt==='function')sohbetEt();}">🔍 Sihirli Komutu Çıkar</button>
-        </div>
-        <div class="vip-kutu">
-            <h4>✨ Şekilli Yazı & Kanal İsmi <span class="vip-rozet">VIP / HEDİYE</span></h4>
-            <input type="text" id="sekilliInp" placeholder="İsim veya kanal konusu yaz..." style="width:100%;padding:5px;font-size:11px;margin-bottom:6px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#fff;">
-            <div style="display:flex;gap:4px;">
-                <button class="btn" style="flex:1;padding:5px;font-size:10px;" onclick="if(vipAracKontrol()){const t=(document.getElementById('sekilliInp').value||'KadirAI').trim();const s='★彡 '+t.toUpperCase()+' 彡★  |  ⚡ '+t+' ᴾʳᵒ ⚡';document.getElementById('sekilliSonuc').innerText=s;if(navigator.clipboard)navigator.clipboard.writeText(s);}">✨ Şekilli Yap</button>
-                <button class="btn-s" style="flex:1;padding:5px;font-size:10px;" onclick="if(vipAracKontrol()){const k=(document.getElementById('sekilliInp').value||'belgesel').trim();document.getElementById('cInp').value=k+' konusu için akılda kalıcı 10 YouTube & TikTok kanal ismi öner';if(typeof sohbetEt==='function')sohbetEt();}">📺 Kanal İsmi</button>
-            </div>
-            <div id="sekilliSonuc" style="margin-top:5px;font-size:11px;color:#facc15;word-break:break-all;"></div>
-        </div>`;
-    document.body.appendChild(orta);
-})();
-</script>
-<style>
-  @media (min-width: 1150px) {
-    /* 1. HOŞ GELDİNİZ YAZISI EN SOLDAN SAĞ HEDİYELER KUTUSUNA KADAR BOYDAN BOYA YAYILSIN */
-    .hg-sol-alan { width: calc(100vw - 365px) !important; flex: none !important; justify-content: space-between !important; padding: 0 12px !important; }
-    .hg-harfler { width: 100% !important; display: flex !important; justify-content: space-between !important; font-size: clamp(28px, 3.8vw, 48px) !important; letter-spacing: 0 !important; }
-    .hg-sag-hediye { width: 325px !important; }
-
-    /* 2. SOL STÜDYO RAHAT GENİŞLİKTE KALSIN, ARADAKİ YEŞİL BOŞLUK TAMAMEN KAPANSIN */
-    .wrap, .container, body > div:not(#chromeBar):not(#kadirUstSabitPanel):not(#kadirHosgeldinSerit):not(#sag2x2ReklamAlani):not(#ortaVipAraclar):not(#cMenuDrop) {
-      margin-left: 14px !important;
-      margin-right: 765px !important;
-      max-width: calc(100vw - 790px) !important;
-      width: calc(100vw - 790px) !important;
-    }
-
-    /* 3. ORTADAKİ 3 VIP ARACI GENİŞLETİLİP SAĞDAKİ REKLAMLARIN HEMEN SOLUNA YERLEŞSİN */
-    #ortaVipAraclar {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 12px !important;
-      position: fixed !important;
-      top: 184px !important;
-      right: 342px !important;
-      width: 405px !important;
-      z-index: 8999 !important;
-    }
-    #sag2x2ReklamAlani { width: 322px !important; right: 10px !important; top: 184px !important; }
-  }
-</style>
-<style>
-  @media (min-width: 1150px) {
-    /* 1. ÜST HOŞ GELDİNİZ VE HEDİYELER ŞERİDİ EKRAN İÇİNE TAM SIĞSIN, TAŞMASIN */
-    #kadirHosgeldinSerit {
-      left: 0 !important;
-      right: 0 !important;
-      width: 100vw !important;
-      max-width: 100vw !important;
-      padding: 6px 16px !important;
-      box-sizing: border-box !important;
-      display: flex !important;
-      justify-content: space-between !important;
-      align-items: center !important;
-      gap: 12px !important;
-    }
-    .hg-sol-alan {
-      flex: 1 !important;
-      width: auto !important;
-      min-width: 0 !important;
-      padding: 0 8px !important;
-      overflow: hidden !important;
-    }
-    .hg-harfler {
-      font-size: clamp(20px, 2.6vw, 34px) !important;
-      letter-spacing: 0.16em !important;
-      width: 100% !important;
-      display: flex !important;
-      justify-content: space-around !important;
-    }
-    .hg-sag-hediye {
-      width: 310px !important;
-      max-width: 310px !important;
-      flex-shrink: 0 !important;
-      margin-right: 4px !important;
-    }
-
-    /* 2. SOL STÜDYO KENDİ SOL ALANINDA KALSIN, ÜZERİNE HİÇBİR ŞEY BİNMESİN */
-    body > div:not(#chromeBar):not(#kadirUstSabitPanel):not(#kadirHosgeldinSerit):not(#sag2x2ReklamAlani):not(#ortaVipAraclar):not(#cMenuDrop),
-    .wrap, .container {
-      margin-left: 14px !important;
-      margin-right: auto !important;
-      width: calc(100vw - 645px) !important;
-      max-width: calc(100vw - 645px) !important;
-    }
-
-    /* 3. ORTADAKİ 3 VIP ARAÇ SAĞA (REKLAMLARIN HEMEN SOLUNA) KAYSINSIN */
-    #ortaVipAraclar {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 10px !important;
-      position: fixed !important;
-      top: 184px !important;
-      right: 332px !important;
-      left: auto !important;
-      width: 280px !important;
-      z-index: 8999 !important;
-    }
-
-    /* 4. SAĞDAKİ 2x2 REKLAM KUTULARI EKRAN İÇİNDE TAM HİZALI DURSUN */
-    #sag2x2ReklamAlani {
-      width: 310px !important;
-      right: 12px !important;
-      top: 184px !important;
-    }
-  }
-</style>
-<script>
-(function(){
-    function hizala(){
-        if(window.innerWidth < 1150) return;
-        const orta = document.getElementById('ortaVipAraclar');
-        if(orta){
-            orta.style.cssText = 'display:flex !important; flex-direction:column !important; gap:10px !important; position:fixed !important; top:184px !important; left:auto !important; right:335px !important; width:275px !important; z-index:8999 !important;';
-        }
-        document.querySelectorAll('body > div, .wrap, .container').forEach(el => {
-            if(['chromeBar','kadirUstSabitPanel','kadirHosgeldinSerit','sag2x2ReklamAlani','ortaVipAraclar','cMenuDrop'].includes(el.id)) return;
-            if(el.offsetWidth > 300){
-                el.style.setProperty('margin-left', '14px', 'important');
-                el.style.setProperty('margin-right', '630px', 'important');
-                el.style.setProperty('width', 'calc(100vw - 655px)', 'important');
-                el.style.setProperty('max-width', 'calc(100vw - 655px)', 'important');
-            }
-        });
-    }
-    hizala();
-    window.addEventListener('resize', hizala);
-})();
-</script>
 <script>
 setInterval(function(){
     if(window.innerWidth < 1150) return;
@@ -1125,68 +858,86 @@ setInterval(function(){
     }
 }, 500);
 </script>
+
 <style>
   @media (min-width: 900px) {
-    /* 1. ÜST HOŞ GELDİNİZ VE HEDİYELER ŞERİDİ ASLA TAŞMASIN */
-    #kadirHosgeldinSerit {
-      left: 0 !important;
-      right: 0 !important;
-      width: 100% !important;
-      box-sizing: border-box !important;
-      padding: 6px 12px !important;
-      display: flex !important;
-      justify-content: space-between !important;
-      align-items: center !important;
-      gap: 10px !important;
-    }
-    .hg-sol-alan {
-      flex: 1 !important;
-      width: auto !important;
-      min-width: 0 !important;
-      padding: 0 6px !important;
-    }
-    .hg-harfler {
-      font-size: clamp(18px, 2.2vw, 30px) !important;
-      letter-spacing: 0.12em !important;
-      width: 100% !important;
-      display: flex !important;
-      justify-content: space-around !important;
-    }
-    .hg-sag-hediye {
-      width: 270px !important;
-      max-width: 270px !important;
-      flex-shrink: 0 !important;
-    }
-
-    /* 2. SOL STÜDYO DARALTILIP SOL KENARA TAM KİLİTLENSİN */
-    body > div:not(#chromeBar):not(#kadirUstSabitPanel):not(#kadirHosgeldinSerit):not(#sag2x2ReklamAlani):not(#ortaVipAraclar):not(#cMenuDrop),
+    body > div:not(#chromeBar):not(#kadirUstSabitPanel):not(#sag2x2ReklamAlani):not(#cMenuDrop),
     .wrap, .container {
-      margin-left: 12px !important;
-      margin-right: auto !important;
-      width: calc(100vw - 565px) !important;
-      max-width: calc(100vw - 565px) !important;
+      margin-left: 14px !important;
+      margin-right: 495px !important;
+      width: calc(100vw - 515px) !important;
+      max-width: calc(100vw - 515px) !important;
     }
-
-    /* 3. ORTADAKİ 3 VIP ARAÇ SOL STÜDYONUN SAĞINA, REKLAMLARIN HEMEN SOLUNA OTURSUN */
-    #ortaVipAraclar {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 8px !important;
-      position: fixed !important;
-      top: 184px !important;
-      left: auto !important;
-      right: 288px !important;
-      width: 250px !important;
-      z-index: 8999 !important;
-    }
-
-    /* 4. SAĞDAKİ 2x2 REKLAM KUTULARI EKRAN İÇİNDE TAM HİZALI DURSUN */
     #sag2x2ReklamAlani {
-      width: 268px !important;
-      right: 10px !important;
-      top: 184px !important;
+      width: 465px !important;
+      right: 12px !important;
+      top: 108px !important;
+      gap: 12px !important;
+    }
+    .rek2x2-kutu {
+      height: 235px !important;
+      font-size: 14px !important;
+    }
+    .rek2x2-alt {
+      padding: 12px !important;
+      font-size: 13px !important;
     }
   }
 </style>
-
+<style>
+  @media (min-width: 900px) {
+    /* SOL ANA STÜDYO SAĞDAKİ REKLAMLARA KADAR (1.40 KAT) GENİŞLESİN, ARADAKİ BOŞLUK TAM KAPANSIN */
+    body > div:not(#chromeBar):not(#kadirUstSabitPanel):not(#sag2x2ReklamAlani):not(#cMenuDrop),
+    .wrap, .container {
+      margin-left: 12px !important;
+      margin-right: 488px !important;
+      width: calc(100vw - 504px) !important;
+      max-width: calc(100vw - 504px) !important;
+    }
+    /* HAYALİNDEKİ SAHNELERİ SİNEMAYA DÖNÜŞTÜR VİTRİNİ BOYCA 1.5 KAT UZASIN VE GENİŞLESİN */
+    .hero, header, [class*="hero"], [id*="hero"] {
+      padding: 28px 24px !important;
+      min-height: 230px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+    }
+    .hero h1, header h1 {
+      font-size: 28px !important;
+      margin-bottom: 12px !important;
+    }
+    .hero p, header p {
+      font-size: 15px !important;
+      line-height: 1.5 !important;
+    }
+    /* ALTINDAKİ STÜDYO KUTULARI DA 1.5 KAT FERAHLASIN */
+    .wrap > div, .container > div, .card, .box {
+      padding-top: 22px !important;
+      padding-bottom: 22px !important;
+      margin-bottom: 16px !important;
+    }
+  }
+</style>
+<style>
+  @media (min-width: 900px) {
+    body > div:not(#chromeBar):not(#kadirUstSabitPanel):not(#sag2x2ReklamAlani):not(#cMenuDrop),
+    .wrap, .container, main, section {
+      margin-left: 10px !important;
+      margin-right: 482px !important;
+      width: calc(100vw - 498px) !important;
+      max-width: calc(100vw - 498px) !important;
+      box-sizing: border-box !important;
+    }
+    .wrap *, .container * {
+      max-width: 100% !important;
+    }
+  }
+</style>
 </html>
+
+
+
+
+
+
+
