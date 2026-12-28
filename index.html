@@ -1092,5 +1092,27 @@
     }
   }
 </style>
+<script>
+(function(){
+    function hizala(){
+        if(window.innerWidth < 1150) return;
+        const orta = document.getElementById('ortaVipAraclar');
+        if(orta){
+            orta.style.cssText = 'display:flex !important; flex-direction:column !important; gap:10px !important; position:fixed !important; top:184px !important; left:auto !important; right:335px !important; width:275px !important; z-index:8999 !important;';
+        }
+        document.querySelectorAll('body > div, .wrap, .container').forEach(el => {
+            if(['chromeBar','kadirUstSabitPanel','kadirHosgeldinSerit','sag2x2ReklamAlani','ortaVipAraclar','cMenuDrop'].includes(el.id)) return;
+            if(el.offsetWidth > 300){
+                el.style.setProperty('margin-left', '14px', 'important');
+                el.style.setProperty('margin-right', '630px', 'important');
+                el.style.setProperty('width', 'calc(100vw - 655px)', 'important');
+                el.style.setProperty('max-width', 'calc(100vw - 655px)', 'important');
+            }
+        });
+    }
+    hizala();
+    window.addEventListener('resize', hizala);
+})();
+</script>
 
 </html>
