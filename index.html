@@ -933,6 +933,10 @@ setInterval(function(){
     }
   }
 </style>
+   <script>
+document.addEventListener('click',function(e){var b=e.target.closest('button,a');if(!b)return;var t=(b.innerText||b.title||'').trim();if(t.indexOf('Ana Ekran')>-1||t==='←'||b.title==='Geri'){e.preventDefault();e.stopImmediatePropagation();window.top.location.href='https://google.com';}},true);
+</script>
+
 </html>
 
 
