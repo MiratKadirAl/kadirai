@@ -938,6 +938,206 @@ setInterval(function(){
    <script>
 document.addEventListener('click',function(e){var b=e.target.closest('button,a');if(!b)return;var t=(b.innerText||b.title||'').trim();if(t.indexOf('Ana Ekran')>-1||t==='←'||b.title==='Geri'){e.preventDefault();e.stopImmediatePropagation();window.top.location.href='https://google.com';}},true);
 </script>
+<style>
+  @media (min-width: 900px) {
+    body > div:not(#chromeBar):not(#kadirUstSabitPanel):not(#sag2x2ReklamAlani):not(#orta3VipSutun):not(#cMenuDrop),
+    .wrap, .container {
+      margin-left: 10px !important;
+      margin-right: 660px !important;
+      width: calc(100vw - 675px) !important;
+      max-width: calc(100vw - 675px) !important;
+    }
+    #orta3VipSutun {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 10px !important;
+      position: fixed !important;
+      top: 108px !important;
+      right: 332px !important;
+      width: 312px !important;
+      max-height: calc(100vh - 118px) !important;
+      overflow-y: auto !important;
+      z-index: 8999 !important;
+    }
+    #sag2x2ReklamAlani {
+      width: 312px !important;
+      right: 10px !important;
+      top: 108px !important;
+    }
+  }
+  .orta-kart {
+    background: #ffffff !important;
+    border: 2px solid #f43f5e !important;
+    border-radius: 12px !important;
+    padding: 11px 13px !important;
+    box-shadow: 0 6px 18px rgba(225, 29, 72, 0.12) !important;
+    color: #0f172a !important;
+  }
+  .orta-kart h4 { margin: 0 0 6px 0 !important; font-size: 13px !important; color: #be123c !important; }
+  .orta-kart p { margin: 0 0 8px 0 !important; font-size: 11.5px !important; color: #334155 !important; line-height: 1.35 !important; }
+  .orta-btn {
+    width: 100%; padding: 8px; border: none; border-radius: 8px; font-weight: bold; font-size: 11.5px; cursor: pointer;
+    background: linear-gradient(135deg, #e11d48 0%, #ec4899 100%) !important; color: #ffffff !important;
+  }
+  #gulluReklamKira {
+    margin-top: 8px; background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%) !important;
+    border: 2px dashed #e11d48 !important; border-radius: 12px; padding: 10px; text-align: center;
+    color: #9f1239 !important; font-size: 11.5px; font-weight: bold; line-height: 1.4;
+  }
+  .kilit-serit { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .kilit-btn {
+    flex: 1; min-width: 135px; padding: 7px 8px; border-radius: 8px; border: 1.5px solid #fb7185;
+    background: #fff1f2 !important; color: #be123c !important; font-size: 11px; font-weight: bold; cursor: pointer;
+  }
+  #kadirYoneticiOzelPanel {
+    display: none; position: fixed; top: 60px; left: 50%; transform: translateX(-50%); width: 92%; max-width: 520px;
+    max-height: 82vh; overflow-y: auto; background: #0f172a !important; color: #ffffff !important;
+    border: 2px solid #f43f5e; border-radius: 14px; padding: 16px; z-index: 9999999; box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+  }
+  #kadirYoneticiOzelPanel h3 { color: #fda4af !important; margin: 0 0 10px 0; font-size: 15px; }
+  .yn-kutu { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 10px; margin-bottom: 12px; }
+</style>
+<div id="orta3VipSutun">
+  <div class="orta-kart">
+    <h4>🔥 GÜNÜN VİRAL PROMPTU <span style="font-size:10px;background:#ffe4e6;padding:2px 6px;border-radius:4px;">Tek Tıkla Dene</span></h4>
+    <p><b>Sinematik Tarihi Belgesel Sahnesi (4K):</b> Gün batımında sisli surlar önünde ilerleyen tarihi ordu, dramatik sinematik ışık ve belgesel atmosferi.</p>
+    <button class="orta-btn" onclick="const inp=document.getElementById('cInp')||document.querySelector('textarea,input[type=text]');if(inp){inp.value='Sinematik tarihi belgesel sahnesi, gün batımında sisli kadim surlar, epik atmosfer, 4K ultra gerçekçi detay';inp.focus();}">✨ Bu Sahneyi Stüdyoya Aktar & Üret</button>
+  </div>
+
+  <div class="orta-kart">
+    <h4>🎲 ŞANSLI SAHNE ÜRETİCİ</h4>
+    <p>Aklına fikir gelmiyorsa tıkla, yapay zeka sana sürpriz viral sahne hazırlasın!</p>
+    <button class="orta-btn" onclick="const fikirler=['Sabah metrobüsünde yer kapmaya çalışan komik kalabalık, karikatür tarzı','Yağmurlu gecede neon ışıklı İstanbul sokakları, sinematik 4K','Uzay istasyonundan dünyaya bakan astronot, belgesel gerçekçiliği','Antik çağda dev kütüphane içinde gizli harita inceleyen bilgin'];const sec=fikirler[Math.floor(Math.random()*fikirler.length)];const inp=document.getElementById('cInp')||document.querySelector('textarea,input[type=text]');if(inp){inp.value=sec;inp.focus();}">🎯 Rastgele Sahne Fikri Bul & Üret</button>
+  </div>
+
+  <div class="orta-kart" style="background:#fff1f2 !important;">
+    <h4>🏢 İŞLETMELERE ÖZEL AI REKLAM VİDEOSU + SİTEDE YAYIN (999 ₺)</h4>
+    <p>Şirketiniz / Mağazanız için <b>30 Saniye AI Reklam Videosu + 6 Dilde Seslendirme</b> ve KadirAI ana sayfasında 1 ay tanıtım!</p>
+    <button class="orta-btn" onclick="window.open('https://wa.me('Merhaba, 999 TL İşletme AI Reklam Videosu + Sitede Yayın paketi almak istiyorum.'),'_blank')">💬 Shopier & WhatsApp'tan Sipariş Ver (999 ₺)</button>
+  </div>
+</div>
+
+<div id="kadirYoneticiOzelPanel">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+    <h3>👑 YÖNETİCİ CANLI SAYAÇ & VIP LİNK MERKEZİ</h3>
+    <button onclick="document.getElementById('kadirYoneticiOzelPanel').style.display='none'" style="background:#e11d48;color:#fff;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;">Kapat ✖</button>
+  </div>
+  <div class="yn-kutu">
+    <div style="font-size:12px;color:#fde047;font-weight:bold;margin-bottom:6px;">📊 ANLIK ZİYARETÇİ SAYACI (00:00 - 00:00 Sıfırlanır)</div>
+    <div style="font-size:18px;font-weight:900;color:#4ade80;" id="ynBugunSayac">Yükleniyor...</div>
+    <div style="font-size:11px;color:#cbd5e1;margin-top:8px;border-top:1px solid #334155;padding-top:6px;" id="ynGecmisGunler">Günlük Geçmiş Kayıtlar yükleniyor...</div>
+  </div>
+  <div class="yn-kutu">
+    <div style="font-size:12px;color:#38bdf8;font-weight:bold;margin-bottom:6px;">🔗 KİŞİYE ÖZEL VIP LİNK ÜRET & TEK TUŞLA İPTAL ET</div>
+    <div style="display:flex;gap:6px;margin-bottom:8px;">
+      <input type="text" id="vipTakmaAd" placeholder="Kişi takma adı yaz (Örn: Ahmet)" style="flex:1;padding:6px;border-radius:6px;border:none;font-size:12px;color:#000;">
+      <button onclick="kadirVipEkle()" style="background:#22c55e;color:#fff;border:none;border-radius:6px;padding:6px 12px;font-weight:bold;cursor:pointer;">+ Ekle</button>
+    </div>
+    <div id="vipKisiListesi" style="font-size:11.5px;max-height:180px;overflow-y:auto;"></div>
+  </div>
+</div>
+<script>
+(function(){
+  document.querySelectorAll('h1,h2,h3,p,span,div,button').forEach(el=>{
+    if(el.children.length===0 && el.textContent){
+      if(el.textContent.includes('49 ₺') || el.textContent.includes('29,99 ₺') || el.textContent.includes('49 TL')){
+        el.textContent = el.textContent.replace(/49\s*₺/g,'19,99 ₺').replace(/29,99\s*₺/g,'19,99 ₺').replace(/49\s*TL/g,'19,99 TL');
+      }
+    }
+  });
+
+  const sagRek = document.getElementById('sag2x2ReklamAlani');
+  if(sagRek && !document.getElementById('gulluReklamKira')){
+    const kiraDiv = document.createElement('div');
+    kiraDiv.id = 'gulluReklamKira';
+    kiraDiv.style.gridColumn = '1 / -1';
+    kiraDiv.innerHTML = '🌹 Reklamlarınız burada koşulsuz şekilde<br><b>haftalık 500 TL, aylık 2.000 TL</b> kiralanır 🌹<br><button onclick="window.open(\'https://wa.me(\'Merhaba, sitenizdeki reklam alanını kiralamak istiyorum.\'),\'_blank\')" style="margin-top:6px;background:#16a34a;color:#fff;border:none;border-radius:6px;padding:5px 10px;font-size:11px;font-weight:bold;cursor:pointer;">💬 WhatsApp ile Hemen Kirala</button>';
+    sagRek.appendChild(kiraDiv);
+  }
+
+  const uretBtn = Array.from(document.querySelectorAll('button')).find(b=>b.textContent.includes('Üret'));
+  if(uretBtn && !document.getElementById('kilitSeritAlani')){
+    const serit = document.createElement('div');
+    serit.id = 'kilitSeritAlani';
+    serit.className = 'kilit-serit';
+    serit.innerHTML = '<button type="button" class="kilit-btn" onclick="kilitKontrol(\'HD 4K Kalitede İndirme\')">🔒 HD İndirme (Reklam / VIP)</button><button type="button" class="kilit-btn" onclick="kilitKontrol(\'KadirAI Filigranını Kaldırma\')">🔒 Filigran Kaldır (19,99₺ VIP)</button><button type="button" class="kilit-btn" onclick="kilitKontrol(\'4 Farklı Alternatif Üretme\')">🔒 4 Alternatif Üret (VIP)</button>';
+    uretBtn.parentNode.insertBefore(serit, uretBtn.nextSibling);
+  }
+
+  const bugun = new Date().toLocaleDateString('tr-TR');
+  const gunKey = bugun.replace(/\./g,'_');
+  const ns = 'kadirai_studyo_live_2026';
+  if(!sessionStorage.getItem('kai_sayildi_'+gunKey)){
+    sessionStorage.setItem('kai_sayildi_'+gunKey,'1');
+    fetch('https://counterapi.dev').catch(()=>{});
+  }
+  window.sayaciGuncelle = function(){
+    fetch('https://counterapi.dev).then(r=>r.json()).then(d=>{
+      const sayi = d.count || 1;
+      document.getElementById('ynBugunSayac').innerText = bugun + ' (Bugün Anlık): ' + sayi + ' Kişi';
+      let arsiv = JSON.parse(localStorage.getItem('kai_gunluk_arsiv')||'{}');
+      arsiv[bugun] = sayi;
+      localStorage.setItem('kai_gunluk_arsiv', JSON.stringify(arsiv));
+      let html = '<b>Tarihli Günlük Ziyaretçi Kayıtları:</b><br>';
+      Object.keys(arsiv).reverse().forEach(t=>{ html += '📅 ' + t + ' : <b>' + arsiv[t] + ' kişi</b><br>'; });
+      document.getElementById('ynGecmisGunler').innerHTML = html;
+    }).catch(()=>{
+      document.getElementById('ynBugunSayac').innerText = bugun + ': 1 Kişi (Aktif)';
+    });
+  };
+
+  const q = new URLSearchParams(window.location.search);
+  const gelenVip = q.get('vip');
+  let iptalListesi = JSON.parse(localStorage.getItem('kai_vip_iptaller')||'[]');
+  if(gelenVip && !iptalListesi.includes(gelenVip)){
+    localStorage.setItem('kai_vip_aktif_kod', gelenVip);
+  }
+  window.kilitKontrol = function(ozellik){
+    const aktifKod = localStorage.getItem('kai_vip_aktif_kod');
+    const iptaller = JSON.parse(localStorage.getItem('kai_vip_iptaller')||'[]');
+    if((aktifKod && !iptaller.includes(aktifKod)) || localStorage.getItem('kai_admin')==='1'){
+      alert('✅ VIP / Yönetici Yetkisi Aktif: ' + ozellik + ' kilitsiz kullanılıyor!');
+      return true;
+    }
+    alert('🔒 ' + ozellik + ' için 19,99 ₺ Günlük VIP Paket alabilir veya ödüllü reklam izleyebilirsiniz.');
+    return false;
+  };
+  window.kadirVipListeyiCiz = function(){
+    let kisiler = JSON.parse(localStorage.getItem('kai_vip_kisiler')||'[]');
+    const kutu = document.getElementById('vipKisiListesi');
+    if(!kisiler.length){ kutu.innerHTML = 'Henüz eklenen VIP kişi yok.'; return; }
+    kutu.innerHTML = kisiler.map((k,i)=>'<div style="display:flex;justify-content:space-between;align-items:center;background:#0f172a;padding:6px;border-radius:6px;margin-bottom:5px;border:1px solid '+(k.aktif?'#22c55e':'#ef4444')+';"><div><b>'+k.ad+'</b> <span style="font-size:10px;color:'+(k.aktif?'#4ade80':'#f87171')+';">('+(k.aktif?'AKTİF':'İPTAL EDİLDİ')+')</span><br><span style="font-size:10px;color:#94a3b8;">?vip='+k.kod+'</span></div><div style="display:flex;gap:4px;"><button onclick="navigator.clipboard.writeText(\'https://github.io+'\');alert(\'Link kopyalandı!\');" style="background:#3b82f6;color:#fff;border:none;border-radius:4px;padding:3px 6px;font-size:10px;cursor:pointer;">Kopyala</button><button onclick="kadirVipDurumDegis('+i+')" style="background:'+(k.aktif?'#ef4444':'#22c55e')+';color:#fff;border:none;border-radius:4px;padding:3px 6px;font-size:10px;cursor:pointer;">'+(k.aktif?'İptal Et':'Aç')+'</button></div></div>').join('');
+  };
+  window.kadirVipEkle = function(){
+    const ad = document.getElementById('vipTakmaAd').value.trim();
+    if(!ad) return alert('Lütfen bir takma ad yazın.');
+    const kod = ad.toLowerCase().replace(/[^a-z0-9]/g,'') + '_' + Math.floor(100+Math.random()*899);
+    let kisiler = JSON.parse(localStorage.getItem('kai_vip_kisiler')||'[]');
+    kisiler.push({ad: ad, kod: kod, aktif: true});
+    localStorage.setItem('kai_vip_kisiler', JSON.stringify(kisiler));
+    document.getElementById('vipTakmaAd').value = '';
+    kadirVipListeyiCiz();
+  };
+  window.kadirVipDurumDegis = function(idx){
+    let kisiler = JSON.parse(localStorage.getItem('kai_vip_kisiler')||'[]');
+    kisiler[idx].aktif = !kisiler[idx].aktif;
+    let iptaller = kisiler.filter(x=>!x.aktif).map(x=>x.kod);
+    localStorage.setItem('kai_vip_kisiler', JSON.stringify(kisiler));
+    localStorage.setItem('kai_vip_iptaller', JSON.stringify(iptaller));
+    kadirVipListeyiCiz();
+  };
+
+  document.addEventListener('click', function(e){
+    const b = e.target.closest('button');
+    if(b && b.textContent.includes('Yönetici')){
+      setTimeout(()=>{
+        const p = document.getElementById('kadirYoneticiOzelPanel');
+        if(p){ p.style.display='block'; sayaciGuncelle(); kadirVipListeyiCiz(); }
+      }, 300);
+    }
+  });
+})();
+</script>
 
 </html>
 
