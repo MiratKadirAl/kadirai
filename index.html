@@ -1114,5 +1114,16 @@
     window.addEventListener('resize', hizala);
 })();
 </script>
+<script>
+setInterval(function(){
+    if(window.innerWidth < 1150) return;
+    const o = document.getElementById('ortaVipAraclar');
+    if(o) {
+        o.style.setProperty('left', 'auto', 'important');
+        o.style.setProperty('right', '335px', 'important');
+        o.style.setProperty('width', '275px', 'important');
+    }
+}, 500);
+</script>
 
 </html>
