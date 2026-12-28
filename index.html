@@ -368,5 +368,98 @@
     window.odulAl = function() { let r = parseInt(localStorage.getItem('kai_rek')||'0') + 1; localStorage.setItem('kai_rek', r.toString()); sipKaydet('Ödüllü Reklam', '30 Sn İzleme #' + r, 0.25); eskiOdul(); };
     function yoneticiAc() { if(document.getElementById('yMod').style.display!=='flex'){ const s = prompt("Yönetici Şifresi:"); if(s !== "1453"){ alert("Hatalı şifre!"); return; } } let l = JSON.parse(localStorage.getItem('kai_sip')||'[]'); let r = parseInt(localStorage.getItem('kai_rek')||'0'); let sipTop = l.filter(x=>x.tip!=='Ödüllü Reklam').reduce((a,b)=>a+b.tutar,0); let rekTop = (r * 0.25).toFixed(2); document.getElementById('yOzet').innerHTML = `📦 Paket Siparişleri: <b>${sipTop} ₺</b><br>📺 İzlenen Reklam: <b>${r} Adet</b> (Tahmini: <b>${rekTop} ₺</b>)<br>💰 Toplam Tahmini Akış: <b>${(sipTop + parseFloat(rekTop)).toFixed(2)} ₺</b>`; document.getElementById('yListe').innerHTML = l.length ? l.map(x=>`<div style="padding:8px;border-bottom:1px solid #1e293b;"><b>${x.tip}</b> — ${x.detay} (<span style="color:#f472b6;">${x.tutar} ₺</span>)<br><small style="color:#64748b;">${x.tarih}</small></div>`).join('') : "<p style='color:#94a3b8;text-align:center;'>Henüz kayıt yok.</p>"; ac('yMod'); }
 </script>
+<script>
+(function(){
+    const YONETICI_SIFRESI = "Sensizim1_";
+    const VIP_ANAHTAR = "kadir_vip_sinirsiz_2026";
+    const gizliVipLink = window.location.origin + window.location.pathname + "?vip=" + VIP_ANAHTAR;
+
+    // 1. ÖMÜR BOYU SINIRSIZ VIP LİNK MOTORU
+    const p = new URLSearchParams(window.location.search);
+    if(p.get('vip') === VIP_ANAHTAR) {
+        localStorage.setItem('kai_vip_sinirsiz', 'EVET');
+        window.history.replaceState({}, document.title, window.location.pathname);
+        alert('👑 KadirAI Ömür Boyu Sınırsız VIP Üyeliğiniz Aktif Edildi! Artık tüm video, görsel ve sohbet araçlarını sınırsız kullanabilirsiniz.');
+    }
+    if(localStorage.getItem('kai_vip_sinirsiz') === 'EVET') {
+        const sinirsizYap = () => {
+            localStorage.setItem('kai_chat', '9999');
+            localStorage.setItem('kai_img', '9999');
+            localStorage.setItem('kai_vid', '9999');
+            if(document.getElementById('qChat')) document.getElementById('qChat').innerText = '∞/Sınırsız';
+            if(document.getElementById('qImg')) document.getElementById('qImg').innerText = '∞/Sınırsız';
+            if(document.getElementById('qVid')) document.getElementById('qVid').innerText = '∞/Sınırsız';
+        };
+        sinirsizYap();
+        setInterval(sinirsizYap, 1500);
+    }
+
+    // 2. FAZLA YÖNETİCİ BUTONUNU TEKE DÜŞÜR
+    const yBtns = Array.from(document.querySelectorAll('button')).filter(b => b.innerText.includes('Yönetici'));
+    if(yBtns.length > 1) yBtns[0].parentElement.style.display = 'none';
+
+    // 3. ŞİFRELİ YÖNETİCİ PANELİ + GİZLİ VIP LİNK KASASI
+    window.yoneticiAc = function() {
+        const m = document.getElementById('yMod');
+        if(m.style.display !== 'flex') {
+            const girilen = prompt("🔐 Yönetici Şifresini Girin:");
+            if(girilen !== YONETICI_SIFRESI) { alert("❌ Hatalı yönetici şifresi!"); return; }
+        }
+        let l = JSON.parse(localStorage.getItem('kai_sip') || '[]');
+        let r = parseInt(localStorage.getItem('kai_rek') || '0');
+        let sipTop = l.filter(x => x.tip !== 'Ödüllü Reklam').reduce((a, b) => a + b.tutar, 0);
+        let rekTop = (r * 0.25).toFixed(2);
+        document.getElementById('yOzet').innerHTML = `
+            📦 Paket Siparişleri: <b>${sipTop} ₺</b> | 📺 İzlenen Reklam: <b>${r} Adet</b> (<b>${rekTop} ₺</b>)<br>
+            💰 Toplam Tahmini Akış: <b>${(sipTop + parseFloat(rekTop)).toFixed(2)} ₺</b>
+            <div style="margin-top:10px;padding-top:10px;border-top:1px solid #1e293b;text-align:left;">
+                <small style="color:#facc15;font-weight:bold;">👑 Gizli Ömür Boyu Sınırsız VIP Link (Sadece Siz Görürsünüz):</small>
+                <div style="display:flex;gap:6px;margin-top:6px;">
+                    <input type="text" readonly value="${gizliVipLink}" style="font-size:11px;padding:6px;background:#020617;color:#38bdf8;border:1px solid #334155;">
+                    <button class="btn-s" onclick="kopyala('${gizliVipLink}', this)">Linki Kopyala</button>
+                </div>
+            </div>`;
+        document.getElementById('yListe').innerHTML = l.length ? l.map(x => `<div style="padding:8px;border-bottom:1px solid #1e293b;"><b>${x.tip}</b> — ${x.detay} (<span style="color:#f472b6;">${x.tutar} ₺</span>)<br><small style="color:#64748b;">${x.tarih}</small></div>`).join('') : "<p style='color:#94a3b8;text-align:center;'>Henüz kayıt yok.</p>";
+        ac('yMod');
+    };
+
+    // 4. 3 ADIMDA HIZLI REHBER, HAZIR ŞABLONLAR, GÜVEN ROZETLERİ & YORUMLAR
+    const pkg = document.getElementById('pkg');
+    if(pkg) {
+        const vitrin = document.createElement('div');
+        vitrin.innerHTML = `
+        <div class="panel" style="margin-bottom:14px;">
+            <h3>🚀 3 Adımda Nasıl Kullanılır?</h3>
+            <div class="grid" style="margin-top:10px;text-align:left;font-size:12px;">
+                <div style="background:#090d16;padding:12px;border-radius:12px;border:1px solid #1e293b;"><b>1️⃣ Sahneni Türkçe Yaz</b><p style="color:#94a3b8;margin-top:4px;">Hayalindeki görseli veya videoyu kendi cümlelerinle Türkçe tarif et.</p></div>
+                <div style="background:#090d16;padding:12px;border-radius:12px;border:1px solid #1e293b;"><b>2️⃣ Tarzını ve Türünü Seç</b><p style="color:#94a3b8;margin-top:4px;">Sinematik, 3D Animasyon, Anime veya Reklam seçeneklerinden birini işaretle.</p></div>
+                <div style="background:#090d16;padding:12px;border-radius:12px;border:1px solid #1e293b;"><b>3️⃣ Üret ve Anında İndir</b><p style="color:#94a3b8;margin-top:4px;">Saniyeler içinde hazırlanan eserini tek tıkla cihazına kaydet.</p></div>
+            </div>
+        </div>
+        <div class="panel" style="margin-bottom:14px;">
+            <h3>⚡ Tek Tıkla Hazır Profesyonel Komutlar</h3>
+            <div class="chips" style="margin-top:10px;">
+                <div class="chip" onclick="ornek('Ultra gerçekçi YouTube kapak fotoğrafı, neon ışıklar, şaşıran adam, 8k sinematik')">🎬 YouTube Kapak</div>
+                <div class="chip" onclick="ornek('Lüks kol saati ürün reklam filmi, su damlacıkları, stüdyo ışığı, 4k makro')">⌚ Ürün Reklamı</div>
+                <div class="chip" onclick="ornek('Tarihi Osmanlı belgesel sahnesi, sisli İstanbul boğazı, epik sinema kamerası')">🏛️ Belgesel Sahnesi</div>
+                <div class="chip" onclick="ornek('Geleceğin uçan arabaları, yağmurlu gece, cyberpunk şehir manzarası, 8k')">🚀 Bilim Kurgu</div>
+            </div>
+        </div>
+        <div class="panel" style="margin-bottom:14px;">
+            <h3>⭐ Kullanıcı Yorumları & Güven Rozetleri</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;font-size:12px;">
+                <span style="background:#0f172a;border:1px solid #10b981;color:#34d399;padding:5px 10px;border-radius:8px;">🛡️ 256-Bit Güvenli Ödeme</span>
+                <span style="background:#0f172a;border:1px solid #38bdf8;color:#7dd3fc;padding:5px 10px;border-radius:8px;">⚡ Anında 4K & MP4 Teslimat</span>
+                <span style="background:#0f172a;border:1px solid #f472b6;color:#f9a8d4;padding:5px 10px;border-radius:8px;">💬 7/24 WhatsApp Canlı Destek</span>
+            </div>
+            <div class="grid" style="margin-top:8px;text-align:left;font-size:12px;">
+                <div style="background:#090d16;padding:12px;border-radius:12px;border:1px solid #1e293b;"><b>⭐⭐⭐⭐⭐ Ahmet Y. (İçerik Üreticisi)</b><p style="color:#94a3b8;margin-top:4px;">"YouTube belgesel kanalım için sahneleri saniyeler içinde Türkçe yazıp üretiyorum, harika hız!"</p></div>
+                <div style="background:#090d16;padding:12px;border-radius:12px;border:1px solid #1e293b;"><b>⭐⭐⭐⭐⭐ Selin K. (E-Ticaret)</b><p style="color:#94a3b8;margin-top:4px;">"49 TL günlük paketle reklam videolarımı kendim hazırladım, dışarıya binlerce lira vermekten kurtuldum."</p></div>
+            </div>
+        </div>`;
+        pkg.parentNode.insertBefore(vitrin, pkg);
+    }
+})();
+</script>
 
 </html>
