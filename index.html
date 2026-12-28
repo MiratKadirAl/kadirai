@@ -616,5 +616,15 @@
     };
 })();
 </script>
+<style>
+  *, *::before, *::after { box-sizing: border-box !important; }
+  html, body { width: 100% !important; max-width: 100% !important; overflow-x: hidden !important; margin: 0 !important; }
+  @media (max-width: 768px) {
+    body > div, .wrap, .container, .panel, .grid, .p-card, .chips, .p-btns { width: 100% !important; max-width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; }
+    .grid { grid-template-columns: 1fr !important; }
+    input, textarea, select, button, img, video, iframe { max-width: 100% !important; }
+    pre, code, table { white-space: pre-wrap !important; word-break: break-word !important; max-width: 100% !important; }
+  }
+</style>
 
 </html>
