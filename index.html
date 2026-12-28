@@ -803,5 +803,46 @@
     }
 })();
 </script>
+<style>
+  body { padding-top: 112px !important; }
+  #chromeBar { position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important; width: 100% !important; height: 42px !important; z-index: 1500000 !important; }
+  #kadirUstSabitPanel { position: fixed !important; top: 42px !important; left: 0 !important; right: 0 !important; width: 100% !important; background: rgba(15, 23, 42, 0.98) !important; border-bottom: 1px solid rgba(99, 102, 241, 0.5) !important; z-index: 1499999 !important; padding: 6px 10px !important; box-shadow: 0 4px 12px rgba(0,0,0,0.6) !important; margin: 0 !important; }
+  #cMenuDrop, .sidebar, aside, nav[id*="side"], div[id*="side"] { z-index: 2000000 !important; }
+  #solRekKolon, #solReklamKolon { display: none !important; }
+  #sagRekKolon, #sagReklamKolon { display: none !important; }
+  #sag2x2ReklamAlani { display: none; }
+  @media (min-width: 1150px) {
+    .wrap, .container, body > div:not(#chromeBar):not(#kadirUstSabitPanel):not(#sag2x2ReklamAlani):not(#cMenuDrop) { margin-left: 24px !important; margin-right: 340px !important; max-width: calc(100vw - 375px) !important; }
+    #sag2x2ReklamAlani { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; position: fixed !important; top: 118px !important; right: 12px !important; width: 310px !important; z-index: 9000 !important; }
+    .rek2x2-kutu { height: 155px; background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(99, 102, 241, 0.45); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #cbd5e1; font-size: 11px; padding: 6px; backdrop-filter: blur(6px); }
+    .rek2x2-alt { grid-column: span 2; background: linear-gradient(135deg,#6366f1,#ec4899); color: #fff; border: none; border-radius: 8px; padding: 8px; font-size: 11px; font-weight: bold; cursor: pointer; text-align: center; }
+  }
+</style>
+<script>
+(function(){
+    // 1. EN ÜSTTEKİ KADİR AI STÜDYO / SOHBET / RESİM / VİDEO / PAKETLER ÇUBUĞUNU TEPEDE SABİTLE
+    const ustKutu = Array.from(document.querySelectorAll('header, nav, div, section')).find(el => {
+        if(el.id === 'chromeBar' || el.closest('#chromeBar')) return false;
+        const txt = el.innerText || '';
+        return (txt.includes('Sohbet') && txt.includes('Resim') && txt.includes('Video')) && el.offsetHeight > 20 && el.offsetHeight < 160;
+    });
+    if(ustKutu) {
+        ustKutu.id = 'kadirUstSabitPanel';
+    }
+
+    // 2. SAĞ TARAFTA 2x2 SABİT 4 REKLAM ALANI OLUŞTUR
+    if(!document.getElementById('sag2x2ReklamAlani')) {
+        const sag = document.createElement('div');
+        sag.id = 'sag2x2ReklamAlani';
+        sag.innerHTML = `
+            <div class="rek2x2-kutu">🌐<b style="color:#38bdf8;margin:3px 0;">Reklam #1</b><span>Global Otomatik Yayın</span></div>
+            <div class="rek2x2-kutu">🌐<b style="color:#34d399;margin:3px 0;">Reklam #2</b><span>Global Otomatik Yayın</span></div>
+            <div class="rek2x2-kutu">🌐<b style="color:#f472b6;margin:3px 0;">Reklam #3</b><span>Global Otomatik Yayın</span></div>
+            <div class="rek2x2-kutu">🌐<b style="color:#facc15;margin:3px 0;">Reklam #4</b><span>Global Otomatik Yayın</span></div>
+            <button class="rek2x2-alt" onclick="alert('📢 Sponsorluk & Reklam Alanı\\n\\nİletişim: 0544 894 09 12')">📢 Buraya Reklam Verebilirsin</button>`;
+        document.body.appendChild(sag);
+    }
+})();
+</script>
 
 </html>
