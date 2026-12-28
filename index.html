@@ -464,8 +464,12 @@
 <style>
   html, body { max-width: 100vw !important; overflow-x: hidden !important; }
   .panel, .grid, .p-card, .m-box { max-width: 100% !important; box-sizing: border-box !important; }
-  #navUstBar { display: flex; gap: 6px; justify-content: flex-end; align-items: center; padding: 6px 10px; background: #090d16; border-bottom: 1px solid #1e293b; position: sticky; top: 0; z-index: 9999; }
-  #navUstBar button { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; border-radius: 8px; padding: 5px 10px; font-size: 12px; cursor: pointer; }
+  #chromeBar { display: flex; align-items: center; gap: 6px; padding: 6px 10px; background: #1e2229; border-bottom: 1px solid #2d333b; position: sticky; top: 0; z-index: 9999; font-family: sans-serif; }
+  .c-btn { background: transparent; border: none; color: #cbd5e1; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; cursor: pointer; flex-shrink: 0; }
+  .c-btn:hover { background: #2d333b; color: #fff; }
+  .c-url { flex: 1; background: #12151a; border: 1px solid #2d333b; border-radius: 16px; padding: 4px 12px; display: flex; align-items: center; gap: 6px; color: #94a3b8; font-size: 12px; overflow: hidden; white-space: nowrap; }
+  .c-url span { overflow: hidden; text-overflow: ellipsis; color: #e2e8f0; }
+  .c-avatar { width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(135deg,#6366f1,#ec4899); color: #fff; font-size: 11px; font-weight: bold; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   @media (max-width: 768px) {
     .sidebar, aside, nav[id*="side"], div[id*="side"] { width: 205px !important; max-width: 205px !important; padding: 10px !important; font-size: 12px !important; }
     .m-box { width: 94% !important; padding: 14px !important; }
@@ -474,9 +478,19 @@
 </style>
 <script>
 (function(){
-    if(!document.getElementById('navUstBar')) {
-        const bar = document.createElement('div'); bar.id = 'navUstBar';
-        bar.innerHTML = `<span style="margin-right:auto;font-size:12px;font-weight:bold;color:#38bdf8;">⚡ KadirAI Stüdyo</span><button onclick="history.back()">⬅️ Geri</button><button onclick="history.forward()">➡️ İleri</button><button onclick="location.reload(true)">🔄 Yenile</button>`;
+    if(!document.getElementById('chromeBar')) {
+        const bar = document.createElement('div'); bar.id = 'chromeBar';
+        bar.innerHTML = `
+            <button class="c-btn" onclick="history.back()" title="Geri">&#8592;</button>
+            <button class="c-btn" onclick="history.forward()" title="İleri">&#8594;</button>
+            <button class="c-btn" onclick="location.reload(true)" title="Yenile">&#8635;</button>
+            <div class="c-url" onclick="kopyala('https://github.io', this)" style="cursor:pointer;" title="Adresi Kopyala">
+                <span style="font-size:11px;color:#34d399;">&#128274;</span>
+                <span>miratkadiral.github.io/kadirai</span>
+            </div>
+            <button class="c-btn" onclick="document.getElementById('galBox')?.scrollIntoView({behavior:'smooth'})" title="İndirilenler / Galeri">&#8595;</button>
+            <div class="c-avatar" title="KadirAI Hesabı">K</div>
+            <button class="c-btn" onclick="yoneticiAc()" title="Menü">&#8942;</button>`;
         document.body.insertBefore(bar, document.body.firstChild);
     }
 
@@ -500,6 +514,7 @@
     window.ytBaslikUret = function(pl) { const k = prompt(pl + " videonuzun konusu nedir?"); if(k && k.trim()){ document.getElementById('cInp').value = pl + " için şu konuda 5 viral başlık, açıklama ve 10 hashtag yaz: " + k.trim(); sohbetEt(); } };
 })();
 </script>
+
 <script>
 (function(){
     const YONETICI_SIFRESI = "Sensizim1_";
