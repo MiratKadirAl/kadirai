@@ -461,124 +461,153 @@
     }
 })();
 </script>
+<style>
+  html, body { max-width: 100vw !important; overflow-x: hidden !important; }
+  .panel, .grid, .p-card, .m-box { max-width: 100% !important; box-sizing: border-box !important; }
+  #navUstBar { display: flex; gap: 6px; justify-content: flex-end; align-items: center; padding: 6px 10px; background: #090d16; border-bottom: 1px solid #1e293b; position: sticky; top: 0; z-index: 9999; }
+  #navUstBar button { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; border-radius: 8px; padding: 5px 10px; font-size: 12px; cursor: pointer; }
+  @media (max-width: 768px) {
+    .sidebar, aside, nav[id*="side"], div[id*="side"] { width: 205px !important; max-width: 205px !important; padding: 10px !important; font-size: 12px !important; }
+    .m-box { width: 94% !important; padding: 14px !important; }
+    input, select, button { max-width: 100% !important; box-sizing: border-box !important; }
+  }
+</style>
 <script>
 (function(){
-    // 1. PAKET KARTLARINI VE KOTALARINI GÜNCELLE (GÜNLÜK 10/10, AYLIK 300/300, YILLIK SINIRSIZ)
-    const pkg = document.getElementById('pkg');
-    if(pkg) {
-        pkg.innerHTML = `
-        <div class="p-card">
-            <h3>Günlük Paket</h3>
-            <div class="price">49 ₺ <small>/ 24 Saat</small></div>
-            <p style="font-size:12px;color:#94a3b8;margin-bottom:10px;">🎬 10 Video + 🎨 10 Görsel + 💬 Sınırsız Sohbet</p>
-            <div class="p-btns">
-                <button class="btn" onclick="git('54754168')">💳 Kartla Al</button>
-                <button class="btn-s" onclick="havale('Günlük Paket (49 TL - 10 Video/10 Görsel)')">🏦 IBAN Öde</button>
-            </div>
-        </div>
-        <div class="p-card best">
-            <h3>⭐ Aylık Paket</h3>
-            <div class="price">499 ₺ <small>/ 30 Gün</small></div>
-            <p style="font-size:12px;color:#cbd5e1;margin-bottom:10px;">🎬 300 Video + 🎨 300 Görsel + 💬 Sınırsız Sohbet + Reklamsız</p>
-            <div class="p-btns">
-                <button class="btn" onclick="git('54754225')">💳 Kartla Al</button>
-                <button class="btn-s" onclick="havale('Aylık Paket (499 TL - 300 Video/300 Görsel)')">🏦 IBAN Öde</button>
-            </div>
-        </div>
-        <div class="p-card">
-            <h3>👑 Yıllık Sınırsız VIP</h3>
-            <div class="price">3.990 ₺ <small>/ 365 Gün</small></div>
-            <p style="font-size:12px;color:#facc15;margin-bottom:10px;">∞ Tamamen Sınırsız Video, Görsel & Sohbet + VIP Öncelik</p>
-            <div class="p-btns">
-                <button class="btn" onclick="git('54754257')">💳 Kartla Al</button>
-                <button class="btn-s" onclick="havale('Yıllık Sınırsız VIP (3.990 TL)')">🏦 IBAN Öde</button>
-            </div>
-        </div>`;
-
-        const kutu = document.createElement('div');
-        kutu.className = "panel";
-        kutu.style.cssText = "margin-top:12px;border-color:#10b981;background:rgba(16,185,129,0.08);";
-        kutu.innerHTML = `
-            <h3 style="color:#34d399;">🔑 Otomatik Paket Aktivasyonu</h3>
-            <p style="font-size:12px;color:#cbd5e1;margin:6px 0 10px;">Ödeme sonrası size iletilen aktivasyon kodunu girerek paketinizi anında açın:</p>
-            <div style="display:flex;gap:8px;max-width:420px;margin:0 auto;">
-                <input type="text" id="aktKodInp" placeholder="Örn: KAI-G4824" style="text-transform:uppercase;">
-                <button class="btn" onclick="kodAktifEt()" style="white-space:nowrap;">Paketi Aç</button>
-            </div>`;
-        pkg.parentNode.insertBefore(kutu, pkg.nextSibling);
+    if(!document.getElementById('navUstBar')) {
+        const bar = document.createElement('div'); bar.id = 'navUstBar';
+        bar.innerHTML = `<span style="margin-right:auto;font-size:12px;font-weight:bold;color:#38bdf8;">⚡ KadirAI Stüdyo</span><button onclick="history.back()">⬅️ Geri</button><button onclick="history.forward()">➡️ İleri</button><button onclick="location.reload(true)">🔄 Yenile</button>`;
+        document.body.insertBefore(bar, document.body.firstChild);
     }
 
-    // 2. MATEMATİKSEL KONTROLLÜ, TEKRARSIZ KOD DOĞRULAMA MOTORU
+    const yBtns = Array.from(document.querySelectorAll('button')).filter(b => b.innerText.includes('Yönetici'));
+    if(yBtns.length > 1) yBtns[0].parentElement.style.display = 'none';
+
+    window.seciliOran = "width=1024&height=576";
+    const turSel = document.getElementById('turSel');
+    if(turSel && !document.getElementById('oranSel')) {
+        const d = document.createElement('div'); d.style.marginTop = "8px";
+        d.innerHTML = `<select id="oranSel" onchange="window.seciliOran=this.value" style="font-size:12px;"><option value="width=1024&height=576">🖥️ 16:9 Yatay (YouTube)</option><option value="width=576&height=1024">📱 9:16 Dikey (TikTok/Shorts)</option><option value="width=1024&height=1024">🖼️ 1:1 Kare (Instagram)</option></select>`;
+        turSel.parentNode.insertBefore(d, turSel.nextSibling);
+    }
+
+    const chatBox = document.getElementById('chatBox');
+    if(chatBox && !document.getElementById('ytBarKutu')) {
+        const yb = document.createElement('div'); yb.id = "ytBarKutu"; yb.style.cssText = "display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;";
+        yb.innerHTML = `<button class="btn-s" style="border-color:#ef4444;color:#fca5a5;" onclick="ytBaslikUret('YouTube')">▶️ YouTube Başlık (-1 Hak)</button><button class="btn-s" style="border-color:#38bdf8;color:#7dd3fc;" onclick="ytBaslikUret('TikTok / Reels')">🎵 TikTok Başlık (-1 Hak)</button>`;
+        chatBox.parentNode.insertBefore(yb, chatBox);
+    }
+    window.ytBaslikUret = function(pl) { const k = prompt(pl + " videonuzun konusu nedir?"); if(k && k.trim()){ document.getElementById('cInp').value = pl + " için şu konuda 5 viral başlık, açıklama ve 10 hashtag yaz: " + k.trim(); sohbetEt(); } };
+})();
+</script>
+<script>
+(function(){
+    const YONETICI_SIFRESI = "Sensizim1_";
+    const VIP_ANAHTAR = "kadir_vip_sinirsiz_2026";
+    const gizliVipLink = window.location.origin + window.location.pathname + "?vip=" + VIP_ANAHTAR;
+
+    const p = new URLSearchParams(window.location.search);
+    if(p.get('vip') === VIP_ANAHTAR) { localStorage.setItem('kai_vip_sinirsiz', 'EVET'); window.history.replaceState({}, document.title, window.location.pathname); alert('👑 KadirAI Ömür Boyu Sınırsız VIP Üyeliğiniz Aktif Edildi!'); }
+    if(localStorage.getItem('kai_vip_sinirsiz') === 'EVET') {
+        const s = () => { localStorage.setItem('kai_chat','9999'); localStorage.setItem('kai_img','9999'); localStorage.setItem('kai_vid','9999'); if(document.getElementById('qChat')) document.getElementById('qChat').innerText='∞/Sınırsız'; if(document.getElementById('qImg')) document.getElementById('qImg').innerText='∞/Sınırsız'; if(document.getElementById('qVid')) document.getElementById('qVid').innerText='∞/Sınırsız'; };
+        s(); setInterval(s, 1500);
+    }
+
+    const pkg = document.getElementById('pkg');
+    if(pkg && !document.getElementById('kadirEkPaket')) {
+        pkg.innerHTML = `
+        <div class="p-card"><h3>Günlük Paket</h3><div class="price">49 ₺ <small>/ 24 Saat</small></div><p style="font-size:12px;color:#94a3b8;margin-bottom:10px;">🎬 10 Video + 🎨 10 Görsel + 💬 Sınırsız Sohbet</p><div class="p-btns"><button class="btn" onclick="git('54754168')">💳 Kartla Al</button><button class="btn-s" onclick="havale('Günlük Paket (49 TL - 10 Video/10 Görsel)')">🏦 IBAN Öde</button></div></div>
+        <div class="p-card best"><h3>⭐ Aylık Paket</h3><div class="price">499 ₺ <small>/ 30 Gün</small></div><p style="font-size:12px;color:#cbd5e1;margin-bottom:10px;">🎬 300 Video + 🎨 300 Görsel + 💬 Sınırsız Sohbet + Reklamsız</p><div class="p-btns"><button class="btn" onclick="git('54754225')">💳 Kartla Al</button><button class="btn-s" onclick="havale('Aylık Paket (499 TL - 300 Video/300 Görsel)')">🏦 IBAN Öde</button></div></div>
+        <div class="p-card"><h3>👑 Yıllık Sınırsız VIP</h3><div class="price">3.990 ₺ <small>/ 365 Gün</small></div><p style="font-size:12px;color:#facc15;margin-bottom:10px;">∞ Tamamen Sınırsız Video, Görsel & Sohbet</p><div class="p-btns"><button class="btn" onclick="git('54754257')">💳 Kartla Al</button><button class="btn-s" onclick="havale('Yıllık Sınırsız VIP (3.990 TL)')">🏦 IBAN Öde</button></div></div>`;
+
+        const alt = document.createElement('div'); alt.id = "kadirEkPaket";
+        alt.innerHTML = `
+        <div class="panel" style="margin-top:12px;border-color:#10b981;background:rgba(16,185,129,0.08);">
+            <h3 style="color:#34d399;">🔑 Otomatik Paket Aktivasyonu</h3>
+            <p style="font-size:12px;color:#cbd5e1;margin:6px 0 10px;">Ödeme sonrası size iletilen aktivasyon kodunu girerek paketinizi anında açın:</p>
+            <div style="display:flex;gap:8px;max-width:420px;margin:0 auto;flex-wrap:wrap;">
+                <input type="text" id="aktKodInp" placeholder="Örn: KAI-G4824" style="flex:1;min-width:140px;text-transform:uppercase;">
+                <button class="btn" onclick="kodAktifEt()">Paketi Aç</button>
+            </div>
+        </div>
+        <div class="panel" style="margin-top:14px;">
+            <h3>❓ Sıkça Sorulan Sorular (SSS)</h3>
+            <div style="text-align:left;font-size:12px;margin-top:10px;display:flex;flex-direction:column;gap:8px;">
+                <div style="background:#090d16;padding:10px;border-radius:10px;border:1px solid #1e293b;"><b>Ücretsiz haklarım bittiğinde ne yapabilirim?</b><p style="color:#94a3b8;margin-top:4px;">Sol menüdeki 30 saniyelik ödüllü reklamı izleyerek +1 hak kazanabilir, arkadaşınızı davet edebilir veya paket satın alabilirsiniz.</p></div>
+                <div style="background:#090d16;padding:10px;border-radius:10px;border:1px solid #1e293b;"><b>Ödeme yaptıktan sonra paketim nasıl açılır?</b><p style="color:#94a3b8;margin-top:4px;">Size iletilen tek kullanımlık aktivasyon kodunu yukarıdaki kutuya yazdığınız saniye paketiniz otomatik tanımlanır.</p></div>
+            </div>
+        </div>`;
+        pkg.parentNode.insertBefore(alt, pkg.nextSibling);
+    }
+
     function kodGecerliMi(kod) {
         const m = kod.match(/^KAI-([GAY])(\d{4})(\d)$/);
         if(!m) return null;
-        const tip = m[1], rakamlar = m[2], kontrol = parseInt(m[3]);
-        const toplam = rakamlar.split('').reduce((a,b) => a + parseInt(b), 0) % 10;
-        return (toplam === kontrol) ? tip : null;
+        return (m[2].split('').reduce((a,b) => a + parseInt(b), 0) % 10 === parseInt(m[3])) ? m[1] : null;
     }
 
     window.yeniKodUret = function(tip) {
         const r = Math.floor(1000 + Math.random() * 9000).toString();
         const kontrol = r.split('').reduce((a,b) => a + parseInt(b), 0) % 10;
-        const kod = "KAI-" + tip + r + kontrol;
-        document.getElementById('uretilenKodKutusu').value = kod;
+        document.getElementById('uretilenKodKutusu').value = "KAI-" + tip + r + kontrol;
     };
 
     window.kodWpGonder = function() {
         const kod = document.getElementById('uretilenKodKutusu').value;
         if(!kod) { alert("Önce yukarıdaki butonlardan birine basıp kod üretin."); return; }
         const mesaj = encodeURIComponent("Merhaba! KadirAI Stüdyo paket aktivasyon kodunuz: " + kod + "\nSitedeki 'Otomatik Paket Aktivasyonu' kutusuna girerek hemen kullanabilirsiniz.");
-        window.open("https://wa.me" + mesaj, "_blank");
+        window.open("https:/" + "/https://whatsapp.com" + mesaj, "_blank");
     };
 
     window.kodAktifEt = function() {
         const girilen = (document.getElementById('aktKodInp').value || "").trim().toUpperCase();
-        let kullanilanlar = JSON.parse(localStorage.getItem('kai_kul_kodlar') || '[]');
+        let kul = JSON.parse(localStorage.getItem('kai_kul_kodlar') || '[]');
         if(!girilen) { alert("Lütfen size verilen aktivasyon kodunu yazın."); return; }
-        if(kullanilanlar.includes(girilen)) { alert("❌ Bu kod daha önce kullanılmış!"); return; }
-
+        if(kul.includes(girilen)) { alert("❌ Bu kod daha önce kullanılmış!"); return; }
         const tip = kodGecerliMi(girilen);
-        if(!tip) { alert("❌ Geçersiz aktivasyon kodu! Lütfen kodu kontrol edin."); return; }
-
-        kullanilanlar.push(girilen);
-        localStorage.setItem('kai_kul_kodlar', JSON.stringify(kullanilanlar));
-
-        if(tip === "G") {
-            localStorage.setItem('kai_chat', '9999'); localStorage.setItem('kai_img', '10'); localStorage.setItem('kai_vid', '10');
-            alert("✅ Günlük Paket (10 Video + 10 Görsel + Sınırsız Sohbet) başarıyla aktif edildi!");
-        } else if(tip === "A") {
-            localStorage.setItem('kai_chat', '9999'); localStorage.setItem('kai_img', '300'); localStorage.setItem('kai_vid', '300');
-            alert("✅ Aylık Paket (300 Video + 300 Görsel + Sınırsız Sohbet) başarıyla aktif edildi!");
-        } else if(tip === "Y") {
-            localStorage.setItem('kai_vip_sinirsiz', 'EVET');
-            localStorage.setItem('kai_chat', '9999'); localStorage.setItem('kai_img', '9999'); localStorage.setItem('kai_vid', '9999');
-            alert("👑 Yıllık Sınırsız VIP Paketiniz başarıyla aktif edildi!");
-        }
+        if(!tip) { alert("❌ Geçersiz aktivasyon kodu!"); return; }
+        kul.push(girilen); localStorage.setItem('kai_kul_kodlar', JSON.stringify(kul));
+        if(tip === "G") { localStorage.setItem('kai_chat','9999'); localStorage.setItem('kai_img','10'); localStorage.setItem('kai_vid','10'); alert("✅ Günlük Paket (10 Video + 10 Görsel) aktif edildi!"); }
+        else if(tip === "A") { localStorage.setItem('kai_chat','9999'); localStorage.setItem('kai_img','300'); localStorage.setItem('kai_vid','300'); alert("✅ Aylık Paket (300 Video + 300 Görsel) aktif edildi!"); }
+        else if(tip === "Y") { localStorage.setItem('kai_vip_sinirsiz','EVET'); localStorage.setItem('kai_chat','9999'); localStorage.setItem('kai_img','9999'); localStorage.setItem('kai_vid','9999'); alert("👑 Yıllık Sınırsız VIP Paketiniz aktif edildi!"); }
         location.reload();
     };
 
-    // 3. YÖNETİCİ PANELİNE TEK TIKLA KOD ÜRETİCİ VE WHATSAPP GÖNDERME BUTONU EKLE
-    const eskiYonetici = window.yoneticiAc;
     window.yoneticiAc = function() {
-        eskiYonetici();
-        const ozet = document.getElementById('yOzet');
-        if(ozet && !document.getElementById('uretilenKodKutusu')) {
-            const uretici = document.createElement('div');
-            uretici.style.cssText = "margin-top:10px;padding-top:10px;border-top:1px solid #1e293b;text-align:left;";
-            uretici.innerHTML = `
-                <small style="color:#34d399;font-weight:bold;">🔑 Müşteri İçin Tek Kullanımlık Kod Üret & Gönder:</small>
+        const m = document.getElementById('yMod');
+        if(m.style.display !== 'flex') {
+            const girilen = prompt("🔐 Yönetici Şifresini Girin:");
+            if(girilen !== YONETICI_SIFRESI) { alert("❌ Hatalı yönetici şifresi!"); return; }
+        }
+        let l = JSON.parse(localStorage.getItem('kai_sip') || '[]');
+        let r = parseInt(localStorage.getItem('kai_rek') || '0');
+        let sipTop = l.filter(x => x.tip !== 'Ödüllü Reklam').reduce((a, b) => a + b.tutar, 0);
+        let rekTop = (r * 0.25).toFixed(2);
+        document.getElementById('yOzet').innerHTML = `
+            📦 Siparişler: <b>${sipTop} ₺</b> | 📺 Reklam: <b>${r} Adet</b> (<b>${rekTop} ₺</b>)<br>
+            💰 Toplam Akış: <b>${(sipTop + parseFloat(rekTop)).toFixed(2)} ₺</b>
+            <div style="margin-top:10px;padding-top:10px;border-top:1px solid #1e293b;text-align:left;">
+                <small style="color:#facc15;font-weight:bold;">👑 Gizli Ömür Boyu Sınırsız VIP Link:</small>
+                <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;">
+                    <input type="text" readonly value="${gizliVipLink}" style="flex:1;min-width:140px;font-size:11px;padding:6px;background:#020617;color:#38bdf8;border:1px solid #334155;">
+                    <button class="btn-s" onclick="kopyala('${gizliVipLink}', this)">Kopyala</button>
+                </div>
+            </div>
+            <div style="margin-top:10px;padding-top:10px;border-top:1px solid #1e293b;text-align:left;">
+                <small style="color:#34d399;font-weight:bold;">🔑 Müşteri İçin Tek Kullanımlık Kod Üret:</small>
                 <div style="display:flex;gap:4px;flex-wrap:wrap;margin:6px 0;">
                     <button class="btn-s" onclick="yeniKodUret('G')">+ Günlük (49₺)</button>
                     <button class="btn-s" onclick="yeniKodUret('A')">+ Aylık (499₺)</button>
                     <button class="btn-s" onclick="yeniKodUret('Y')">+ Yıllık (3.990₺)</button>
                 </div>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                    <input type="text" id="uretilenKodKutusu" readonly placeholder="Butona basıp kod üretin..." style="flex:1;min-width:130px;font-size:12px;padding:6px;background:#020617;color:#facc15;border:1px solid #334155;font-weight:bold;">
+                    <input type="text" id="uretilenKodKutusu" readonly placeholder="Butona basıp kod üretin..." style="flex:1;min-width:120px;font-size:12px;padding:6px;background:#020617;color:#facc15;border:1px solid #334155;font-weight:bold;">
                     <button class="btn-s" onclick="kopyala(document.getElementById('uretilenKodKutusu').value, this)">Kopyala</button>
                     <button class="btn-s" style="border-color:#10b981;color:#34d399;" onclick="kodWpGonder()">📲 WhatsApp Gönder</button>
-                </div>`;
-            ozet.appendChild(uretici);
-        }
+                </div>
+            </div>`;
+        document.getElementById('yListe').innerHTML = l.length ? l.map(x => `<div style="padding:8px;border-bottom:1px solid #1e293b;"><b>${x.tip}</b> — ${x.detay} (<span style="color:#f472b6;">${x.tutar} ₺</span>)<br><small style="color:#64748b;">${x.tarih}</small></div>`).join('') : "<p style='color:#94a3b8;text-align:center;'>Henüz kayıt yok.</p>";
+        ac('yMod');
     };
 })();
 </script>
