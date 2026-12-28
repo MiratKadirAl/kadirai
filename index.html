@@ -1026,5 +1026,71 @@
     #sag2x2ReklamAlani { width: 322px !important; right: 10px !important; top: 184px !important; }
   }
 </style>
+<style>
+  @media (min-width: 1150px) {
+    /* 1. ÜST HOŞ GELDİNİZ VE HEDİYELER ŞERİDİ EKRAN İÇİNE TAM SIĞSIN, TAŞMASIN */
+    #kadirHosgeldinSerit {
+      left: 0 !important;
+      right: 0 !important;
+      width: 100vw !important;
+      max-width: 100vw !important;
+      padding: 6px 16px !important;
+      box-sizing: border-box !important;
+      display: flex !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      gap: 12px !important;
+    }
+    .hg-sol-alan {
+      flex: 1 !important;
+      width: auto !important;
+      min-width: 0 !important;
+      padding: 0 8px !important;
+      overflow: hidden !important;
+    }
+    .hg-harfler {
+      font-size: clamp(20px, 2.6vw, 34px) !important;
+      letter-spacing: 0.16em !important;
+      width: 100% !important;
+      display: flex !important;
+      justify-content: space-around !important;
+    }
+    .hg-sag-hediye {
+      width: 310px !important;
+      max-width: 310px !important;
+      flex-shrink: 0 !important;
+      margin-right: 4px !important;
+    }
+
+    /* 2. SOL STÜDYO KENDİ SOL ALANINDA KALSIN, ÜZERİNE HİÇBİR ŞEY BİNMESİN */
+    body > div:not(#chromeBar):not(#kadirUstSabitPanel):not(#kadirHosgeldinSerit):not(#sag2x2ReklamAlani):not(#ortaVipAraclar):not(#cMenuDrop),
+    .wrap, .container {
+      margin-left: 14px !important;
+      margin-right: auto !important;
+      width: calc(100vw - 645px) !important;
+      max-width: calc(100vw - 645px) !important;
+    }
+
+    /* 3. ORTADAKİ 3 VIP ARAÇ SAĞA (REKLAMLARIN HEMEN SOLUNA) KAYSINSIN */
+    #ortaVipAraclar {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 10px !important;
+      position: fixed !important;
+      top: 184px !important;
+      right: 332px !important;
+      left: auto !important;
+      width: 280px !important;
+      z-index: 8999 !important;
+    }
+
+    /* 4. SAĞDAKİ 2x2 REKLAM KUTULARI EKRAN İÇİNDE TAM HİZALI DURSUN */
+    #sag2x2ReklamAlani {
+      width: 310px !important;
+      right: 12px !important;
+      top: 184px !important;
+    }
+  }
+</style>
 
 </html>
