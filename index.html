@@ -462,169 +462,75 @@
 })();
 </script>
 <style>
-  html, body { max-width: 100vw !important; overflow-x: hidden !important; }
-  .panel, .grid, .p-card, .m-box { max-width: 100% !important; box-sizing: border-box !important; }
-  #chromeBar { display: flex; align-items: center; gap: 6px; padding: 6px 10px; background: #1e2229; border-bottom: 1px solid #2d333b; position: sticky; top: 0; z-index: 9999; font-family: sans-serif; }
-  .c-btn { background: transparent; border: none; color: #cbd5e1; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; cursor: pointer; flex-shrink: 0; }
+  :root { --bg-grad: radial-gradient(circle at top left, #1e1b4b 0%, #0f172a 45%, #064e3b 100%); --card-bg: rgba(15, 23, 42, 0.85); --txt-col: #f8fafc; --bdr-col: rgba(99, 102, 241, 0.4); }
+  body.tema-acik { --bg-grad: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%); --card-bg: rgba(255, 255, 255, 0.92); --txt-col: #0f172a; --bdr-col: #cbd5e1; }
+  body.tema-vip { --bg-grad: radial-gradient(circle at top right, #064e3b 0%, #022c22 50%, #1c1917 100%); --card-bg: rgba(6, 78, 59, 0.78); --txt-col: #fefce8; --bdr-col: rgba(250, 204, 21, 0.45); }
+  html, body { max-width: 100vw !important; overflow-x: hidden !important; background: var(--bg-grad) !important; color: var(--txt-col) !important; transition: background 0.3s; }
+  .panel, .p-card, .m-box { background: var(--card-bg) !important; border-color: var(--bdr-col) !important; backdrop-filter: blur(10px); max-width: 100% !important; box-sizing: border-box !important; }
+  body.tema-acik .panel, body.tema-acik .p-card, body.tema-acik h1, body.tema-acik h2, body.tema-acik h3, body.tema-acik p, body.tema-acik b { color: #0f172a !important; }
+  #chromeBar { display: flex; align-items: center; gap: 4px; padding: 5px 8px; background: #1e2229; border-bottom: 1px solid #2d333b; position: sticky; top: 0; z-index: 99999; font-family: sans-serif; }
+  .c-btn { background: transparent; border: none; color: #cbd5e1; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; flex-shrink: 0; }
   .c-btn:hover { background: #2d333b; color: #fff; }
-  .c-url { flex: 1; background: #12151a; border: 1px solid #2d333b; border-radius: 16px; padding: 4px 12px; display: flex; align-items: center; gap: 6px; color: #94a3b8; font-size: 12px; overflow: hidden; white-space: nowrap; }
-  .c-url span { overflow: hidden; text-overflow: ellipsis; color: #e2e8f0; }
-  .c-avatar { width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(135deg,#6366f1,#ec4899); color: #fff; font-size: 11px; font-weight: bold; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  @media (max-width: 768px) {
-    .sidebar, aside, nav[id*="side"], div[id*="side"] { width: 205px !important; max-width: 205px !important; padding: 10px !important; font-size: 12px !important; }
-    .m-box { width: 94% !important; padding: 14px !important; }
-    input, select, button { max-width: 100% !important; box-sizing: border-box !important; }
-  }
+  .c-url { flex: 1; background: #12151a; border: 1px solid #2d333b; border-radius: 14px; padding: 2px 8px; display: flex; align-items: center; gap: 5px; min-width: 0; }
+  .c-url input { flex: 1; background: transparent; border: none; color: #e2e8f0; font-size: 11px; outline: none; padding: 2px 0; width: 100%; min-width: 0; }
+  .c-avatar { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg,#6366f1,#ec4899); color: #fff; font-size: 10px; font-weight: bold; display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; }
+  #cMenuDrop { display: none; position: fixed; top: 40px; right: 8px; background: #1e2229; border: 1px solid #334155; border-radius: 10px; padding: 4px; z-index: 100000; width: 165px; box-shadow: 0 8px 20px rgba(0,0,0,0.7); }
+  #cMenuDrop button { width: 100%; text-align: left; background: transparent; border: none; color: #e2e8f0; padding: 5px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; display: block; line-height: 1.3; }
+  #cMenuDrop button:hover { background: #2d333b; }
+  .sidebar, aside, nav[id*="side"], div[id*="side"] { display: none !important; width: 170px !important; max-width: 170px !important; padding: 8px !important; font-size: 11px !important; position: fixed !important; top: 38px !important; left: 0 !important; height: calc(100vh - 38px) !important; z-index: 99990 !important; overflow-y: auto !important; }
+  body.sol-acik .sidebar, body.sol-acik aside, body.sol-acik nav[id*="side"], body.sol-acik div[id*="side"] { display: block !important; }
+  .sidebar *, aside *, nav[id*="side"] *, div[id*="side"] * { font-size: 11px !important; padding-top: 4px !important; padding-bottom: 4px !important; }
+  @media (max-width: 768px) { .m-box { width: 94% !important; padding: 12px !important; } input, select, button { max-width: 100% !important; box-sizing: border-box !important; } }
 </style>
 <script>
 (function(){
+    const siteAdresi = "https://github.io";
+    const kayitliTema = localStorage.getItem('kai_tema') || '';
+    if(kayitliTema) document.body.className = kayitliTema;
+
+    window.solMenuAcKapa = function() { document.body.classList.toggle('sol-acik'); };
+    window.temaDegis = function(t) {
+        const acikMi = document.body.classList.contains('sol-acik');
+        document.body.className = t + (acikMi ? ' sol-acik' : '');
+        localStorage.setItem('kai_tema', t);
+        document.getElementById('cMenuDrop').style.display = 'none';
+    };
+
     if(!document.getElementById('chromeBar')) {
         const bar = document.createElement('div'); bar.id = 'chromeBar';
         bar.innerHTML = `
+            <button class="c-btn" onclick="solMenuAcKapa()" title="Sol Menü" style="font-size:16px;color:#38bdf8;">&#9776;</button>
             <button class="c-btn" onclick="history.back()" title="Geri">&#8592;</button>
-            <button class="c-btn" onclick="history.forward()" title="İleri">&#8594;</button>
             <button class="c-btn" onclick="location.reload(true)" title="Yenile">&#8635;</button>
-            <div class="c-url" onclick="kopyala('https://github.io', this)" style="cursor:pointer;" title="Adresi Kopyala">
-                <span style="font-size:11px;color:#34d399;">&#128274;</span>
-                <span>miratkadiral.github.io/kadirai</span>
+            <div class="c-url">
+                <span style="font-size:10px;color:#34d399;">&#128274;</span>
+                <input type="text" id="cUrlInp" readonly value="miratkadiral.github.io/kadirai" onclick="this.select()">
+                <button class="c-btn" style="width:20px;height:20px;font-size:11px;" onclick="kopyala(siteAdresi, this)" title="Kopyala">&#128203;</button>
             </div>
-            <button class="c-btn" onclick="document.getElementById('galBox')?.scrollIntoView({behavior:'smooth'})" title="İndirilenler / Galeri">&#8595;</button>
-            <div class="c-avatar" title="KadirAI Hesabı">K</div>
-            <button class="c-btn" onclick="yoneticiAc()" title="Menü">&#8942;</button>`;
+            <button class="c-btn" onclick="document.getElementById('galBox')?.scrollIntoView({behavior:'smooth'})" title="İndirilenler">&#8595;</button>
+            <div class="c-avatar" onclick="document.getElementById('pkg')?.scrollIntoView({behavior:'smooth'})" title="Üyelik">K</div>
+            <button class="c-btn" onclick="const m=document.getElementById('cMenuDrop');m.style.display=m.style.display==='block'?'none':'block';" title="Menü">&#8942;</button>`;
         document.body.insertBefore(bar, document.body.firstChild);
+
+        const drop = document.createElement('div'); drop.id = 'cMenuDrop';
+        drop.innerHTML = `
+            <button onclick="solMenuAcKapa();this.parentElement.style.display='none';">📂 Araçlar & Reklam Menüsü</button>
+            <hr style="border-color:#334155;margin:3px 0;">
+            <button onclick="temaDegis('')">🌌 Mor-Turkuaz Tema</button>
+            <button onclick="temaDegis('tema-acik')">☀️ Gündüz Açık Tema</button>
+            <button onclick="temaDegis('tema-vip')">👑 Altın-Zümrüt VIP</button>
+            <hr style="border-color:#334155;margin:3px 0;">
+            <button onclick="kopyala(siteAdresi, this);this.parentElement.style.display='none';">📋 Linki Kopyala</button>
+            <button onclick="window.open('https:/'+'/wa.me/?text='+encodeURIComponent('KadirAI Stüdyo: '+siteAdresi),'_blank');this.parentElement.style.display='none';">📲 WhatsApp Paylaş</button>
+            <button style="color:#facc15;" onclick="this.parentElement.style.display='none';yoneticiAc();">👑 Yönetici Paneli</button>`;
+        document.body.appendChild(drop);
     }
 
-    const yBtns = Array.from(document.querySelectorAll('button')).filter(b => b.innerText.includes('Yönetici'));
+    Array.from(document.querySelectorAll('button')).forEach(b => {
+        if(!b.closest('#chromeBar') && (b.innerText.includes('☰') || b.innerText.trim() === 'Menü')) b.style.display = 'none';
+    });
+    const yBtns = Array.from(document.querySelectorAll('button')).filter(b => b.innerText.includes('Yönetici') && !b.closest('#cMenuDrop'));
     if(yBtns.length > 1) yBtns[0].parentElement.style.display = 'none';
-
-    window.seciliOran = "width=1024&height=576";
-    const turSel = document.getElementById('turSel');
-    if(turSel && !document.getElementById('oranSel')) {
-        const d = document.createElement('div'); d.style.marginTop = "8px";
-        d.innerHTML = `<select id="oranSel" onchange="window.seciliOran=this.value" style="font-size:12px;"><option value="width=1024&height=576">🖥️ 16:9 Yatay (YouTube)</option><option value="width=576&height=1024">📱 9:16 Dikey (TikTok/Shorts)</option><option value="width=1024&height=1024">🖼️ 1:1 Kare (Instagram)</option></select>`;
-        turSel.parentNode.insertBefore(d, turSel.nextSibling);
-    }
-
-    const chatBox = document.getElementById('chatBox');
-    if(chatBox && !document.getElementById('ytBarKutu')) {
-        const yb = document.createElement('div'); yb.id = "ytBarKutu"; yb.style.cssText = "display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;";
-        yb.innerHTML = `<button class="btn-s" style="border-color:#ef4444;color:#fca5a5;" onclick="ytBaslikUret('YouTube')">▶️ YouTube Başlık (-1 Hak)</button><button class="btn-s" style="border-color:#38bdf8;color:#7dd3fc;" onclick="ytBaslikUret('TikTok / Reels')">🎵 TikTok Başlık (-1 Hak)</button>`;
-        chatBox.parentNode.insertBefore(yb, chatBox);
-    }
-    window.ytBaslikUret = function(pl) { const k = prompt(pl + " videonuzun konusu nedir?"); if(k && k.trim()){ document.getElementById('cInp').value = pl + " için şu konuda 5 viral başlık, açıklama ve 10 hashtag yaz: " + k.trim(); sohbetEt(); } };
-})();
-</script>
-
-<script>
-(function(){
-    const YONETICI_SIFRESI = "Sensizim1_";
-    const VIP_ANAHTAR = "kadir_vip_sinirsiz_2026";
-    const gizliVipLink = window.location.origin + window.location.pathname + "?vip=" + VIP_ANAHTAR;
-
-    const p = new URLSearchParams(window.location.search);
-    if(p.get('vip') === VIP_ANAHTAR) { localStorage.setItem('kai_vip_sinirsiz', 'EVET'); window.history.replaceState({}, document.title, window.location.pathname); alert('👑 KadirAI Ömür Boyu Sınırsız VIP Üyeliğiniz Aktif Edildi!'); }
-    if(localStorage.getItem('kai_vip_sinirsiz') === 'EVET') {
-        const s = () => { localStorage.setItem('kai_chat','9999'); localStorage.setItem('kai_img','9999'); localStorage.setItem('kai_vid','9999'); localStorage.setItem('kai_ses_hak','9999'); if(document.getElementById('qChat')) document.getElementById('qChat').innerText='∞/Sınırsız'; if(document.getElementById('qImg')) document.getElementById('qImg').innerText='∞/Sınırsız'; if(document.getElementById('qVid')) document.getElementById('qVid').innerText='∞/Sınırsız'; };
-        s(); setInterval(s, 1500);
-    }
-
-    const pkg = document.getElementById('pkg');
-    if(pkg && !document.getElementById('kadirEkPaket')) {
-        pkg.innerHTML = `
-        <div class="p-card"><h3>Günlük Paket</h3><div class="price">29,99 ₺ <small>/ 24 Saat</small></div><p style="font-size:12px;color:#94a3b8;margin-bottom:10px;">🎨 Sınırsız AI Görsel + 💬 Sınırsız Sohbet + 🎙️ 6 Dilli Ses Stüdyosu</p><div class="p-btns"><button class="btn" onclick="git('54754168')">💳 Kartla Al</button><button class="btn-s" onclick="havale('Günlük Paket (29,99 TL)')">🏦 IBAN Öde</button></div></div>
-        <div class="p-card best"><h3>⭐ Aylık Paket</h3><div class="price">199,99 ₺ <small>/ 30 Gün</small></div><p style="font-size:12px;color:#cbd5e1;margin-bottom:10px;">🎨 Sınırsız AI Görsel & Sahne + 💬 Sınırsız Sohbet + 🎙️ Ses Stüdyosu + Reklamsız</p><div class="p-btns"><button class="btn" onclick="git('54754225')">💳 Kartla Al</button><button class="btn-s" onclick="havale('Aylık Paket (199,99 TL)')">🏦 IBAN Öde</button></div></div>
-        <div class="p-card"><h3>👑 Yıllık Sınırsız VIP</h3><div class="price">799,99 ₺ <small>/ 365 Gün</small></div><p style="font-size:12px;color:#facc15;margin-bottom:10px;">∞ 365 Gün Tamamen Sınırsız Tüm Stüdyo Araçları + VIP Öncelik</p><div class="p-btns"><button class="btn" onclick="git('54754257')">💳 Kartla Al</button><button class="btn-s" onclick="havale('Yıllık Sınırsız VIP (799,99 TL)')">🏦 IBAN Öde</button></div></div>`;
-
-        const alt = document.createElement('div'); alt.id = "kadirEkPaket";
-        alt.innerHTML = `
-        <div class="panel" style="margin-top:12px;border-color:#10b981;background:rgba(16,185,129,0.08);">
-            <h3 style="color:#34d399;">🔑 Otomatik Paket Aktivasyonu</h3>
-            <p style="font-size:12px;color:#cbd5e1;margin:6px 0 10px;">Ödeme sonrası size iletilen aktivasyon kodunu girerek paketinizi anında açın:</p>
-            <div style="display:flex;gap:8px;max-width:420px;margin:0 auto;flex-wrap:wrap;">
-                <input type="text" id="aktKodInp" placeholder="Örn: KAI-G4824" style="flex:1;min-width:140px;text-transform:uppercase;">
-                <button class="btn" onclick="kodAktifEt()">Paketi Aç</button>
-            </div>
-        </div>
-        <div class="panel" style="margin-top:14px;">
-            <h3>❓ Sıkça Sorulan Sorular (SSS)</h3>
-            <div style="text-align:left;font-size:12px;margin-top:10px;display:flex;flex-direction:column;gap:8px;">
-                <div style="background:#090d16;padding:10px;border-radius:10px;border:1px solid #1e293b;"><b>Ücretsiz haklarım bittiğinde ne yapabilirim?</b><p style="color:#94a3b8;margin-top:4px;">Sol menüdeki 30 saniyelik ödüllü reklamı izleyerek +1 hak kazanabilir, arkadaşınızı davet edebilir veya paket satın alabilirsiniz.</p></div>
-                <div style="background:#090d16;padding:10px;border-radius:10px;border:1px solid #1e293b;"><b>Ödeme yaptıktan sonra paketim nasıl açılır?</b><p style="color:#94a3b8;margin-top:4px;">Size iletilen tek kullanımlık aktivasyon kodunu yukarıdaki kutuya yazdığınız saniye paketiniz otomatik tanımlanır.</p></div>
-            </div>
-        </div>`;
-        pkg.parentNode.insertBefore(alt, pkg.nextSibling);
-    }
-
-    function kodGecerliMi(kod) {
-        const m = kod.match(/^KAI-([GAY])(\d{4})(\d)$/);
-        if(!m) return null;
-        return (m[2].split('').reduce((a,b) => a + parseInt(b), 0) % 10 === parseInt(m[3])) ? m[1] : null;
-    }
-
-    window.yeniKodUret = function(tip) {
-        const r = Math.floor(1000 + Math.random() * 9000).toString();
-        const kontrol = r.split('').reduce((a,b) => a + parseInt(b), 0) % 10;
-        document.getElementById('uretilenKodKutusu').value = "KAI-" + tip + r + kontrol;
-    };
-
-    window.kodWpGonder = function() {
-        const kod = document.getElementById('uretilenKodKutusu').value;
-        if(!kod) { alert("Önce yukarıdaki butonlardan birine basıp kod üretin."); return; }
-        const mesaj = encodeURIComponent("Merhaba! KadirAI Stüdyo paket aktivasyon kodunuz: " + kod + "\nSitedeki 'Otomatik Paket Aktivasyonu' kutusuna girerek hemen kullanabilirsiniz.");
-        window.open("https:/" + "/wa.me/?text=" + mesaj, "_blank");
-    };
-
-    window.kodAktifEt = function() {
-        const girilen = (document.getElementById('aktKodInp').value || "").trim().toUpperCase();
-        let kul = JSON.parse(localStorage.getItem('kai_kul_kodlar') || '[]');
-        if(!girilen) { alert("Lütfen size verilen aktivasyon kodunu yazın."); return; }
-        if(kul.includes(girilen)) { alert("❌ Bu kod daha önce kullanılmış!"); return; }
-        const tip = kodGecerliMi(girilen);
-        if(!tip) { alert("❌ Geçersiz aktivasyon kodu!"); return; }
-        kul.push(girilen); localStorage.setItem('kai_kul_kodlar', JSON.stringify(kul));
-        localStorage.setItem('kai_chat','9999'); localStorage.setItem('kai_img','9999'); localStorage.setItem('kai_vid','9999'); localStorage.setItem('kai_ses_hak','9999');
-        if(tip === "G") alert("✅ Günlük Paket (29,99 TL - Sınırsız Stüdyo) aktif edildi!");
-        else if(tip === "A") alert("✅ Aylık Paket (199,99 TL - Sınırsız Stüdyo) aktif edildi!");
-        else if(tip === "Y") { localStorage.setItem('kai_vip_sinirsiz','EVET'); alert("👑 Yıllık Sınırsız VIP Paketiniz (799,99 TL) aktif edildi!"); }
-        location.reload();
-    };
-
-    window.yoneticiAc = function() {
-        const m = document.getElementById('yMod');
-        if(m.style.display !== 'flex') {
-            const girilen = prompt("🔐 Yönetici Şifresini Girin:");
-            if(girilen !== YONETICI_SIFRESI) { alert("❌ Hatalı yönetici şifresi!"); return; }
-        }
-        let l = JSON.parse(localStorage.getItem('kai_sip') || '[]');
-        let r = parseInt(localStorage.getItem('kai_rek') || '0');
-        let sipTop = l.filter(x => x.tip !== 'Ödüllü Reklam').reduce((a, b) => a + b.tutar, 0);
-        let rekTop = (r * 0.25).toFixed(2);
-        document.getElementById('yOzet').innerHTML = `
-            📦 Siparişler: <b>${sipTop} ₺</b> | 📺 Reklam: <b>${r} Adet</b> (<b>${rekTop} ₺</b>)<br>
-            💰 Toplam Akış: <b>${(sipTop + parseFloat(rekTop)).toFixed(2)} ₺</b>
-            <div style="margin-top:10px;padding-top:10px;border-top:1px solid #1e293b;text-align:left;">
-                <small style="color:#facc15;font-weight:bold;">👑 Gizli Ömür Boyu Sınırsız VIP Link:</small>
-                <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;">
-                    <input type="text" readonly value="${gizliVipLink}" style="flex:1;min-width:140px;font-size:11px;padding:6px;background:#020617;color:#38bdf8;border:1px solid #334155;">
-                    <button class="btn-s" onclick="kopyala('${gizliVipLink}', this)">Kopyala</button>
-                </div>
-            </div>
-            <div style="margin-top:10px;padding-top:10px;border-top:1px solid #1e293b;text-align:left;">
-                <small style="color:#34d399;font-weight:bold;">🔑 Müşteri İçin Tek Kullanımlık Kod Üret:</small>
-                <div style="display:flex;gap:4px;flex-wrap:wrap;margin:6px 0;">
-                    <button class="btn-s" onclick="yeniKodUret('G')">+ Günlük (29,99₺)</button>
-                    <button class="btn-s" onclick="yeniKodUret('A')">+ Aylık (199,99₺)</button>
-                    <button class="btn-s" onclick="yeniKodUret('Y')">+ Yıllık (799,99₺)</button>
-                </div>
-                <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                    <input type="text" id="uretilenKodKutusu" readonly placeholder="Butona basıp kod üretin..." style="flex:1;min-width:120px;font-size:12px;padding:6px;background:#020617;color:#facc15;border:1px solid #334155;font-weight:bold;">
-                    <button class="btn-s" onclick="kopyala(document.getElementById('uretilenKodKutusu').value, this)">Kopyala</button>
-                    <button class="btn-s" style="border-color:#10b981;color:#34d399;" onclick="kodWpGonder()">📲 WhatsApp Gönder</button>
-                </div>
-            </div>`;
-        document.getElementById('yListe').innerHTML = l.length ? l.map(x => `<div style="padding:8px;border-bottom:1px solid #1e293b;"><b>${x.tip}</b> — ${x.detay} (<span style="color:#f472b6;">${x.tutar} ₺</span>)<br><small style="color:#64748b;">${x.tarih}</small></div>`).join('') : "<p style='color:#94a3b8;text-align:center;'>Henüz kayıt yok.</p>";
-        ac('yMod');
-    };
 })();
 </script>
 
