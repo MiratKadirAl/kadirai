@@ -461,5 +461,126 @@
     }
 })();
 </script>
+<script>
+(function(){
+    // 1. PAKET KARTLARINI VE KOTALARINI GÜNCELLE (GÜNLÜK 10/10, AYLIK 300/300, YILLIK SINIRSIZ)
+    const pkg = document.getElementById('pkg');
+    if(pkg) {
+        pkg.innerHTML = `
+        <div class="p-card">
+            <h3>Günlük Paket</h3>
+            <div class="price">49 ₺ <small>/ 24 Saat</small></div>
+            <p style="font-size:12px;color:#94a3b8;margin-bottom:10px;">🎬 10 Video + 🎨 10 Görsel + 💬 Sınırsız Sohbet</p>
+            <div class="p-btns">
+                <button class="btn" onclick="git('54754168')">💳 Kartla Al</button>
+                <button class="btn-s" onclick="havale('Günlük Paket (49 TL - 10 Video/10 Görsel)')">🏦 IBAN Öde</button>
+            </div>
+        </div>
+        <div class="p-card best">
+            <h3>⭐ Aylık Paket</h3>
+            <div class="price">499 ₺ <small>/ 30 Gün</small></div>
+            <p style="font-size:12px;color:#cbd5e1;margin-bottom:10px;">🎬 300 Video + 🎨 300 Görsel + 💬 Sınırsız Sohbet + Reklamsız</p>
+            <div class="p-btns">
+                <button class="btn" onclick="git('54754225')">💳 Kartla Al</button>
+                <button class="btn-s" onclick="havale('Aylık Paket (499 TL - 300 Video/300 Görsel)')">🏦 IBAN Öde</button>
+            </div>
+        </div>
+        <div class="p-card">
+            <h3>👑 Yıllık Sınırsız VIP</h3>
+            <div class="price">3.990 ₺ <small>/ 365 Gün</small></div>
+            <p style="font-size:12px;color:#facc15;margin-bottom:10px;">∞ Tamamen Sınırsız Video, Görsel & Sohbet + VIP Öncelik</p>
+            <div class="p-btns">
+                <button class="btn" onclick="git('54754257')">💳 Kartla Al</button>
+                <button class="btn-s" onclick="havale('Yıllık Sınırsız VIP (3.990 TL)')">🏦 IBAN Öde</button>
+            </div>
+        </div>`;
+
+        const kutu = document.createElement('div');
+        kutu.className = "panel";
+        kutu.style.cssText = "margin-top:12px;border-color:#10b981;background:rgba(16,185,129,0.08);";
+        kutu.innerHTML = `
+            <h3 style="color:#34d399;">🔑 Otomatik Paket Aktivasyonu</h3>
+            <p style="font-size:12px;color:#cbd5e1;margin:6px 0 10px;">Ödeme sonrası size iletilen aktivasyon kodunu girerek paketinizi anında açın:</p>
+            <div style="display:flex;gap:8px;max-width:420px;margin:0 auto;">
+                <input type="text" id="aktKodInp" placeholder="Örn: KAI-G4824" style="text-transform:uppercase;">
+                <button class="btn" onclick="kodAktifEt()" style="white-space:nowrap;">Paketi Aç</button>
+            </div>`;
+        pkg.parentNode.insertBefore(kutu, pkg.nextSibling);
+    }
+
+    // 2. MATEMATİKSEL KONTROLLÜ, TEKRARSIZ KOD DOĞRULAMA MOTORU
+    function kodGecerliMi(kod) {
+        const m = kod.match(/^KAI-([GAY])(\d{4})(\d)$/);
+        if(!m) return null;
+        const tip = m[1], rakamlar = m[2], kontrol = parseInt(m[3]);
+        const toplam = rakamlar.split('').reduce((a,b) => a + parseInt(b), 0) % 10;
+        return (toplam === kontrol) ? tip : null;
+    }
+
+    window.yeniKodUret = function(tip) {
+        const r = Math.floor(1000 + Math.random() * 9000).toString();
+        const kontrol = r.split('').reduce((a,b) => a + parseInt(b), 0) % 10;
+        const kod = "KAI-" + tip + r + kontrol;
+        document.getElementById('uretilenKodKutusu').value = kod;
+    };
+
+    window.kodWpGonder = function() {
+        const kod = document.getElementById('uretilenKodKutusu').value;
+        if(!kod) { alert("Önce yukarıdaki butonlardan birine basıp kod üretin."); return; }
+        const mesaj = encodeURIComponent("Merhaba! KadirAI Stüdyo paket aktivasyon kodunuz: " + kod + "\nSitedeki 'Otomatik Paket Aktivasyonu' kutusuna girerek hemen kullanabilirsiniz.");
+        window.open("https://wa.me" + mesaj, "_blank");
+    };
+
+    window.kodAktifEt = function() {
+        const girilen = (document.getElementById('aktKodInp').value || "").trim().toUpperCase();
+        let kullanilanlar = JSON.parse(localStorage.getItem('kai_kul_kodlar') || '[]');
+        if(!girilen) { alert("Lütfen size verilen aktivasyon kodunu yazın."); return; }
+        if(kullanilanlar.includes(girilen)) { alert("❌ Bu kod daha önce kullanılmış!"); return; }
+
+        const tip = kodGecerliMi(girilen);
+        if(!tip) { alert("❌ Geçersiz aktivasyon kodu! Lütfen kodu kontrol edin."); return; }
+
+        kullanilanlar.push(girilen);
+        localStorage.setItem('kai_kul_kodlar', JSON.stringify(kullanilanlar));
+
+        if(tip === "G") {
+            localStorage.setItem('kai_chat', '9999'); localStorage.setItem('kai_img', '10'); localStorage.setItem('kai_vid', '10');
+            alert("✅ Günlük Paket (10 Video + 10 Görsel + Sınırsız Sohbet) başarıyla aktif edildi!");
+        } else if(tip === "A") {
+            localStorage.setItem('kai_chat', '9999'); localStorage.setItem('kai_img', '300'); localStorage.setItem('kai_vid', '300');
+            alert("✅ Aylık Paket (300 Video + 300 Görsel + Sınırsız Sohbet) başarıyla aktif edildi!");
+        } else if(tip === "Y") {
+            localStorage.setItem('kai_vip_sinirsiz', 'EVET');
+            localStorage.setItem('kai_chat', '9999'); localStorage.setItem('kai_img', '9999'); localStorage.setItem('kai_vid', '9999');
+            alert("👑 Yıllık Sınırsız VIP Paketiniz başarıyla aktif edildi!");
+        }
+        location.reload();
+    };
+
+    // 3. YÖNETİCİ PANELİNE TEK TIKLA KOD ÜRETİCİ VE WHATSAPP GÖNDERME BUTONU EKLE
+    const eskiYonetici = window.yoneticiAc;
+    window.yoneticiAc = function() {
+        eskiYonetici();
+        const ozet = document.getElementById('yOzet');
+        if(ozet && !document.getElementById('uretilenKodKutusu')) {
+            const uretici = document.createElement('div');
+            uretici.style.cssText = "margin-top:10px;padding-top:10px;border-top:1px solid #1e293b;text-align:left;";
+            uretici.innerHTML = `
+                <small style="color:#34d399;font-weight:bold;">🔑 Müşteri İçin Tek Kullanımlık Kod Üret & Gönder:</small>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;margin:6px 0;">
+                    <button class="btn-s" onclick="yeniKodUret('G')">+ Günlük (49₺)</button>
+                    <button class="btn-s" onclick="yeniKodUret('A')">+ Aylık (499₺)</button>
+                    <button class="btn-s" onclick="yeniKodUret('Y')">+ Yıllık (3.990₺)</button>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <input type="text" id="uretilenKodKutusu" readonly placeholder="Butona basıp kod üretin..." style="flex:1;min-width:130px;font-size:12px;padding:6px;background:#020617;color:#facc15;border:1px solid #334155;font-weight:bold;">
+                    <button class="btn-s" onclick="kopyala(document.getElementById('uretilenKodKutusu').value, this)">Kopyala</button>
+                    <button class="btn-s" style="border-color:#10b981;color:#34d399;" onclick="kodWpGonder()">📲 WhatsApp Gönder</button>
+                </div>`;
+            ozet.appendChild(uretici);
+        }
+    };
+})();
+</script>
 
 </html>
