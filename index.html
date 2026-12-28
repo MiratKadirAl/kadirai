@@ -997,5 +997,34 @@
     document.body.appendChild(orta);
 })();
 </script>
+<style>
+  @media (min-width: 1150px) {
+    /* 1. HOŞ GELDİNİZ YAZISI EN SOLDAN SAĞ HEDİYELER KUTUSUNA KADAR BOYDAN BOYA YAYILSIN */
+    .hg-sol-alan { width: calc(100vw - 365px) !important; flex: none !important; justify-content: space-between !important; padding: 0 12px !important; }
+    .hg-harfler { width: 100% !important; display: flex !important; justify-content: space-between !important; font-size: clamp(28px, 3.8vw, 48px) !important; letter-spacing: 0 !important; }
+    .hg-sag-hediye { width: 325px !important; }
+
+    /* 2. SOL STÜDYO RAHAT GENİŞLİKTE KALSIN, ARADAKİ YEŞİL BOŞLUK TAMAMEN KAPANSIN */
+    .wrap, .container, body > div:not(#chromeBar):not(#kadirUstSabitPanel):not(#kadirHosgeldinSerit):not(#sag2x2ReklamAlani):not(#ortaVipAraclar):not(#cMenuDrop) {
+      margin-left: 14px !important;
+      margin-right: 765px !important;
+      max-width: calc(100vw - 790px) !important;
+      width: calc(100vw - 790px) !important;
+    }
+
+    /* 3. ORTADAKİ 3 VIP ARACI GENİŞLETİLİP SAĞDAKİ REKLAMLARIN HEMEN SOLUNA YERLEŞSİN */
+    #ortaVipAraclar {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 12px !important;
+      position: fixed !important;
+      top: 184px !important;
+      right: 342px !important;
+      width: 405px !important;
+      z-index: 8999 !important;
+    }
+    #sag2x2ReklamAlani { width: 322px !important; right: 10px !important; top: 184px !important; }
+  }
+</style>
 
 </html>
