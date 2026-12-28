@@ -524,16 +524,16 @@
     const p = new URLSearchParams(window.location.search);
     if(p.get('vip') === VIP_ANAHTAR) { localStorage.setItem('kai_vip_sinirsiz', 'EVET'); window.history.replaceState({}, document.title, window.location.pathname); alert('👑 KadirAI Ömür Boyu Sınırsız VIP Üyeliğiniz Aktif Edildi!'); }
     if(localStorage.getItem('kai_vip_sinirsiz') === 'EVET') {
-        const s = () => { localStorage.setItem('kai_chat','9999'); localStorage.setItem('kai_img','9999'); localStorage.setItem('kai_vid','9999'); if(document.getElementById('qChat')) document.getElementById('qChat').innerText='∞/Sınırsız'; if(document.getElementById('qImg')) document.getElementById('qImg').innerText='∞/Sınırsız'; if(document.getElementById('qVid')) document.getElementById('qVid').innerText='∞/Sınırsız'; };
+        const s = () => { localStorage.setItem('kai_chat','9999'); localStorage.setItem('kai_img','9999'); localStorage.setItem('kai_vid','9999'); localStorage.setItem('kai_ses_hak','9999'); if(document.getElementById('qChat')) document.getElementById('qChat').innerText='∞/Sınırsız'; if(document.getElementById('qImg')) document.getElementById('qImg').innerText='∞/Sınırsız'; if(document.getElementById('qVid')) document.getElementById('qVid').innerText='∞/Sınırsız'; };
         s(); setInterval(s, 1500);
     }
 
     const pkg = document.getElementById('pkg');
     if(pkg && !document.getElementById('kadirEkPaket')) {
         pkg.innerHTML = `
-        <div class="p-card"><h3>Günlük Paket</h3><div class="price">49 ₺ <small>/ 24 Saat</small></div><p style="font-size:12px;color:#94a3b8;margin-bottom:10px;">🎬 10 Video + 🎨 10 Görsel + 💬 Sınırsız Sohbet</p><div class="p-btns"><button class="btn" onclick="git('54754168')">💳 Kartla Al</button><button class="btn-s" onclick="havale('Günlük Paket (49 TL - 10 Video/10 Görsel)')">🏦 IBAN Öde</button></div></div>
-        <div class="p-card best"><h3>⭐ Aylık Paket</h3><div class="price">499 ₺ <small>/ 30 Gün</small></div><p style="font-size:12px;color:#cbd5e1;margin-bottom:10px;">🎬 300 Video + 🎨 300 Görsel + 💬 Sınırsız Sohbet + Reklamsız</p><div class="p-btns"><button class="btn" onclick="git('54754225')">💳 Kartla Al</button><button class="btn-s" onclick="havale('Aylık Paket (499 TL - 300 Video/300 Görsel)')">🏦 IBAN Öde</button></div></div>
-        <div class="p-card"><h3>👑 Yıllık Sınırsız VIP</h3><div class="price">3.990 ₺ <small>/ 365 Gün</small></div><p style="font-size:12px;color:#facc15;margin-bottom:10px;">∞ Tamamen Sınırsız Video, Görsel & Sohbet</p><div class="p-btns"><button class="btn" onclick="git('54754257')">💳 Kartla Al</button><button class="btn-s" onclick="havale('Yıllık Sınırsız VIP (3.990 TL)')">🏦 IBAN Öde</button></div></div>`;
+        <div class="p-card"><h3>Günlük Paket</h3><div class="price">29,99 ₺ <small>/ 24 Saat</small></div><p style="font-size:12px;color:#94a3b8;margin-bottom:10px;">🎨 Sınırsız AI Görsel + 💬 Sınırsız Sohbet + 🎙️ 6 Dilli Ses Stüdyosu</p><div class="p-btns"><button class="btn" onclick="git('54754168')">💳 Kartla Al</button><button class="btn-s" onclick="havale('Günlük Paket (29,99 TL)')">🏦 IBAN Öde</button></div></div>
+        <div class="p-card best"><h3>⭐ Aylık Paket</h3><div class="price">199,99 ₺ <small>/ 30 Gün</small></div><p style="font-size:12px;color:#cbd5e1;margin-bottom:10px;">🎨 Sınırsız AI Görsel & Sahne + 💬 Sınırsız Sohbet + 🎙️ Ses Stüdyosu + Reklamsız</p><div class="p-btns"><button class="btn" onclick="git('54754225')">💳 Kartla Al</button><button class="btn-s" onclick="havale('Aylık Paket (199,99 TL)')">🏦 IBAN Öde</button></div></div>
+        <div class="p-card"><h3>👑 Yıllık Sınırsız VIP</h3><div class="price">799,99 ₺ <small>/ 365 Gün</small></div><p style="font-size:12px;color:#facc15;margin-bottom:10px;">∞ 365 Gün Tamamen Sınırsız Tüm Stüdyo Araçları + VIP Öncelik</p><div class="p-btns"><button class="btn" onclick="git('54754257')">💳 Kartla Al</button><button class="btn-s" onclick="havale('Yıllık Sınırsız VIP (799,99 TL)')">🏦 IBAN Öde</button></div></div>`;
 
         const alt = document.createElement('div'); alt.id = "kadirEkPaket";
         alt.innerHTML = `
@@ -571,7 +571,7 @@
         const kod = document.getElementById('uretilenKodKutusu').value;
         if(!kod) { alert("Önce yukarıdaki butonlardan birine basıp kod üretin."); return; }
         const mesaj = encodeURIComponent("Merhaba! KadirAI Stüdyo paket aktivasyon kodunuz: " + kod + "\nSitedeki 'Otomatik Paket Aktivasyonu' kutusuna girerek hemen kullanabilirsiniz.");
-        window.open("https:/" + "/https://whatsapp.com" + mesaj, "_blank");
+        window.open("https:/" + "/wa.me/?text=" + mesaj, "_blank");
     };
 
     window.kodAktifEt = function() {
@@ -582,9 +582,10 @@
         const tip = kodGecerliMi(girilen);
         if(!tip) { alert("❌ Geçersiz aktivasyon kodu!"); return; }
         kul.push(girilen); localStorage.setItem('kai_kul_kodlar', JSON.stringify(kul));
-        if(tip === "G") { localStorage.setItem('kai_chat','9999'); localStorage.setItem('kai_img','10'); localStorage.setItem('kai_vid','10'); alert("✅ Günlük Paket (10 Video + 10 Görsel) aktif edildi!"); }
-        else if(tip === "A") { localStorage.setItem('kai_chat','9999'); localStorage.setItem('kai_img','300'); localStorage.setItem('kai_vid','300'); alert("✅ Aylık Paket (300 Video + 300 Görsel) aktif edildi!"); }
-        else if(tip === "Y") { localStorage.setItem('kai_vip_sinirsiz','EVET'); localStorage.setItem('kai_chat','9999'); localStorage.setItem('kai_img','9999'); localStorage.setItem('kai_vid','9999'); alert("👑 Yıllık Sınırsız VIP Paketiniz aktif edildi!"); }
+        localStorage.setItem('kai_chat','9999'); localStorage.setItem('kai_img','9999'); localStorage.setItem('kai_vid','9999'); localStorage.setItem('kai_ses_hak','9999');
+        if(tip === "G") alert("✅ Günlük Paket (29,99 TL - Sınırsız Stüdyo) aktif edildi!");
+        else if(tip === "A") alert("✅ Aylık Paket (199,99 TL - Sınırsız Stüdyo) aktif edildi!");
+        else if(tip === "Y") { localStorage.setItem('kai_vip_sinirsiz','EVET'); alert("👑 Yıllık Sınırsız VIP Paketiniz (799,99 TL) aktif edildi!"); }
         location.reload();
     };
 
@@ -611,9 +612,9 @@
             <div style="margin-top:10px;padding-top:10px;border-top:1px solid #1e293b;text-align:left;">
                 <small style="color:#34d399;font-weight:bold;">🔑 Müşteri İçin Tek Kullanımlık Kod Üret:</small>
                 <div style="display:flex;gap:4px;flex-wrap:wrap;margin:6px 0;">
-                    <button class="btn-s" onclick="yeniKodUret('G')">+ Günlük (49₺)</button>
-                    <button class="btn-s" onclick="yeniKodUret('A')">+ Aylık (499₺)</button>
-                    <button class="btn-s" onclick="yeniKodUret('Y')">+ Yıllık (3.990₺)</button>
+                    <button class="btn-s" onclick="yeniKodUret('G')">+ Günlük (29,99₺)</button>
+                    <button class="btn-s" onclick="yeniKodUret('A')">+ Aylık (199,99₺)</button>
+                    <button class="btn-s" onclick="yeniKodUret('Y')">+ Yıllık (799,99₺)</button>
                 </div>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;">
                     <input type="text" id="uretilenKodKutusu" readonly placeholder="Butona basıp kod üretin..." style="flex:1;min-width:120px;font-size:12px;padding:6px;background:#020617;color:#facc15;border:1px solid #334155;font-weight:bold;">
