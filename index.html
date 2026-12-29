@@ -700,5 +700,72 @@
   });
 })();
 </script>
+  <script id="kai-lock-owner-only">
+(function () {
+  var PASS_KEY = "kadirai_admin_pass_v1";
+  if (!localStorage.getItem(PASS_KEY)) localStorage.setItem(PASS_KEY, "kadir2026");
+
+  // 1) Üstteki rozetleri ve 3 butonu tamamen sil/gizle
+  var style = document.getElementById("kai-owner-only-style");
+  if (!style) {
+    style = document.createElement("style");
+    style.id = "kai-owner-only-style";
+    style.textContent =
+      "#statChat,#statMode,#vipBanner,.vip-banner,#view-admin,#kaiSimpleVipBox,.counter-box{display:none !important;}" +
+      "body.kai-owner-open #view-admin,body.kai-owner-open #kaiSimpleVipBox,body.kai-owner-open .counter-box{display:block !important;}";
+    document.head.appendChild(style);
+  }
+
+  ["statChat", "statMode", "vipBanner"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.remove();
+  });
+
+  document.querySelectorAll(".subbar .pills:last-child button").forEach(function (btn) {
+    var t = (btn.textContent || "").trim();
+    if (/Paketler|Yönetici Paneli|Giriş|Ücretsiz Giriş|SEN/i.test(t)) {
+      btn.remove();
+    }
+  });
+
+  // 2) Yönetici panelini ve içindekileri varsayılan olarak gizle
+  var adminSec = document.getElementById("view-admin");
+  if (adminSec) {
+    adminSec.style.setProperty("display", "none", "important");
+  }
+
+  // 3) Sadece senin için gizli açma kısayolu: Ctrl + Shift + Y (şifre sorar)
+  function unlockOwner() {
+    var p = prompt("Yönetici şifresi:");
+    if (p === null) return;
+    if (p === localStorage.getItem(PASS_KEY)) {
+      sessionStorage.setItem("kadirai_admin_auth", "1");
+      document.body.classList.add("kai-owner-open");
+      if (adminSec) adminSec.style.setProperty("display", "block", "important");
+      var lockBox = document.getElementById("adminLockBox");
+      var panelBox = document.getElementById("adminPanelBox");
+      if (lockBox) lockBox.style.display = "none";
+      if (panelBox) panelBox.style.display = "block";
+      if (typeof window.renderGuestCounter === "function") window.renderGuestCounter();
+      if (typeof window.renderVipLinks === "function") window.renderVipLinks();
+    } else {
+      alert("Şifre hatalı.");
+    }
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.ctrlKey && e.shiftKey && (e.key === "Y" || e.key === "y")) {
+      e.preventDefault();
+      unlockOwner();
+    }
+  });
+
+  // 4) Daha önce açık kalmışsa ziyaretçide kapat; senin oturumundaysa aç
+  if (sessionStorage.getItem("kadirai_admin_auth") === "1") {
+    document.body.classList.add("kai-owner-open");
+    if (adminSec) adminSec.style.setProperty("display", "block", "important");
+  }
+})();
+</script>
 </body>
 </html>
