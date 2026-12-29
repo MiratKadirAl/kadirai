@@ -858,5 +858,26 @@
   }
 })();
 </script>
+  <script id="kai-header-fix">
+(function () {
+  // 1) En üstteki telefon numarasını kaldır
+  document.querySelectorAll(".topbar .muted").forEach(function (el) {
+    if ((el.textContent || "").includes("544 894 09 12")) {
+      el.remove();
+    }
+  });
+
+  // 2) Renkli yazıyı kaymadan yukarıda sabit tut
+  var style = document.getElementById("kai-fixed-welcome");
+  if (!style) {
+    style = document.createElement("style");
+    style.id = "kai-fixed-welcome";
+    style.textContent =
+      ".topbar{position:sticky !important;top:0 !important;z-index:9999 !important;}" +
+      "marquee, .marquee, .scroll-text{animation:none !important;transform:none !important;}";
+    document.head.appendChild(style);
+  }
+})();
+</script>
 </body>
 </html>
