@@ -1093,5 +1093,169 @@ var kMod = "dikey", kIdx = 0;
 })();
 </script>
   <script>document.querySelectorAll("#kaiKesinReklamlar>div")[3]?.setAttribute("onclick","window.open('https://www.shopier.com/kadiroyunyayinlari/54830036','_blank','noopener')");</script>
+  <script>
+(function () {
+  /* 1) KALICI VIP LINK & GUNLUK SAYAC */
+  async function initVipAndCounter() {
+    const params = new URLSearchParams(window.location.search);
+    const v = (params.get("vip") || "").trim();
+    if (v === "kadir_vip_99" || v.startsWith("vip_")) {
+      localStorage.setItem("kadir_vip_ok", "1");
+      localStorage.setItem("kadir_vip_code", v);
+    }
+    const isVip =
+      localStorage.getItem("kadir_vip_ok") === "1" ||
+      v === "kadir_vip_99" ||
+      v.startsWith("vip_");
+
+    if (isVip) {
+      window.isPrivileged = true;
+    }
+
+    const el = document.getElementById("guestCountNum");
+    if (!el) return;
+    const gun = new Date().toISOString().slice(0, 10);
+    const url = "https://api.counterapi.dev/v1/kadirai_v2_" + gun + "/visits";
+    try {
+      const r = await fetch(isVip ? url : url + "/up");
+      const j = await r.json();
+      el.textContent = String((j && j.count) || 0);
+    } catch {
+      el.textContent = "0";
+    }
+  }
+
+  /* 2) GORSEL & VIDEO SAHNE MOTORU */
+  function drawScene(cv, p, t, isVid) {
+    const cx = cv.getContext("2d");
+    const g = cx.createLinearGradient(0, 0, 1280, 720);
+    g.addColorStop(0, "#0b132b");
+    g.addColorStop(0.5, "#1c2541");
+    g.addColorStop(1, "#3a506b");
+    cx.fillStyle = g;
+    cx.fillRect(0, 0, 1280, 720);
+
+    cx.strokeStyle = "rgba(255,255,255,0.16)";
+    for (let i = 0; i < 8; i++) {
+      const x = ((i * 190 + t * (isVid ? 36 : 0)) % 1400) - 80;
+      cx.beginPath();
+      cx.moveTo(x, 0);
+      cx.lineTo(x + 260, 720);
+      cx.stroke();
+    }
+
+    cx.fillStyle = "rgba(0,0,0,0.72)";
+    cx.fillRect(60, 185, 1160, 350);
+    cx.fillStyle = "#4ade80";
+    cx.font = "bold 38px Arial";
+    cx.fillText((isVid ? "VİDEO SAHNE #" : "GÖRSEL SAHNE #") + t, 100, 250);
+
+    cx.fillStyle = "#f8fafc";
+    cx.font = "30px Arial";
+    const words = p.split(/\s+/);
+    let line = "", y = 325;
+    for (const w of words) {
+      const test = line + w + " ";
+      if (cx.measureText(test).width > 1060) {
+        cx.fillText(line, 100, y);
+        line = w + " ";
+        y += 44;
+      } else {
+        line = test;
+      }
+    }
+    cx.fillText(line, 100, y);
+  }
+
+  async function runMedia(isVid) {
+    const ta = document.getElementById("studioPrompt") || document.querySelector("textarea");
+    const out = document.getElementById("studioOut") || document.body;
+    const p = (ta && ta.value || "").trim() || "Sinematik sahne";
+    const cv = document.createElement("canvas");
+    cv.width = 1280;
+    cv.height = 720;
+    drawScene(cv, p, 1, isVid);
+
+    if (!isVid) {
+      const u = cv.toDataURL("image/png");
+      out.innerHTML =
+        "<div style='padding:12px;background:#0f172a;border-radius:8px;'>" +
+        "<img src='" + u + "' style='width:100%;border-radius:8px;'><br>" +
+        "<a href='" + u + "' download='kadirai-gorsel.png' style='color:#38bdf8;'>Görseli İndir</a>" +
+        "</div>";
+      if (typeof window.galeriEkle === "function") window.galeriEkle("AI Görsel", p);
+      return;
+    }
+
+    try {
+      if (!cv.captureStream || typeof MediaRecorder === "undefined") throw new Error("yok");
+      const st = cv.captureStream(20);
+      const rec = new MediaRecorder(st);
+      const ch = [];
+      rec.ondataavailable = (e) => { if (e.data && e.data.size) ch.push(e.data); };
+      const done = new Promise((res, rej) => { rec.onstop = res; rec.onerror = rej; });
+      out.innerHTML = "<div style='padding:12px;background:#0f172a;border-radius:8px;color:#facc15;'>Video işleniyor...</div>";
+      rec.start();
+      for (let i = 1; i <= 30; i++) {
+        drawScene(cv, p, i, true);
+        await new Promise((r) => setTimeout(r, 50));
+      }
+      rec.stop();
+      await done;
+      const b = new Blob(ch, { type: "video/webm" });
+      if (!b.size) throw new Error("bos");
+      const u = URL.createObjectURL(b);
+      out.innerHTML =
+        "<div style='padding:12px;background:#0f172a;border-radius:8px;'>" +
+        "<video src='" + u + "' controls autoplay loop muted playsinline style='width:100%;border-radius:8px;background:#000;'></video><br>" +
+        "<a href='" + u + "' download='kadirai-video.webm' style='color:#38bdf8;'>Videoyu İndir</a>" +
+        "</div>";
+      if (typeof window.galeriEkle === "function") window.galeriEkle("Video Sahne", p);
+    } catch {
+      drawScene(cv, p, 2, true);
+      const u = cv.toDataURL("image/png");
+      out.innerHTML =
+        "<div style='padding:12px;background:#0f172a;border-radius:8px;'>" +
+        "<img src='" + u + "' style='width:100%;border-radius:8px;'><br>" +
+        "<a href='" + u + "' download='kadirai-sahne.png' style='color:#38bdf8;'>Sahneyi İndir</a>" +
+        "</div>";
+      if (typeof window.galeriEkle === "function") window.galeriEkle("Video Sahne", p);
+    }
+  }
+
+  /* 3) TUM BUTONLARI BAGLA (GORSEL, VIDEO, PROMPT KOPYALA) */
+  function bindAll() {
+    const imgBtn = document.getElementById("btnGenImg");
+    const vidBtn = document.getElementById("btnGenVid");
+    if (imgBtn) imgBtn.onclick = (e) => { e.preventDefault(); e.stopImmediatePropagation(); runMedia(false); };
+    if (vidBtn) vidBtn.onclick = (e) => { e.preventDefault(); e.stopImmediatePropagation(); runMedia(true); };
+
+    document.querySelectorAll("button").forEach((b) => {
+      if (/kopyala/i.test(b.textContent || "")) {
+        b.onclick = async (e) => {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          const ta = document.getElementById("studioPrompt") || document.querySelector("textarea");
+          const txt = (ta && ta.value || "").trim();
+          if (!txt) return;
+          try {
+            await navigator.clipboard.writeText(txt);
+          } catch {
+            if (ta) { ta.focus(); ta.select(); document.execCommand("copy"); }
+          }
+          const old = b.textContent;
+          b.textContent = "Kopyalandı";
+          setTimeout(() => { b.textContent = old; }, 1200);
+        };
+      }
+    });
+  }
+
+  initVipAndCounter();
+  bindAll();
+  window.addEventListener("DOMContentLoaded", () => { initVipAndCounter(); bindAll(); });
+  setTimeout(bindAll, 800);
+})();
+</script>
 </body>
 </html>
