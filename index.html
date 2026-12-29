@@ -425,4 +425,438 @@
   }
 })();
 </script>
+  <!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kadir AI Stüdyo</title>
+  <style>
+    :root {
+      --bg:#0b0f19; --panel:#111827; --card:#162033; --line:#273652;
+      --txt:#f1f5f9; --muted:#94a3b8; --accent:#3b82f6; --pink:#ec4899;
+      --green:#16a34a; --gold:#f59e0b; --red:#dc2626;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Arial,sans-serif; background:var(--bg); color:var(--txt); }
+    .topbar {
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:10px 18px; background:#0f1522; border-bottom:1px solid var(--line); font-size:13px; font-weight:bold;
+    }
+    .brand-logo { width:40px; height:40px; border-radius:9px; object-fit:cover; border:1px solid #38bdf8; display:block; }
+    .neon-welcome {
+      font-weight:900; letter-spacing:0.6px; text-align:center;
+      animation:neonBlink 1.3s infinite alternate;
+    }
+    @keyframes neonBlink {
+      0%   { color:#38bdf8; text-shadow:0 0 8px #38bdf8, 0 0 18px #2563eb; }
+      33%  { color:#f472b6; text-shadow:0 0 8px #f472b6, 0 0 18px #db2777; }
+      66%  { color:#4ade80; text-shadow:0 0 8px #4ade80, 0 0 18px #16a34a; }
+      100% { color:#facc15; text-shadow:0 0 10px #facc15, 0 0 22px #ea580c; }
+    }
+    .hero-wrap { display:flex; flex-direction:column; align-items:center; gap:8px; padding:16px 16px 6px; }
+    .hero-wrap img {
+      width:132px; height:132px; border-radius:22px; object-fit:cover;
+      border:2px solid #38bdf8; box-shadow:0 0 24px rgba(56,189,248,.42);
+    }
+    .vip-banner {
+      display:none; background:#064e3b; border:1px solid #10b981; color:#d1fae5;
+      padding:8px 14px; border-radius:999px; font-size:12px; font-weight:bold;
+    }
+    .subbar {
+      display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;
+      padding:10px 18px; background:#121a2b; border-bottom:1px solid var(--line);
+    }
+    .pills { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .pill { background:#1b263b; border:1px solid var(--line); padding:5px 10px; border-radius:999px; font-size:12px; }
+    .btn {
+      border:1px solid var(--line); background:#1e293b; color:var(--txt); padding:8px 12px;
+      border-radius:7px; font-size:12px; font-weight:bold; cursor:pointer; text-decoration:none; display:inline-block;
+    }
+    .btn.primary { background:var(--accent); border-color:var(--accent); }
+    .btn.pink { background:var(--pink); border-color:var(--pink); }
+    .btn.green { background:var(--green); border-color:var(--green); }
+    .btn.gold { background:#b45309; border-color:var(--gold); }
+    .btn.red { background:var(--red); border-color:var(--red); }
+    .layout {
+      display:grid; grid-template-columns:1fr 370px; gap:16px;
+      max-width:1380px; margin:0 auto; padding:16px;
+    }
+    @media (max-width:980px) { .layout { grid-template-columns:1fr; } }
+    .main-col, .side-col { display:grid; gap:14px; align-content:start; }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; }
+    .card h2, .card h3 { margin:0 0 10px; font-size:16px; }
+    .muted { color:var(--muted); font-size:13px; }
+    textarea, select, input {
+      width:100%; background:#0b111e; color:var(--txt);
+      border:1px solid var(--line); border-radius:8px; padding:10px; font-size:13px;
+    }
+    textarea { min-height:82px; resize:vertical; }
+    .toolbar { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; align-items:center; }
+    .side-box { background:#101b2f; border:1px solid #294570; border-radius:10px; padding:12px; }
+    .ad-stack { display:grid; gap:10px; }
+    .ad-slot {
+      background:#0c1629; border:1px solid #3b82f6; border-radius:10px;
+      padding:14px; min-height:112px; width:100%; overflow:hidden; cursor:pointer;
+    }
+    .ad-slot-title { display:flex; justify-content:space-between; font-size:12px; font-weight:bold; color:#93c5fd; margin-bottom:6px; }
+    .promo-green { background:#0f291e; border:1px solid #1f7a4c; border-radius:10px; padding:12px; font-size:12px; }
+    .bottom-wrap { max-width:1380px; margin:0 auto 20px; padding:0 16px; display:grid; gap:16px; }
+    .pkg-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+    .pkg-card { background:var(--card); border:1px solid #2b4c7e; border-radius:12px; padding:16px; }
+    .price { font-size:24px; font-weight:bold; color:#60a5fa; margin:6px 0; }
+    .admin-grid { display:grid; grid-template-columns:1.3fr 1fr; gap:14px; }
+    @media (max-width:900px) { .admin-grid { grid-template-columns:1fr; } }
+    .link-item {
+      display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;
+      background:#0c1424; border:1px solid #294063; border-radius:8px; padding:10px; margin-top:8px; font-size:12px;
+    }
+    .counter-box {
+      background:#0b1322; border:1px solid #38bdf8; border-radius:10px; padding:14px; text-align:center;
+    }
+    .counter-num { font-size:34px; font-weight:900; color:#4ade80; margin:4px 0; }
+    body.vip-mode .ad-stack, body.vip-mode .promo-green, body.vip-mode .bottom-wrap .pkg-card { display:none !important; }
+    footer { text-align:center; padding:18px; color:var(--muted); font-size:12px; border-top:1px solid var(--line); }
+    .modal-bg {
+      display:none; position:fixed; inset:0; background:rgba(0,0,0,.78);
+      z-index:99999; align-items:center; justify-content:center; padding:16px;
+    }
+    .modal-box {
+      background:#111827; border:1px solid #3b82f6; border-radius:12px;
+      max-width:450px; width:100%; padding:18px; color:#f1f5f9;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <img src="logo.png" alt="KAİ Logo" class="brand-logo">
+    <div class="neon-welcome">HOŞGELDİNİZ • KADİRAİ YAPAY ZEKA STÜDYO MERKEZİ</div>
+    <div class="muted">+90 544 894 09 12</div>
+  </div>
+  <div class="subbar">
+    <div class="pills">
+      <button class="btn primary" onclick="window.scrollTo({top:0,behavior:'smooth'})">⚡ KADIR AI STÜDYO</button>
+      <span class="pill" id="statChat">Sohbet: 0/10</span>
+      <span class="pill" id="statMode">Mod: Standart</span>
+    </div>
+    <div class="pills">
+      <button class="btn" onclick="document.getElementById('view-packages').scrollIntoView({behavior:'smooth'})">Paketler</button>
+      <button class="btn" onclick="document.getElementById('view-admin').scrollIntoView({behavior:'smooth'})">Yönetici Paneli</button>
+      <button class="btn primary" id="btnLogin">Giriş</button>
+    </div>
+  </div>
+  <div class="hero-wrap">
+    <img src="logo.png" alt="KAİ Amblem">
+    <div class="vip-banner" id="vipBanner">★ VIP / YÖNETİCİ ERİŞİMİ AKTİF — Sınırsız &amp; Reklamsız</div>
+  </div>
+  <div class="layout">
+    <main class="main-col">
+      <section class="card">
+        <h2>Yapay Zeka Görsel &amp; Video Stüdyosu</h2>
+        <textarea id="studioPrompt" placeholder="Sahneyi Türkçe tarif et..."></textarea>
+        <div class="toolbar">
+          <button class="btn pink" id="btnGenImg">Görsel Üret</button>
+          <select id="styleSel" style="width:auto;">
+            <option value="cinematic realistic">Gerçekçi</option>
+            <option value="3d animation pixar style">3D Animasyon</option>
+            <option value="cyberpunk neon">Manyetik / Neon</option>
+          </select>
+          <button class="btn primary" id="btnGenVid">Video Sahne Üret</button>
+        </div>
+        <div id="studioOut" class="muted" style="margin-top:12px;">Hazır.</div>
+      </section>
+      <section class="card">
+        <h2>Ses Stüdyosu</h2>
+        <textarea id="voiceInput" placeholder="Seslendirilecek metni yaz..."></textarea>
+        <div class="toolbar">
+          <button class="btn primary" id="btnVoicePlay">Seslendir</button>
+          <button class="btn" id="btnVoiceStop">Durdur</button>
+        </div>
+        <div id="galleryList" class="muted" style="margin-top:12px;">Henüz üretim yok (48 saat saklanır).</div>
+      </section>
+    </main>
+    <aside class="side-col">
+      <div class="side-box">
+        <h3>GÜNÜN VİRAL PROMPTU</h3>
+        <p class="muted" id="viralText">"Sinematik Tarihi Belgesel Sahnesi (4K)"</p>
+        <button class="btn primary" style="width:100%;" onclick="kopyalaViral()">Promptu Kopyala</button>
+      </div>
+      <div class="side-box ad-stack">
+        <div class="ad-slot" id="adSlot1">
+          <div class="ad-slot-title"><span>Reklam #1</span><span>Native</span></div>
+          <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/f6284c931d7d3ca72f302c1d083544b7"></script>
+          <div id="container-f6284c931d7d3ca72f302c1d083544b7"></div>
+        </div>
+        <div class="ad-slot" onclick="reklamKirala(2)"><div class="ad-slot-title"><span>Reklam #2</span><span>Haftalık 500 TL</span></div><div class="muted">Reklam alanı müsait — Kiralamak için tıkla</div></div>
+        <div class="ad-slot" onclick="reklamKirala(3)"><div class="ad-slot-title"><span>Reklam #3</span><span>Haftalık 500 TL</span></div><div class="muted">Reklam alanı müsait — Kiralamak için tıkla</div></div>
+        <div class="ad-slot" onclick="reklamKirala(4)"><div class="ad-slot-title"><span>Reklam #4</span><span>Aylık 2.000 TL</span></div><div class="muted">Reklam alanı müsait — Kiralamak için tıkla</div></div>
+      </div>
+      <div class="promo-green">
+        <strong>İŞLETMELERE ÖZEL AI REKLAM VİDEOSU + SİTEDE YAYIN (999 ₺)</strong>
+        <p class="muted" style="color:#bbf7d0;margin:6px 0;">WhatsApp: +90 544 894 09 12</p>
+        <a class="btn green" style="width:100%;text-align:center;" target="_blank" href="https://wa.me/905448940912?text=AI%20Reklam%20Videosu%20Sipari%C5%9Fi">WhatsApp Sipariş</a>
+      </div>
+    </aside>
+  </div>
+  <div class="bottom-wrap">
+    <section class="card" id="view-packages">
+      <h2>Paketler &amp; Erişim</h2>
+      <div class="pkg-row">
+        <div class="pkg-card"><strong>Günlük Paket</strong><div class="price">19,99 ₺ / 24 Saat</div><div class="toolbar"><button class="btn pink" onclick="odemeAc('Günlük Paket','19,99 ₺','Kart')">Kart ile Al</button><button class="btn" onclick="odemeAc('Günlük Paket','19,99 ₺','IBAN')">IBAN Öde</button></div></div>
+        <div class="pkg-card"><strong>★ Aylık Paket</strong><div class="price">199,99 ₺ / 30 Gün</div><div class="toolbar"><button class="btn pink" onclick="odemeAc('Aylık Paket','199,99 ₺','Kart')">Kart ile Al</button><button class="btn" onclick="odemeAc('Aylık Paket','199,99 ₺','IBAN')">IBAN Öde</button></div></div>
+        <div class="pkg-card"><strong>♛ Yıllık Sınırsız VIP</strong><div class="price">799,99 ₺ / 365 Gün</div><div class="toolbar"><button class="btn pink" onclick="odemeAc('Yıllık VIP','799,99 ₺','Kart')">Kart ile Al</button><button class="btn" onclick="odemeAc('Yıllık VIP','799,99 ₺','IBAN')">IBAN Öde</button></div></div>
+      </div>
+    </section>
+    <section class="card" id="view-admin">
+      <h2>Yönetici Paneli (Şifreli)</h2>
+      <div id="adminLockBox">
+        <p class="muted">Yönetici şifresini girerek VIP link üretimi, iptali ve yabancı ziyaretçi sayacını aç.</p>
+        <div class="toolbar">
+          <input type="password" id="adminPassInput" placeholder="Yönetici şifresi (varsayılan: kadir2026)" style="max-width:320px;">
+          <button class="btn gold" id="btnUnlockAdmin">Panele Gir</button>
+        </div>
+      </div>
+      <div id="adminPanelBox" style="display:none;">
+        <div class="admin-grid">
+          <div>
+            <h3>Kişiye Özel Ücretsiz &amp; Reklamsız Link Üret</h3>
+            <div class="toolbar">
+              <input type="text" id="vipNameInput" placeholder="Örn: Ahmet" style="max-width:260px;">
+              <button class="btn green" id="btnCreateVipLink">Link Üret</button>
+              <button class="btn" id="btnChangePass">Şifre Değiştir</button>
+              <button class="btn red" id="btnLogoutAdmin">Çıkış</button>
+            </div>
+            <div id="vipLinkList"></div>
+          </div>
+          <div class="counter-box">
+            <div class="muted">GÜNLÜK YABANCI ZİYARETÇİ SAYAÇI</div>
+            <div class="counter-num" id="guestCountNum">0</div>
+            <div class="muted" id="guestDateLabel"></div>
+            <p class="muted" style="margin-top:8px;">Yönetici ve VIP linkli kişiler bu sayıya <b>dahil değildir</b>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <footer>✦ KADIR AI STÜDYO — IBAN: TR70 0006 2000 0450 0006 8358 93 | WhatsApp: +90 544 894 09 12</footer>
+  <div class="modal-bg" id="kaiModal">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <strong id="kaiModalTitle">Kadir AI Stüdyo</strong>
+        <button class="btn" onclick="document.getElementById('kaiModal').style.display='none'">Kapat</button>
+      </div>
+      <div id="kaiModalBody" style="font-size:13px;line-height:1.5;"></div>
+    </div>
+  </div>
+  <script>
+    const IBAN = "TR70 0006 2000 0450 0006 8358 93";
+    const WA = "905448940912";
+    const PASS_KEY = "kadirai_admin_pass_v1";
+    const VIP_KEY = "kadirai_vip_links_v1";
+    const TODAY = new Date().toISOString().slice(0, 10);
+    const GUEST_KEY = "kadirai_guests_" + TODAY;
+    const GAL_KEY = "kadirai_gal_48h";
+
+    if (!localStorage.getItem(PASS_KEY)) localStorage.setItem(PASS_KEY, "kadir2026");
+
+    function getVipLinks() {
+      try { return JSON.parse(localStorage.getItem(VIP_KEY) || "[]"); } catch { return []; }
+    }
+    function saveVipLinks(arr) {
+      localStorage.setItem(VIP_KEY, JSON.stringify(arr));
+    }
+
+    const params = new URLSearchParams(location.search);
+    const vipCodeParam = (params.get("vip") || "").trim();
+    const activeVipObj = getVipLinks().find(x => x.code === vipCodeParam && x.active);
+    const isAdminSession = sessionStorage.getItem("kadirai_admin_auth") === "1";
+    const isPrivileged = Boolean(activeVipObj) || isAdminSession;
+
+    if (isPrivileged) {
+      document.body.classList.add("vip-mode");
+      document.getElementById("vipBanner").style.display = "inline-block";
+      document.getElementById("vipBanner").textContent = activeVipObj
+        ? "★ VIP ERİŞİM AKTİF (" + activeVipObj.name + ") — Sınırsız & Reklamsız"
+        : "★ YÖNETİCİ ERİŞİMİ AKTİF — Sınırsız & Reklamsız";
+      document.getElementById("statMode").textContent = "Mod: VIP / Yönetici";
+    } else {
+      const sessionCountedKey = "kadirai_counted_" + TODAY;
+      let gCount = Number(localStorage.getItem(GUEST_KEY) || 0);
+      if (!sessionStorage.getItem(sessionCountedKey)) {
+        gCount += 1;
+        localStorage.setItem(GUEST_KEY, String(gCount));
+        sessionStorage.setItem(sessionCountedKey, "1");
+      }
+    }
+
+    function renderGuestCounter() {
+      document.getElementById("guestCountNum").textContent = String(Number(localStorage.getItem(GUEST_KEY) || 0));
+      document.getElementById("guestDateLabel").textContent = "Tarih: " + new Date().toLocaleDateString("tr-TR");
+    }
+
+    function openModal(title, html) {
+      document.getElementById("kaiModalTitle").textContent = title;
+      document.getElementById("kaiModalBody").innerHTML = html;
+      document.getElementById("kaiModal").style.display = "flex";
+    }
+
+    function odemeAc(paket, tutar, yontem) {
+      openModal(paket + " (" + yontem + ")",
+        "<p><b>Tutar:</b> " + tutar + "</p>" +
+        "<div style='background:#0b111e;padding:10px;border-radius:8px;border:1px solid #334155;margin:8px 0;user-select:all;'><b>IBAN:</b> " + IBAN + "</div>" +
+        "<button class='btn green' style='width:100%;margin-bottom:8px;' onclick=\"navigator.clipboard?.writeText('" + IBAN + "');alert('IBAN kopyalandı!')\">IBAN Kopyala</button>" +
+        "<a class='btn primary' style='width:100%;text-align:center;' target='_blank' href='https://wa.me/" + WA + "?text=" + encodeURIComponent("Merhaba, " + paket + " (" + tutar + ") almak istiyorum.") + "'>WhatsApp Sipariş (+90 544 894 09 12)</a>"
+      );
+    }
+
+    function reklamKirala(no) {
+      openModal("Reklam #" + no + " Kiralama",
+        "Haftalık <b>500 TL</b> / Aylık <b>2.000 TL</b>.<br><br>" +
+        "<a class='btn green' style='width:100%;text-align:center;' target='_blank' href='https://wa.me/" + WA + "?text=" + encodeURIComponent("Reklam #" + no + " kiralamak istiyorum.") + "'>WhatsApp ile Kirala</a>"
+      );
+    }
+
+    function kopyalaViral() {
+      const t = document.getElementById("viralText").textContent;
+      navigator.clipboard?.writeText(t).catch(() => {});
+      alert("Kopyalandı: " + t);
+    }
+
+    let chatCount = 0;
+    function galeriEkle(tur, metin) {
+      const now = Date.now();
+      let arr = []; try { arr = JSON.parse(localStorage.getItem(GAL_KEY) || "[]"); } catch {}
+      arr = arr.filter(x => now - x.t < 48 * 3600 * 1000);
+      arr.unshift({ tur, metin, t: now });
+      localStorage.setItem(GAL_KEY, JSON.stringify(arr.slice(0, 20)));
+      renderGallery();
+    }
+    function renderGallery() {
+      const now = Date.now();
+      let arr = []; try { arr = JSON.parse(localStorage.getItem(GAL_KEY) || "[]"); } catch {}
+      arr = arr.filter(x => now - x.t < 48 * 3600 * 1000);
+      document.getElementById("galleryList").innerHTML = arr.length
+        ? arr.map(x => "<div>• [" + x.tur + "] " + x.metin.replace(/</g, "&lt;") + "</div>").join("")
+        : "Henüz üretim yok (48 saat saklanır).";
+    }
+
+    function uretGorsel(etiket) {
+      const p = (document.getElementById("studioPrompt").value || "").trim() || "Sinematik İstanbul gecesi";
+      const st = document.getElementById("styleSel").value;
+      const seed = Math.floor(Math.random() * 999999);
+      const url = "https://image.pollinations.ai/prompt/" + encodeURIComponent(p + ", " + st) + "?width=768&height=1024&nologo=true&seed=" + seed;
+      if (!isPrivileged) {
+        chatCount = Math.min(10, chatCount + 1);
+        document.getElementById("statChat").textContent = "Sohbet: " + chatCount + "/10";
+      } else {
+        document.getElementById("statChat").textContent = "Sohbet: ∞";
+      }
+      document.getElementById("studioOut").innerHTML =
+        "<div style='padding:12px;background:#0f172a;border:1px solid #334155;border-radius:10px;'>" +
+        "<b>" + etiket + " hazırlanıyor...</b>" +
+        "<img src='" + url + "' style='max-width:100%;max-height:420px;border-radius:8px;margin-top:10px;display:block;' onload=\"this.previousElementSibling.textContent='✓ Hazır!'\">" +
+        "<div style='margin-top:8px;'><a class='btn primary' target='_blank' href='" + url + "'>Yeni Sekmede Aç / İndir</a></div></div>";
+      galeriEkle(etiket, p);
+    }
+
+    document.getElementById("btnGenImg").onclick = () => uretGorsel("AI Görsel");
+    document.getElementById("btnGenVid").onclick = () => uretGorsel("Video Sahne");
+    document.getElementById("btnVoicePlay").onclick = () => {
+      const t = (document.getElementById("voiceInput").value || "").trim();
+      if (!t || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(t); u.lang = "tr-TR";
+      window.speechSynthesis.speak(u);
+      galeriEkle("Ses", t);
+    };
+    document.getElementById("btnVoiceStop").onclick = () => { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); };
+
+    document.getElementById("btnLogin").onclick = () => {
+      const ad = prompt("Kullanıcı adınız:");
+      if (ad && ad.trim()) document.getElementById("btnLogin").textContent = "👤 " + ad.trim();
+    };
+
+    function openAdminUI() {
+      document.getElementById("adminLockBox").style.display = "none";
+      document.getElementById("adminPanelBox").style.display = "block";
+      renderGuestCounter();
+      renderVipLinks();
+    }
+
+    document.getElementById("btnUnlockAdmin").onclick = () => {
+      const entered = document.getElementById("adminPassInput").value;
+      if (entered === localStorage.getItem(PASS_KEY)) {
+        sessionStorage.setItem("kadirai_admin_auth", "1");
+        document.body.classList.add("vip-mode");
+        openAdminUI();
+      } else {
+        alert("Şifre hatalı!");
+      }
+    };
+
+    document.getElementById("btnLogoutAdmin").onclick = () => {
+      sessionStorage.removeItem("kadirai_admin_auth");
+      location.href = location.pathname;
+    };
+
+    document.getElementById("btnChangePass").onclick = () => {
+      const yeni = prompt("Yeni yönetici şifresini gir:");
+      if (yeni && yeni.trim().length >= 4) {
+        localStorage.setItem(PASS_KEY, yeni.trim());
+        alert("Şifre güncellendi.");
+      }
+    };
+
+    function buildVipUrl(code) {
+      return location.origin + location.pathname + "?vip=" + encodeURIComponent(code);
+    }
+
+    function renderVipLinks() {
+      const list = getVipLinks();
+      const box = document.getElementById("vipLinkList");
+      if (!list.length) {
+        box.innerHTML = "<div class='muted' style='margin-top:8px;'>Henüz VIP link üretilmedi.</div>";
+        return;
+      }
+      box.innerHTML = list.map((item, idx) => {
+        const url = buildVipUrl(item.code);
+        return "<div class='link-item'>" +
+          "<div><b>" + item.name.replace(/</g, "&lt;") + "</b> — " +
+          (item.active ? "<span style='color:#4ade80;'>Aktif</span>" : "<span style='color:#f87171;'>İptal</span>") +
+          "<br><span class='muted'>" + url + "</span></div>" +
+          "<div style='display:flex;gap:6px;'>" +
+          "<button class='btn primary' onclick=\"copyVip('" + url.replace(/'/g, "\\'") + "')\">Kopyala</button>" +
+          "<button class='btn " + (item.active ? "red" : "green") + "' onclick=\"toggleVip(" + idx + ")\">" + (item.active ? "İptal Et" : "Aç") + "</button>" +
+          "</div></div>";
+      }).join("");
+    }
+
+    function copyVip(url) {
+      navigator.clipboard?.writeText(url).catch(() => {});
+      alert("Link kopyalandı:\n" + url);
+    }
+
+    function toggleVip(idx) {
+      const list = getVipLinks();
+      if (!list[idx]) return;
+      list[idx].active = !list[idx].active;
+      saveVipLinks(list);
+      renderVipLinks();
+    }
+
+    document.getElementById("btnCreateVipLink").onclick = () => {
+      const name = (document.getElementById("vipNameInput").value || "").trim() || "Misafir";
+      const code = name.toLowerCase().replace(/[^a-z0-9çğıöşü]/gi, "") + "-" + Math.random().toString(36).slice(2, 7);
+      const list = getVipLinks();
+      list.unshift({ name, code, active: true });
+      saveVipLinks(list);
+      document.getElementById("vipNameInput").value = "";
+      renderVipLinks();
+    };
+
+    if (isAdminSession) openAdminUI();
+    renderGallery();
+  </script>
+</body>
+</html>
 </html>
