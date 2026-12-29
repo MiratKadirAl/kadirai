@@ -666,5 +666,27 @@
   }
 })();
 </script>
+  <script id="kai-reklam-geri-getir">
+(function () {
+  var box1 = document.querySelector("#kaiKesinReklamlar > div:first-child");
+  if (!box1) return;
+
+  if (!document.getElementById("container-f6284c931d7d3ca72f302c1d083544b7")) {
+    var slot = document.createElement("div");
+    slot.style.marginTop = "8px";
+    slot.innerHTML =
+      "<div id='container-f6284c931d7d3ca72f302c1d083544b7'></div>";
+    box1.appendChild(slot);
+  }
+
+  if (!document.querySelector("script[src*='bicea.org/21/f6284c931d7d3ca72f302c1d083544b7']")) {
+    var s = document.createElement("script");
+    s.async = true;
+    s.setAttribute("data-cfasync", "false");
+    s.src = "https://bicea.org/21/f6284c931d7d3ca72f302c1d083544b7";
+    box1.appendChild(s);
+  }
+})();
+</script>
 </body>
 </html>
