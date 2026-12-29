@@ -857,6 +857,76 @@
     if (isAdminSession) openAdminUI();
     renderGallery();
   </script>
-</body>
-</html>
+<section id="kaiChatBox" style="max-width:1348px;margin:12px auto 16px;padding:16px;background:#111827;border:1px solid #3b82f6;border-radius:12px;color:#f1f5f9;font-family:Arial,sans-serif;">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+    <strong style="font-size:16px;color:#38bdf8;">💬 Yapay Zeka ile Konuş (Kadir AI Sohbet)</strong>
+    <button id="kaiChatClear" style="background:#1e293b;color:#f1f5f9;border:1px solid #475569;border-radius:7px;padding:6px 10px;font-size:12px;font-weight:bold;cursor:pointer;">Sohbeti Temizle</button>
+  </div>
+  <div id="kaiChatLog" style="background:#0b111e;border:1px solid #273652;border-radius:8px;padding:12px;height:230px;overflow-y:auto;font-size:13px;line-height:1.5;margin-bottom:10px;">
+    <div style="color:#94a3b8;">Kadir AI hazır. İstediğin soruyu yazıp <b>Gönder</b>'e bas.</div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <input id="kaiChatInput" type="text" placeholder="Sorunu buraya yaz..." style="flex:1;min-width:220px;background:#0b111e;color:#f1f5f9;border:1px solid #273652;border-radius:8px;padding:10px;font-size:13px;">
+    <button id="kaiChatSend" style="background:#3b82f6;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:13px;font-weight:bold;cursor:pointer;">Gönder</button>
+    <button id="kaiChatMic" style="background:#ec4899;color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:13px;font-weight:bold;cursor:pointer;">🎤 Sesle Sor</button>
+  </div>
+</section>
+
+<script>
+(function () {
+  const hero = document.querySelector(".hero-wrap");
+  const box = document.getElementById("kaiChatBox");
+  if (hero && box) hero.insertAdjacentElement("afterend", box);
+
+  const log = document.getElementById("kaiChatLog");
+  const inp = document.getElementById("kaiChatInput");
+  const btnSend = document.getElementById("kaiChatSend");
+  const btnMic = document.getElementById("kaiChatMic");
+  const btnClear = document.getElementById("kaiChatClear");
+
+  function ekle(kim, metin, renk) {
+    const d = document.createElement("div");
+    d.style.cssText = "margin-bottom:8px;padding:8px 10px;border-radius:8px;background:#162033;border-left:3px solid " + renk + ";";
+    d.innerHTML = "<b style='color:" + renk + ";'>" + kim + ":</b> " + String(metin).replace(/</g, "&lt;");
+    log.appendChild(d);
+    log.scrollTop = log.scrollHeight;
+    return d;
+  }
+
+  async function gonder() {
+    const soru = (inp.value || "").trim();
+    if (!soru) return;
+    inp.value = "";
+    ekle("Sen", soru, "#38bdf8");
+    const bek = ekle("Kadir AI", "Düşünüyor...", "#4ade80");
+    try {
+      const r = await fetch("https://text.pollinations.ai/" + encodeURIComponent("Türkçe ve kısa net cevap ver: " + soru));
+      const cevap = (await r.text()).trim() || "Cevap alınamadı, tekrar dene.";
+      bek.innerHTML = "<b style='color:#4ade80;'>Kadir AI:</b> " + cevap.replace(/</g, "&lt;");
+    } catch {
+      bek.innerHTML = "<b style='color:#f87171;'>Kadir AI:</b> Bağlantı yoğun, birkaç saniye sonra tekrar dene.";
+    }
+    log.scrollTop = log.scrollHeight;
+  }
+
+  btnSend.onclick = gonder;
+  inp.addEventListener("keydown", (e) => { if (e.key === "Enter") gonder(); });
+  btnClear.onclick = () => { log.innerHTML = "<div style='color:#94a3b8;'>Sohbet temizlendi.</div>"; };
+
+  btnMic.onclick = () => {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { alert("Tarayıcın mikrofonla yazdırmayı desteklemiyor."); return; }
+    const rec = new SR();
+    rec.lang = "tr-TR";
+    btnMic.textContent = "Dinliyor...";
+    rec.onresult = (e) => {
+      inp.value = e.results[0][0].transcript;
+      btnMic.textContent = "🎤 Sesle Sor";
+      gonder();
+    };
+    rec.onerror = rec.onend = () => { btnMic.textContent = "🎤 Sesle Sor"; };
+    rec.start();
+  };
+})();
+</script>
 </html>
