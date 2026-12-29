@@ -5,19 +5,261 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kadir AI Stüdyo</title>
   <style>
-    body { margin: 0; font-family: Arial, sans-serif; background: #111; color: #fff; text-align: center; padding: 24px; }
-    .box { max-width: 720px; margin: 0 auto; padding: 24px; background: #1c1c1c; border-radius: 12px; }
-    .reklam { margin-top: 24px; }
+    :root { --bg:#0b0f19; --panel:#111827; --card:#162033; --line:#273652; --txt:#f1f5f9; --muted:#94a3b8; --accent:#3b82f6; --pink:#ec4899; --green:#16a34a; --gold:#f59e0b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Arial,sans-serif; background:var(--bg); color:var(--txt); }
+    .topbar { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 18px; background:#0f1522; border-bottom:1px solid var(--line); font-size:13px; font-weight:bold; }
+    .brand-badge { display:inline-flex; align-items:center; gap:8px; background:#1e293b; padding:5px 10px; border-radius:6px; border:1px solid var(--line); }
+    .subbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:10px 18px; background:#121a2b; border-bottom:1px solid var(--line); }
+    .pills { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .pill { background:#1b263b; border:1px solid var(--line); padding:5px 10px; border-radius:999px; font-size:12px; }
+    .btn { border:1px solid var(--line); background:#1e293b; color:var(--txt); padding:7px 12px; border-radius:7px; font-size:12px; font-weight:bold; cursor:pointer; }
+    .btn.primary { background:var(--accent); border-color:var(--accent); }
+    .btn.pink { background:var(--pink); border-color:var(--pink); }
+    .btn.green { background:var(--green); border-color:var(--green); }
+    .btn.gold { background:#b45309; border-color:var(--gold); }
+    .layout { display:grid; grid-template-columns:1fr 320px; gap:16px; max-width:1380px; margin:0 auto; padding:16px; }
+    @media (max-width:980px) { .layout { grid-template-columns:1fr; } }
+    .main-col { display:grid; gap:16px; }
+    .side-col { display:grid; gap:12px; align-content:start; }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; }
+    .card h2, .card h3 { margin:0 0 10px; font-size:16px; }
+    .muted { color:var(--muted); font-size:13px; }
+    .pkg-card { background:var(--card); border:1px solid #2b4c7e; border-radius:12px; padding:16px; margin-bottom:12px; }
+    .price { font-size:24px; font-weight:bold; color:#60a5fa; margin:6px 0; }
+    .feat-list { display:flex; flex-wrap:wrap; gap:12px; font-size:13px; color:var(--muted); margin-bottom:10px; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+    .slot-box { background:#0d1424; border:1px dashed #3b5987; border-radius:10px; padding:18px; text-align:center; color:var(--muted); font-size:13px; }
+    textarea, select, input { width:100%; background:#0b111e; color:var(--txt); border:1px solid var(--line); border-radius:8px; padding:10px; font-size:13px; }
+    textarea { min-height:82px; resize:vertical; }
+    .toolbar { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; align-items:center; }
+    .side-box { background:#101b2f; border:1px solid #294570; border-radius:10px; padding:12px; }
+    .ad-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .ad-tile { background:#0c1629; border:1px solid #2a4775; border-radius:8px; padding:12px 8px; text-align:center; font-size:12px; }
+    .promo-green { background:#0f291e; border:1px solid #1f7a4c; border-radius:10px; padding:12px; font-size:12px; }
+    footer { text-align:center; padding:18px; color:var(--muted); font-size:12px; border-top:1px solid var(--line); margin-top:20px; }
+    .hidden { display:none; }
   </style>
 </head>
 <body>
-  <div class="box">
-    <h1>Kadir AI Stüdyo</h1>
-    <p>Site yayında.</p>
-    <div class="reklam">
-      <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/f6284c931d7d3ca72f302c1d083544b7"></script>
-      <div id="container-f6284c931d7d3ca72f302c1d083544b7"></div>
+  <div class="topbar">
+    <div class="brand-badge">KAI</div>
+    <div>HOŞGELDİNİZ • KADİRAİ YAPAY ZEKA STÜDYO MERKEZİ</div>
+    <div class="muted">256-Bit SSL</div>
+  </div>
+  <div class="subbar">
+    <div class="pills">
+      <button class="btn primary" data-view="studio">⚡ KADIR AI STÜDYO</button>
+      <span class="pill" id="statChat">Sohbet: 0/10</span>
+      <span class="pill" id="statImg">Resim: 1/1</span>
+      <span class="pill" id="statVid">Video (10s): 1/1</span>
+    </div>
+    <div class="pills">
+      <select id="langSel" style="width:auto;padding:6px 8px;"><option value="tr">TR</option><option value="en">EN</option></select>
+      <button class="btn" data-view="studio">Ana Ekran</button>
+      <button class="btn" data-view="packages">Paketler</button>
+      <button class="btn primary" id="btnLogin">Giriş</button>
+      <button class="btn gold" id="btnAdmin">Yönetici</button>
     </div>
   </div>
+  <div class="layout">
+    <main class="main-col">
+      <section class="card" id="view-packages">
+        <h2>Paketler &amp; Erişim</h2>
+        <div class="pkg-card">
+          <div><strong>Günlük Paket</strong></div>
+          <div class="price">19,99 ₺ / 24 Saat</div>
+          <div class="feat-list"><span>• Sınırsız AI Görsel</span><span>• Sınırsız Sohbet</span><span>• Ses Stüdyosu</span></div>
+          <div class="toolbar">
+            <button class="btn pink" onclick="odemeBilgi('Günlük Paket - Kart')">Kart ile Al</button>
+            <button class="btn" onclick="odemeBilgi('Günlük Paket - IBAN')">IBAN Öde</button>
+          </div>
+        </div>
+        <div class="pkg-card">
+          <div><strong>★ Aylık Paket</strong></div>
+          <div class="price">199,99 ₺ / 30 Gün</div>
+          <div class="toolbar">
+            <button class="btn pink" onclick="odemeBilgi('Aylık Paket - Kart')">Kart ile Al</button>
+            <button class="btn" onclick="odemeBilgi('Aylık Paket - IBAN')">IBAN Öde</button>
+          </div>
+        </div>
+        <div class="pkg-card">
+          <div><strong>♛ Yıllık Sınırsız VIP</strong></div>
+          <div class="price">799,99 ₺ / 365 Gün</div>
+          <div class="toolbar">
+            <button class="btn pink" onclick="odemeBilgi('Yıllık VIP - Kart')">Kart ile Al</button>
+            <button class="btn" onclick="odemeBilgi('Yıllık VIP - IBAN')">IBAN Öde</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="view-studio">
+        <h2>Yapay Zeka Görsel &amp; Video Stüdyosu</h2>
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div class="slot-box"><strong>Gerçek AI Görsel Üretimi</strong><br><span class="muted">Görsel dosyası çıkarıldı (hızlı mod)</span></div>
+          <div class="slot-box"><strong>Gerçek Hareketli MP4 Video</strong><br><span class="muted">Görsel dosyası çıkarıldı (hızlı mod)</span></div>
+        </div>
+        <textarea id="studioPrompt" placeholder="Sahneyi Türkçe tarif et..."></textarea>
+        <div class="toolbar">
+          <button class="btn pink" id="btnGenImg">Görsel Taslağı</button>
+          <button class="btn" onclick="setStyle('Gerçekçi')">Gerçekçi</button>
+          <button class="btn" onclick="setStyle('3D Animasyon')">3D Animasyon</button>
+          <button class="btn" onclick="setStyle('Manyetik')">Manyetik</button>
+          <select id="modeSel" style="width:auto;"><option value="AI Görsel (1 Hızlı)">AI Görsel (1 Hızlı)</option><option value="Video Senaryo (10s)">Video Senaryo (10s)</option></select>
+          <button class="btn primary" id="btnGenVid">Üret</button>
+        </div>
+        <div id="studioOut" class="muted" style="margin-top:10px;">Hazır.</div>
+      </section>
+
+      <section class="card" id="view-voice">
+        <h2>Yapay Zeka Ses Stüdyosu (Metni Türkçe Seslendir)</h2>
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div class="slot-box"><strong>Örnek Sahne:</strong> Sisli Teleferik <button class="btn" onclick="sesOrnek('Sisli teleferik hattında ağır ağır ilerleyen kabin.')">Dinle</button></div>
+          <div class="slot-box"><strong>Örnek Sahne:</strong> Sisli Sokak <button class="btn" onclick="sesOrnek('Sabah sisine bürünmüş ıssız sokakta yankılanan adımlar.')">Dinle</button></div>
+        </div>
+        <textarea id="voiceInput" placeholder="Seslendirilecek metni yaz..."></textarea>
+        <div class="toolbar">
+          <button class="btn primary" id="btnVoicePlay">Seslendir</button>
+          <button class="btn" id="btnVoiceStop">Durdur</button>
+        </div>
+        <div class="card" style="margin-top:12px;background:#0f172a;">
+          <h3>Galerim (48 Saat Kalıcı)</h3>
+          <div id="galleryList" class="muted">Henüz üretim yok (48 saat saklanır).</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/f6284c931d7d3ca72f302c1d083544b7"></script>
+        <div id="container-f6284c931d7d3ca72f302c1d083544b7"></div>
+      </section>
+    </main>
+
+    <aside class="side-col">
+      <div class="side-box">
+        <h3>GÜNÜN VİRAL PROMPTU</h3>
+        <p class="muted" id="viralText">"Sinematik Tarihi Belgesel Sahnesi (4K)"</p>
+        <button class="btn primary" style="width:100%;" onclick="kopyalaViral()">Promptu Kopyala</button>
+      </div>
+      <div class="side-box">
+        <h3>ŞANSLI SAHNE ÜRETİCİ</h3>
+        <p class="muted" id="luckyText">Tek tıkla yaratıcı sahne fikri yazdır.</p>
+        <button class="btn" style="width:100%;" onclick="sansliSahne()">Rastgele Sahne Yaz</button>
+      </div>
+      <div class="side-box">
+        <div class="ad-grid">
+          <div class="ad-tile"><strong>Reklam #1</strong><br><span class="muted">Global Otomatik Yayın</span></div>
+          <div class="ad-tile"><strong>Reklam #2</strong><br><span class="muted">Global Otomatik Yayın</span></div>
+          <div class="ad-tile"><strong>Reklam #3</strong><br><span class="muted">Global Otomatik Yayın</span></div>
+          <div class="ad-tile"><strong>Reklam #4</strong><br><span class="muted">Global Otomatik Yayın</span></div>
+        </div>
+      </div>
+      <div class="promo-green">
+        <strong>İŞLETMELERE ÖZEL AI REKLAM VİDEOSU + SİTEDE YAYIN (999 ₺)</strong>
+        <p class="muted" style="color:#bbf7d0;">Markanıza özel reklam videosu ve vitrin yayını.</p>
+        <button class="btn green" style="width:100%;margin-bottom:8px;" onclick="alert('WhatsApp Sipariş Hattı')">WhatsApp Sipariş</button>
+        <div><strong>Reklamlarınız burada koşullu şekilde Haftalık 500 TL, aylık 2.000 TL kiralanır.</strong></div>
+      </div>
+    </aside>
+  </div>
+  <footer>
+    ✦ KADIR AI STÜDYO — Osmangazi / Bursa, Türkiye | 256-Bit SSL &amp; 3D Secure<br>
+    © 2026 KadirAi Stüdyo — Tüm Hakları Saklıdır.
+  </footer>
+
+  <script>
+    let selectedStyle = "Gerçekçi";
+    const GAL_KEY = "kadirai_gal_48h";
+
+    document.querySelectorAll("[data-view]").forEach(b => {
+      b.addEventListener("click", () => {
+        const v = b.dataset.view;
+        document.getElementById("view-packages").classList.toggle("hidden", v !== "packages");
+        document.getElementById("view-studio").classList.toggle("hidden", v === "packages");
+        document.getElementById("view-voice").classList.toggle("hidden", v === "packages");
+      });
+    });
+
+    function setStyle(s) {
+      selectedStyle = s;
+      document.getElementById("studioOut").textContent = "Seçilen stil: " + s;
+    }
+
+    function odemeBilgi(paket) {
+      alert(paket + " için ödeme ekranı notu kaydedildi.");
+    }
+
+    function kopyalaViral() {
+      const t = document.getElementById("viralText").textContent;
+      navigator.clipboard?.writeText(t).catch(() => {});
+      alert("Kopyalandı: " + t);
+    }
+
+    function sansliSahne() {
+      const sahneler = [
+        "Yağmurlu gecede neon ışıklı sokakta yürüyen dedektif.",
+        "Uzay istasyonundan görünen altın gün doğumu.",
+        "Kapadokya üzerinde sabah güneşinde yükselen balonlar."
+      ];
+      document.getElementById("luckyText").textContent = sahneler[Math.floor(Math.random() * sahneler.length)];
+    }
+
+    function galeriEkle(tur, metin) {
+      const now = Date.now();
+      const arr = JSON.parse(localStorage.getItem(GAL_KEY) || "[]").filter(x => now - x.t < 48 * 3600 * 1000);
+      arr.unshift({ tur, metin, t: now });
+      localStorage.setItem(GAL_KEY, JSON.stringify(arr.slice(0, 20)));
+      galeriCiz();
+    }
+
+    function galeriCiz() {
+      const now = Date.now();
+      const arr = JSON.parse(localStorage.getItem(GAL_KEY) || "[]").filter(x => now - x.t < 48 * 3600 * 1000);
+      const el = document.getElementById("galleryList");
+      if (!arr.length) { el.textContent = "Henüz üretim yok (48 saat saklanır)."; return; }
+      el.innerHTML = arr.map(x => `<div>• [${x.tur}] ${x.metin}</div>`).join("");
+    }
+
+    document.getElementById("btnGenImg").addEventListener("click", () => {
+      const p = document.getElementById("studioPrompt").value.trim() || "Örnek sahne";
+      document.getElementById("studioOut").textContent = `Görsel taslağı (${selectedStyle}): ${p}`;
+      galeriEkle("Görsel", p);
+    });
+
+    document.getElementById("btnGenVid").addEventListener("click", () => {
+      const p = document.getElementById("studioPrompt").value.trim() || "Örnek sahne";
+      const m = document.getElementById("modeSel").value;
+      document.getElementById("studioOut").textContent = `${m} / ${selectedStyle}: ${p}`;
+      galeriEkle("Video", p);
+    });
+
+    function sesOrnek(metin) {
+      document.getElementById("voiceInput").value = metin;
+      seslendir(metin);
+    }
+
+    function seslendir(metin) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(metin);
+      u.lang = "tr-TR";
+      window.speechSynthesis.speak(u);
+    }
+
+    document.getElementById("btnVoicePlay").addEventListener("click", () => {
+      const t = document.getElementById("voiceInput").value.trim();
+      if (!t) return;
+      seslendir(t);
+      galeriEkle("Ses", t);
+    });
+
+    document.getElementById("btnVoiceStop").addEventListener("click", () => {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    });
+
+    document.getElementById("btnLogin").addEventListener("click", () => alert("Kullanıcı giriş penceresi"));
+    document.getElementById("btnAdmin").addEventListener("click", () => alert("Yönetici paneli erişimi"));
+
+    galeriCiz();
+  </script>
 </body>
 </html>
