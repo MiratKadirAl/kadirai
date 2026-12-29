@@ -312,8 +312,8 @@ async function cGonder() { const s = (cInp.value || "").trim(); if (!s) return; 
     cInp.addEventListener("keydown", e => { if (e.key === "Enter") cGonder(); });
     document.getElementById("kaiChatClear").onclick = () => { cLog.innerHTML = "<div class='muted'>Sohbet temizlendi.</div>"; };
     document.getElementById("kaiChatMic").onclick = () => { const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return alert("Mikrofon desteklenmiyor."); const r = new SR(); r.lang = "tr-TR"; r.onresult = e => { cInp.value = e.results[0][0].transcript; cGonder(); }; r.start(); };
-
-    function renderGuestCounter() { document.getElementById("guestCountNum").textContent = String(Number(localStorage.getItem(GUEST_KEY) || 0)); document.getElementById("guestDateLabel").textContent = "Tarih: " + new Date().toLocaleDateString("tr-TR"); }
+async function renderGuestCounter() { const el = document.getElementById("guestCountNum"); if (!el) return; const gun = new Date().toISOString().slice(0, 10); try { const r = await fetch("https://api.counterapi.dev/v1/kadirai_net_" + gun + "/visits/up"); const j = await r.json(); el.textContent = String((j && j.count) || 0); } catch { el.textContent = "0"; } }
+   
     function openAdminUI() { document.getElementById("adminLockBox").style.display = "none"; document.getElementById("adminPanelBox").style.display = "block"; renderGuestCounter(); renderVipLinks(); }
     document.getElementById("btnUnlockAdmin").onclick = () => { if (document.getElementById("adminPassInput").value === localStorage.getItem(PASS_KEY)) { sessionStorage.setItem("kadirai_admin_auth", "1"); document.body.classList.add("vip-mode"); openAdminUI(); } else alert("Şifre hatalı!"); };
     document.getElementById("btnLogoutAdmin").onclick = () => { sessionStorage.removeItem("kadirai_admin_auth"); location.href = location.pathname; };
