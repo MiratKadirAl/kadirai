@@ -879,5 +879,142 @@
   }
 })();
 </script>
+  <script id="kai-tek-paket-final">
+(function () {
+  var WEEKLY = "https://www.shopier.com/kadiroyunyayinlari/54829533";
+  var MONTHLY = "https://www.shopier.com/kadiroyunyayinlari/54829553";
+  var WA = "https://wa.me/905448940912?text=" + encodeURIComponent("Reklam ve Shopier desteği için yazıyorum.");
+  var IBAN = "TR70 0006 2000 0450 0006 8358 93";
+  var PASS_KEY = "kadirai_admin_pass_v1";
+  if (!localStorage.getItem(PASS_KEY)) localStorage.setItem(PASS_KEY, "kadir2026");
+  sessionStorage.removeItem("kadirai_admin_auth");
+
+  // 1) Üstteki istenmeyen rozet, buton, telefon ve paket alanını temizle
+  ["statChat", "statMode", "vipBanner", "view-packages"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.remove();
+  });
+  document.querySelectorAll(".subbar .pills:last-child button").forEach(function (btn) {
+    if (/Paketler|Yönetici Paneli|Giriş|Ücretsiz Giriş|SEN/i.test((btn.textContent || "").trim())) btn.remove();
+  });
+  document.querySelectorAll(".topbar .muted").forEach(function (el) {
+    if ((el.textContent || "").includes("544 894 09 12")) el.remove();
+  });
+
+  // 2) Sabit başlık + yönetici/sayaç gizleme stili
+  if (!document.getElementById("kai-final-style")) {
+    var st = document.createElement("style");
+    st.id = "kai-final-style";
+    st.textContent =
+      ".topbar{position:sticky !important;top:0 !important;z-index:9999 !important;}" +
+      "#view-admin,#kaiSimpleVipBox,.counter-box{display:none !important;}" +
+      "body.kai-owner-open #view-admin,body.kai-owner-open #kaiSimpleVipBox,body.kai-owner-open .counter-box{display:block !important;}";
+    document.head.appendChild(st);
+  }
+
+  // 3) Reklam #1 (bicea.org) + #2, #3, #4 (direkt Shopier)
+  var side = document.querySelector(".side-col");
+  if (side) {
+    var eski = document.getElementById("kaiKesinReklamlar");
+    if (eski) eski.remove();
+    var wrap = document.createElement("div");
+    wrap.id = "kaiKesinReklamlar";
+    wrap.style.cssText = "display:grid !important;gap:12px;margin-top:12px;width:100%;";
+
+    var s1 = document.createElement("div");
+    s1.style.cssText = "display:block !important;background:#0c1629;border:2px solid #3b82f6;border-radius:10px;padding:14px;min-height:130px;color:#f1f5f9;";
+    s1.innerHTML = "<div style='display:flex;justify-content:space-between;font-size:12px;font-weight:bold;color:#93c5fd;margin-bottom:6px;'><span>REKLAM #1</span><span>Native</span></div><div id='container-f6284c931d7d3ca72f302c1d083544b7'></div>";
+    var sc = document.createElement("script");
+    sc.async = true;
+    sc.setAttribute("data-cfasync", "false");
+    sc.src = "https://bicea.org/21/f6284c931d7d3ca72f302c1d083544b7";
+    s1.appendChild(sc);
+    wrap.appendChild(s1);
+
+    [
+      { n: 2, label: "Haftalık 500 TL", url: WEEKLY },
+      { n: 3, label: "Aylık 2.000 TL", url: MONTHLY },
+      { n: 4, label: "Shopier Paketler", url: MONTHLY }
+    ].forEach(function (item) {
+      var box = document.createElement("div");
+      box.style.cssText = "display:block !important;background:#0c1629;border:2px solid #3b82f6;border-radius:10px;padding:14px;min-height:110px;cursor:pointer;color:#f1f5f9;";
+      box.innerHTML =
+        "<div style='display:flex;justify-content:space-between;font-size:12px;font-weight:bold;color:#93c5fd;margin-bottom:6px;'><span>REKLAM #" + item.n + "</span><span>" + item.label + "</span></div>" +
+        "<div style='font-size:12px;color:#94a3b8;'>Shopier üzerinden hemen kirala.<br><b style='color:#38bdf8;'>Shopier'e Git</b></div>";
+      box.onclick = function () { window.open(item.url, "_blank", "noopener"); };
+      wrap.appendChild(box);
+    });
+
+    var vb = side.querySelector(".side-box");
+    (vb ? vb.insertAdjacentElement("afterend", wrap) : side.appendChild(wrap));
+  }
+
+  // 4) Dönen sahne / prompt kutusu
+  var tuyolar = [
+    "Sinematik tarihi belgesel sahnesi 4K — İlk 3 saniyede net mekan ve sert ışık ver.",
+    "Sahne tüyosu: Yarışmacıya tek harf açarken tempoyu düşürme, puan düşüşünü sesle hissettir.",
+    "Canlı sahne: Kamera çerçevesinde göz hizasını koru, alt bantta en fazla 2 satır metin tut.",
+    "Gösteri akışı: Soru okunurken ekranda gereksiz efekt açma; cevap anında vurguyu bindir.",
+    "Sahne gösterisi: 90 saniyelik turda son 10 saniyede renk ve ritim değişimi izleyiciyi tutar."
+  ];
+  var idx = 0;
+  function donenPrompt() {
+    var box = document.querySelector(".side-col .side-box");
+    if (!box) return;
+    var metin = tuyolar[idx++ % tuyolar.length];
+    var hedef = box.querySelector("p, .muted, textarea, pre, code") || box;
+    if (hedef.tagName === "TEXTAREA" || hedef.tagName === "INPUT") hedef.value = metin;
+    else if (hedef === box) {
+      var satir = box.querySelector(".kai-sahne-satir") || document.createElement("div");
+      satir.className = "kai-sahne-satir";
+      satir.style.cssText = "margin-top:8px;font-size:13px;line-height:1.45;";
+      satir.textContent = metin;
+      if (!satir.parentNode) box.appendChild(satir);
+    } else hedef.textContent = metin;
+    var btn = box.querySelector("button");
+    if (btn) btn.onclick = function () { navigator.clipboard && navigator.clipboard.writeText && navigator.clipboard.writeText(metin).catch(function () {}); };
+  }
+  donenPrompt();
+  setInterval(donenPrompt, 6000);
+
+  // 5) Alt bar: IBAN kopyala + WhatsApp + şifreli Yönetici düğmesi
+  var bottomWrap = document.querySelector(".bottom-wrap");
+  var adminSec = document.getElementById("view-admin");
+  if (adminSec) adminSec.style.setProperty("display", "none", "important");
+  if (bottomWrap && !document.getElementById("kaiFooterBar")) {
+    var bar = document.createElement("div");
+    bar.id = "kaiFooterBar";
+    bar.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding:10px 0;";
+    bar.innerHTML =
+      "<button class='btn' id='kaiCopyIbanBtn'>IBAN Kopyala</button>" +
+      "<a class='btn' href='" + WA + "' target='_blank' rel='noopener'>WhatsApp</a>" +
+      "<button class='btn' id='kaiOnlyAdminBtn'>Yönetici</button>";
+    bottomWrap.prepend(bar);
+
+    document.getElementById("kaiCopyIbanBtn").onclick = function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(IBAN).catch(function () {});
+      alert("IBAN kopyalandı: " + IBAN);
+    };
+    document.getElementById("kaiOnlyAdminBtn").onclick = function () {
+      if (adminSec && adminSec.style.display === "block") {
+        adminSec.style.setProperty("display", "none", "important");
+        document.body.classList.remove("kai-owner-open");
+        return;
+      }
+      var p = prompt("Yönetici şifresi:");
+      if (p === null) return;
+      if (p === localStorage.getItem(PASS_KEY)) {
+        document.body.classList.add("kai-owner-open");
+        if (adminSec) adminSec.style.setProperty("display", "block", "important");
+        var l = document.getElementById("adminLockBox"), r = document.getElementById("adminPanelBox");
+        if (l) l.style.display = "none";
+        if (r) r.style.display = "block";
+        if (typeof window.renderGuestCounter === "function") window.renderGuestCounter();
+        if (typeof window.renderVipLinks === "function") window.renderVipLinks();
+      } else alert("Şifre hatalı.");
+    };
+  }
+})();
+</script>
 </body>
 </html>
