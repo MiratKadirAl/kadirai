@@ -520,6 +520,110 @@
   if (!localStorage.getItem(VIP_KEY)) localStorage.setItem(VIP_KEY, "[]");
 })();
 </script>
-  
+  <script id="kai-single-page-vip">
+(function () {
+  if (window.__KAI_SINGLE_VIP__) return;
+  window.__KAI_SINGLE_VIP__ = true;
+
+  // 1) Ayrı üye/VIP sayfası veya gizleme bloklarını kaldır; reklamlar görünür kalsın
+  const forceAds = document.getElementById("kai-force-ads");
+  if (forceAds) forceAds.remove();
+  const s = document.createElement("style");
+  s.id = "kai-single-page-ads";
+  s.textContent = ".ad-stack,.promo-green{display:grid !important;}";
+  document.head.appendChild(s);
+
+  // 2) Herkes aynı sayfada; sadece sen (kadir2026) ve ?vip=KOD ücretsiz/reklamsız
+  const PASS_KEY = "kadirai_admin_pass_v1";
+  const VIP_KEY = "kadirai_vip_links_v1";
+  if (!localStorage.getItem(PASS_KEY)) localStorage.setItem(PASS_KEY, "kadir2026");
+
+  function getVips() {
+    try { return JSON.parse(localStorage.getItem(VIP_KEY) || "[]"); } catch { return []; }
+  }
+  function saveVips(a) { localStorage.setItem(VIP_KEY, JSON.stringify(a)); }
+
+  const code = (new URLSearchParams(location.search).get("vip") || "").trim();
+  const isVipLink = Boolean(getVips().find((x) => x.code === code && x.active));
+  const isOwner = sessionStorage.getItem("kadirai_admin_auth") === "1";
+  const freeAccess = isVipLink || isOwner;
+
+  const modeEl = document.getElementById("statMode");
+  const chatEl = document.getElementById("statChat");
+  const banner = document.getElementById("vipBanner");
+  if (freeAccess) {
+    document.body.classList.add("vip-mode");
+    if (modeEl) modeEl.textContent = isOwner ? "Mod: Sen (Ücretsiz)" : "Mod: VIP (Ücretsiz)";
+    if (chatEl) chatEl.textContent = "Sohbet: ∞";
+    if (banner) {
+      banner.style.display = "inline-block";
+      banner.textContent = isOwner ? "★ SEN — Ücretsiz Erişim" : "★ VIP — Ücretsiz Erişim";
+    }
+  } else {
+    document.body.classList.remove("vip-mode");
+    if (modeEl) modeEl.textContent = "Mod: Standart";
+  }
+
+  // 3) Üstteki Giriş butonunu tek sayfada şifreli ücretsiz girişe bağla
+  const loginBtn = document.getElementById("btnLogin");
+  if (loginBtn) {
+    loginBtn.textContent = isOwner ? "★ Sen (Açık)" : "Ücretsiz Giriş";
+    loginBtn.onclick = () => {
+      if (isOwner) {
+        sessionStorage.removeItem("kadirai_admin_auth");
+        location.href = location.pathname;
+        return;
+      }
+      const p = prompt("Şifre:");
+      if (p && p === localStorage.getItem(PASS_KEY)) {
+        sessionStorage.setItem("kadirai_admin_auth", "1");
+        location.reload();
+      } else if (p !== null) {
+        alert("Şifre hatalı.");
+      }
+    };
+  }
+
+  // 4) Alttaki VIP link üret / kopyala / iptal et (ayrı sayfa yok)
+  const adminSec = document.getElementById("view-admin");
+  if (adminSec && !document.getElementById("kaiSimpleVipBox")) {
+    const box = document.createElement("div");
+    box.id = "kaiSimpleVipBox";
+    box.style.marginTop = "12px";
+    box.innerHTML =
+      "<div class='toolbar'>" +
+      "<input id='vipSimpleName' type='text' placeholder='Kişi adı (örn: Ahmet)' style='max-width:240px;'>" +
+      "<button class='btn green' id='vipSimpleCreate'>VIP Link Üret</button>" +
+      "</div><div id='vipSimpleList'></div>";
+    adminSec.appendChild(box);
+
+    function drawVips() {
+      const list = getVips();
+      const el = document.getElementById("vipSimpleList");
+      if (!el) return;
+      el.innerHTML = list.map((it, i) => {
+        const u = location.origin + location.pathname + "?vip=" + encodeURIComponent(it.code);
+        return "<div class='link-item'><div><b>" + it.name.replace(/</g, "&lt;") + "</b> " +
+          (it.active ? "(Aktif)" : "(İptal)") + "<br><span class='muted'>" + u + "</span></div>" +
+          "<div style='display:flex;gap:6px;'>" +
+          "<button class='btn primary' onclick=\"navigator.clipboard?.writeText('" + u.replace(/'/g, "\\'") + "');alert('Kopyalandı!')\">Kopyala</button>" +
+          "<button class='btn " + (it.active ? "red" : "green") + "' onclick=\"const l=JSON.parse(localStorage.getItem('" + VIP_KEY + "')||'[]');l[" + i + "].active=!l[" + i + "].active;localStorage.setItem('" + VIP_KEY + "',JSON.stringify(l));location.reload();\">" + (it.active ? "İptal Et" : "Aç") + "</button>" +
+          "</div></div>";
+      }).join("");
+    }
+    drawVips();
+
+    document.getElementById("vipSimpleCreate").onclick = () => {
+      const n = (document.getElementById("vipSimpleName").value || "").trim() || "VIP";
+      const c = n.toLowerCase().replace(/[^a-z0-9çğıöşü]/gi, "") + "-" + Math.random().toString(36).slice(2, 6);
+      const l = getVips();
+      l.unshift({ name: n, code: c, active: true });
+      saveVips(l);
+      document.getElementById("vipSimpleName").value = "";
+      drawVips();
+    };
+  }
+})();
+</script>
 </body>
 </html>
