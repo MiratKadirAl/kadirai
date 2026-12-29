@@ -279,4 +279,150 @@
     galeriCiz();
   </script>
 </body>
+  <style id="kai-fix-ads">
+  .ad-grid, .ad-stack {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+    width: 100% !important;
+  }
+  .ad-tile, .ad-slot {
+    width: 100% !important;
+    min-height: 115px !important;
+    padding: 14px !important;
+    text-align: left !important;
+    background: #0c1629 !important;
+    border: 1px solid #3b82f6 !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+  .ad-tile strong, .ad-slot-title {
+    font-size: 13px !important;
+    color: #93c5fd !important;
+    margin-bottom: 6px !important;
+    display: block !important;
+  }
+  #container-f6284c931d7d3ca72f302c1d083544b7 {
+    width: 100% !important;
+    min-height: 80px !important;
+    overflow: hidden !important;
+  }
+  #container-f6284c931d7d3ca72f302c1d083544b7 * {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    word-break: normal !important;
+  }
+</style>
+  <script id="kai-fix-all">
+(function () {
+  function ensureModal() {
+    let m = document.getElementById("kaiFixModal");
+    if (m) return m;
+    m = document.createElement("div");
+    m.id = "kaiFixModal";
+    m.style.cssText = "display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:99999;align-items:center;justify-content:center;padding:16px;";
+    m.innerHTML =
+      "<div style='background:#111827;border:1px solid #3b82f6;border-radius:12px;max-width:440px;width:100%;padding:18px;color:#f1f5f9;font-family:Arial,sans-serif;'>" +
+      "<div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;'>" +
+      "<strong id='kaiFixTitle'>Kadir AI Stüdyo</strong>" +
+      "<button id='kaiFixClose' style='background:#1e293b;color:#fff;border:1px solid #475569;border-radius:6px;padding:6px 10px;cursor:pointer;font-weight:bold;'>Kapat</button>" +
+      "</div><div id='kaiFixBody' style='font-size:13px;line-height:1.5;color:#cbd5e1;'></div></div>";
+    document.body.appendChild(m);
+    document.getElementById("kaiFixClose").onclick = () => { m.style.display = "none"; };
+    m.onclick = (e) => { if (e.target === m) m.style.display = "none"; };
+    return m;
+  }
+
+  function showModal(title, html) {
+    const m = ensureModal();
+    document.getElementById("kaiFixTitle").textContent = title;
+    document.getElementById("kaiFixBody").innerHTML = html;
+    m.style.display = "flex";
+  }
+
+  window.acPencere = showModal;
+
+  const studioOut = document.getElementById("studioOut");
+  const promptEl = document.getElementById("studioPrompt");
+  function genImage(label) {
+    if (!studioOut) return;
+    const p = ((promptEl && promptEl.value) || "").trim() || "Sinematik İstanbul gecesi neon ışıklar";
+    const st = (document.getElementById("styleSel") && document.getElementById("styleSel").value) || window.selectedStyle || "cinematic";
+    const seed = Math.floor(Math.random() * 999999);
+    const url = "https://image.pollinations.ai/prompt/" + encodeURIComponent(p + ", " + st) + "?width=768&height=1024&nologo=true&seed=" + seed;
+    studioOut.innerHTML =
+      "<div style='margin-top:8px;padding:12px;background:#0f172a;border:1px solid #334155;border-radius:10px;'>" +
+      "<b>" + label + " hazırlanıyor...</b>" +
+      "<img src='" + url + "' alt='AI Görsel' style='max-width:100%;max-height:420px;border-radius:8px;margin-top:10px;display:block;' " +
+      "onload=\"this.previousElementSibling.textContent='✓ Hazır!'\" " +
+      "onerror=\"this.previousElementSibling.textContent='Yoğunluk var, tekrar bas.'\">" +
+      "<div style='margin-top:8px;'><a href='" + url + "' target='_blank' style='background:#3b82f6;color:#fff;padding:7px 12px;border-radius:7px;text-decoration:none;display:inline-block;font-size:12px;font-weight:bold;'>Yeni Sekmede Aç / İndir</a></div></div>";
+    if (typeof galeriEkle === "function") galeriEkle(label, p);
+  }
+
+  ["btnGenImg", "btnGenVid"].forEach((id, idx) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const clone = el.cloneNode(true);
+    el.parentNode.replaceChild(clone, el);
+    clone.addEventListener("click", (e) => {
+      e.preventDefault();
+      genImage(idx === 0 ? "AI Görsel" : "Video Sahne");
+    });
+  });
+
+  window.odemeAc = window.odemeBilgi = function (ad, fiyat, yontem) {
+    const paket = Array.isArray(ad) ? ad.join(" ") : ad;
+    const tutar = fiyat || "Paket ücreti";
+    const tip = yontem || "Kart / IBAN";
+    const iban = "TR00 0000 0000 0000 0000 0000 00";
+    showModal(
+      paket,
+      "<p><b>Tutar:</b> " + tutar + " | <b>Yöntem:</b> " + tip + "</p>" +
+      "<div style='background:#0b111e;padding:10px;border-radius:8px;border:1px solid #334155;margin:8px 0;'><b>IBAN:</b> " + iban + "</div>" +
+      "<button onclick=\"navigator.clipboard?.writeText('" + iban + "');alert('IBAN kopyalandı!')\" style='width:100%;padding:9px;border:0;border-radius:7px;background:#16a34a;color:#fff;font-weight:bold;cursor:pointer;margin-bottom:8px;'>IBAN Kopyala</button>" +
+      "<a target='_blank' href='https://wa.me/905000000000?text=" + encodeURIComponent("Sipariş: " + paket + " (" + tutar + ")") + "' style='display:block;text-align:center;padding:9px;border-radius:7px;background:#3b82f6;color:#fff;text-decoration:none;font-weight:bold;'>WhatsApp Sipariş</a>"
+    );
+  };
+
+  window.reklamKirala = function (no) {
+    showModal(
+      "Reklam #" + no + " Kiralama",
+      "Bu alan <b>Haftalık 500 TL</b> / <b>Aylık 2.000 TL</b> olarak kiralanır.<br><br>" +
+      "<a target='_blank' href='https://wa.me/905000000000?text=" + encodeURIComponent("Reklam #" + no + " kiralamak istiyorum.") + "' style='display:block;text-align:center;padding:9px;border-radius:7px;background:#16a34a;color:#fff;text-decoration:none;font-weight:bold;'>WhatsApp ile Kirala</a>"
+    );
+  };
+
+  document.querySelectorAll(".ad-tile, .ad-slot").forEach((box, i) => {
+    if (box.querySelector("#container-f6284c931d7d3ca72f302c1d083544b7")) return;
+    box.style.cursor = "pointer";
+    box.onclick = () => window.reklamKirala(i + 1);
+  });
+
+  const VKEY = "kadirai_visits_" + new Date().toISOString().slice(0, 10);
+  const v = Number(localStorage.getItem(VKEY) || 0) + 1;
+  localStorage.setItem(VKEY, String(v));
+
+  const loginBtn = document.getElementById("btnLogin");
+  if (loginBtn) {
+    const saved = localStorage.getItem("kadirai_user");
+    if (saved) loginBtn.textContent = "👤 " + saved;
+    loginBtn.onclick = () => {
+      const name = prompt("Kullanıcı adınız:");
+      if (name && name.trim()) {
+        localStorage.setItem("kadirai_user", name.trim());
+        loginBtn.textContent = "👤 " + name.trim();
+      }
+    };
+  }
+
+  const adminBtn = document.getElementById("btnAdmin");
+  if (adminBtn) {
+    adminBtn.onclick = () => showModal("Yönetici Özeti", "Bugünkü cihaz içi ziyaret: <b>" + v + "</b><br>Tarih: <b>" + new Date().toLocaleDateString("tr-TR") + "</b>");
+  }
+})();
+</script>
 </html>
