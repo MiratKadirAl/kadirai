@@ -816,5 +816,47 @@
   }
 })();
 </script>
+  <script id="kai-remove-packages-admin-btn">
+(function () {
+  var PASS_KEY = "kadirai_admin_pass_v1";
+  if (!localStorage.getItem(PASS_KEY)) localStorage.setItem(PASS_KEY, "kadir2026");
+  sessionStorage.removeItem("kadirai_admin_auth");
+
+  var pkg = document.getElementById("view-packages");
+  if (pkg) pkg.remove();
+
+  var adminSec = document.getElementById("view-admin");
+  if (adminSec) adminSec.style.setProperty("display", "none", "important");
+
+  var bottomWrap = document.querySelector(".bottom-wrap");
+  if (bottomWrap && !document.getElementById("kaiOnlyAdminBtnWrap")) {
+    var wrap = document.createElement("div");
+    wrap.id = "kaiOnlyAdminBtnWrap";
+    wrap.style.cssText = "display:flex;justify-content:center;padding:8px 0 4px;";
+    wrap.innerHTML = "<button class='btn' id='kaiOnlyAdminBtn'>Yönetici</button>";
+    bottomWrap.prepend(wrap);
+
+    document.getElementById("kaiOnlyAdminBtn").onclick = function () {
+      if (adminSec && adminSec.style.display === "block") {
+        adminSec.style.setProperty("display", "none", "important");
+        return;
+      }
+      var p = prompt("Yönetici şifresi:");
+      if (p === null) return;
+      if (p === localStorage.getItem(PASS_KEY)) {
+        adminSec.style.setProperty("display", "block", "important");
+        var lockBox = document.getElementById("adminLockBox");
+        var panelBox = document.getElementById("adminPanelBox");
+        if (lockBox) lockBox.style.display = "none";
+        if (panelBox) panelBox.style.display = "block";
+        if (typeof window.renderGuestCounter === "function") window.renderGuestCounter();
+        if (typeof window.renderVipLinks === "function") window.renderVipLinks();
+      } else {
+        alert("Şifre hatalı.");
+      }
+    };
+  }
+})();
+</script>
 </body>
 </html>
