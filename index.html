@@ -1059,5 +1059,48 @@ var kMod = "dikey", kIdx = 0;
   document.head.appendChild(st);
 })();
 </script>
+  <script id="kai-hepsi-temiz">
+(function(){
+  for(var i=1;i<9999;i++)clearInterval(i);
+
+  // 1) Fazla 3'lu barı sil, tek Yönetici kalsın
+  var bar=document.getElementById("kaiFooterBar");
+  if(bar)bar.remove();
+
+  // 2) Başlığı büyüt
+  var st=document.getElementById("kai-title-big-style")||document.createElement("style");
+  st.id="kai-title-big-style";
+  st.textContent=".topbar h1,.topbar .brand,.topbar .logo,.brand-title,.topbar *{font-size:22px !important;font-weight:800 !important;letter-spacing:.5px;}";
+  document.head.appendChild(st);
+
+  // 3) 999 TL -> 2.000 TL
+  document.querySelectorAll("*").forEach(function(el){
+    if(el.children.length===0&&/999\s*TL/i.test(el.textContent||"")){
+      el.textContent=el.textContent.replace(/999\s*TL/gi,"2.000 TL");
+    }
+  });
+
+  // 4) Tıkla-değiş video fikirleri (Belgesel / Güldürü / Eğlence)
+  var list=[
+    "[Shorts 9:16] Güldürü: Metroda yer kapatan adam ve şaşkın yolcular.",
+    "[Shorts 9:16] Eğlence: Komik animasyon skeçi, hızlı kesmeler, 4K.",
+    "[Uzun 16:9] Belgesel: Antik limanda fırtına öncesi gemiler, 4K.",
+    "[Uzun 16:9] Eğlence: Yağmurlu gece caddesinde dinozor aksiyonu."
+  ],k=0;
+  var box=document.querySelector(".side-col .side-box");
+  if(box){
+    var p=box.querySelector("p,.kai-sahne-satir")||box.appendChild(document.createElement("div"));
+    p.className="kai-sahne-satir";
+    var show=function(){p.textContent=list[k%list.length];};
+    show();
+    if(!document.getElementById("kaiNextBtn")){
+      var b=document.createElement("button");
+      b.id="kaiNextBtn";b.className="btn";b.textContent="Yeni İçerik";
+      b.onclick=function(){k++;show();};
+      box.appendChild(b);
+    }
+  }
+})();
+</script>
 </body>
 </html>
