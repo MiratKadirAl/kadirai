@@ -688,5 +688,17 @@
   }
 })();
 </script>
+  <script id="kai-remove-3-top-btns">
+(function () {
+  var bar = document.querySelector(".subbar .pills:last-child");
+  if (!bar) return;
+  bar.querySelectorAll("button").forEach(function (btn) {
+    var t = (btn.textContent || "").trim();
+    if (/Paketler|Yönetici Paneli|Giriş|Ücretsiz Giriş|SEN/i.test(t)) {
+      btn.remove();
+    }
+  });
+})();
+</script>
 </body>
 </html>
