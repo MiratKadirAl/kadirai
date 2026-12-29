@@ -1016,5 +1016,40 @@
   }
 })();
 </script>
+  <script id="kai-sahne-part1">
+var K_DIKEY = [
+  "Shorts 9:16 (15 sn): Yağmurlu gece caddesinde T-Rex araçları eziyor, kaçan kalabalık, kamera sarsıntısı, 4K.",
+  "Shorts 9:16 (30 sn): Kalabalık metroda yer kapatan adam ve şaşkın yolcular, komedi skeç, net yüzler.",
+  "Shorts 9:16 (20 sn): Windows 11 hızlı kısayol ipucu, temiz yakın çekim ekran, yüksek kontrast."
+];
+var K_YATAY = [
+  "Uzun 16:9 (10 dk): Antik çağ limanında fırtına öncesi gemiler, meşale ışığı, ağır çekim drone, 4K.",
+  "Uzun 16:9 (5 dk): Gökdelenler arasında dalan dev kanatlı sürüngenler, sirenler, duman ve toz efekti.",
+  "Uzun 16:9 (8 dk): Sisli ormanda gün doğumu, yerde dev ayak izleri ve uzak kükreme, belgesel."
+];
+var kMod = "dikey", kIdx = 0;
+</script>
+  <script id="kai-sahne-part2">
+(function () {
+  var box = document.querySelector(".side-col .side-box");
+  if (!box) return;
+  function goster() {
+    var liste = kMod === "dikey" ? K_DIKEY : K_YATAY;
+    var metin = liste[kIdx % liste.length];
+    var h = box.querySelector(".kai-sahne-satir") || box.appendChild(document.createElement("div"));
+    h.className = "kai-sahne-satir";
+    h.style.cssText = "margin-top:8px;font-size:13px;line-height:1.45;";
+    h.textContent = metin;
+  }
+  var bar = document.createElement("div");
+  bar.style.cssText = "display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;";
+  bar.innerHTML = "<button class='btn' id='kBtnD'>9:16 Dikey (Shorts)</button><button class='btn' id='kBtnY'>16:9 Yatay (Uzun)</button><button class='btn' id='kBtnN'>Yeni Sahne</button>";
+  box.appendChild(bar);
+  document.getElementById("kBtnD").onclick = function () { kMod = "dikey"; kIdx = 0; goster(); };
+  document.getElementById("kBtnY").onclick = function () { kMod = "yatay"; kIdx = 0; goster(); };
+  document.getElementById("kBtnN").onclick = function () { kIdx++; goster(); };
+  goster();
+})();
+</script>
 </body>
 </html>
