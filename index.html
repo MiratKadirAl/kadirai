@@ -1257,5 +1257,174 @@ var kMod = "dikey", kIdx = 0;
   setTimeout(bindAll, 800);
 })();
 </script>
+  <script>
+(function () {
+  function getPromptText() {
+    const ids = ["studioPrompt", "promptInput", "promptText", "aiPrompt"];
+    for (const id of ids) {
+      const el = document.getElementById(id);
+      if (el && typeof el.value === "string" && el.value.trim()) return el.value.trim();
+    }
+    const tas = Array.from(document.querySelectorAll("textarea"));
+    const hit = tas.find(t => !/seslendirilecek/i.test(t.placeholder || "") && t.value.trim());
+    if (hit) return hit.value.trim();
+    return (tas[0] && tas[0].value.trim()) || "";
+  }
+
+  function wrapLines(cx, text, maxW, maxLines) {
+    const paras = String(text || "").split(/\n+/);
+    const lines = [];
+    for (const para of paras) {
+      const words = para.trim().split(/\s+/).filter(Boolean);
+      let cur = "";
+      for (const w of words) {
+        const test = cur ? cur + " " + w : w;
+        if (cx.measureText(test).width > maxW && cur) {
+          lines.push(cur);
+          cur = w;
+          if (lines.length >= maxLines) return lines;
+        } else {
+          cur = test;
+        }
+      }
+      if (cur) {
+        lines.push(cur);
+        if (lines.length >= maxLines) return lines;
+      }
+    }
+    return lines;
+  }
+
+  function drawFrame(cv, text, step, isVid) {
+    const cx = cv.getContext("2d");
+    const g = cx.createLinearGradient(0, 0, 1280, 720);
+    g.addColorStop(0, "#090d16");
+    g.addColorStop(0.5, "#172554");
+    g.addColorStop(1, "#0f172a");
+    cx.fillStyle = g;
+    cx.fillRect(0, 0, 1280, 720);
+
+    cx.strokeStyle = "rgba(56,189,248,0.18)";
+    cx.lineWidth = 2;
+    for (let i = 0; i < 10; i++) {
+      const x = ((i * 160 + (isVid ? step * 24 : 0)) % 1480) - 100;
+      cx.beginPath();
+      cx.moveTo(x, 0);
+      cx.lineTo(x + 220, 720);
+      cx.stroke();
+    }
+
+    cx.fillStyle = "rgba(2,6,23,0.78)";
+    cx.fillRect(64, 96, 1152, 528);
+    cx.strokeStyle = "rgba(148,163,184,0.35)";
+    cx.strokeRect(64, 96, 1152, 528);
+
+    const styleEl = document.getElementById("styleSel");
+    const styleTxt = styleEl && styleEl.value ? styleEl.value : "Gerçekçi";
+    cx.fillStyle = "#38bdf8";
+    cx.font = "bold 26px Arial";
+    cx.fillText((isVid ? "VİDEO" : "GÖRSEL") + " • " + styleTxt, 104, 152);
+
+    cx.fillStyle = "#f8fafc";
+    cx.font = "34px Arial";
+    const lines = wrapLines(cx, text, 1072, 9);
+    let y = 224;
+    for (const line of lines) {
+      cx.fillText(line, 104, y);
+      y += 46;
+    }
+  }
+
+  async function runStudio(isVid) {
+    const text = getPromptText() || "Sahne metni girilmedi.";
+    const out = document.getElementById("studioOut") || document.querySelector("#btnGenVid")?.parentElement?.nextElementSibling;
+    const cv = document.createElement("canvas");
+    cv.width = 1280;
+    cv.height = 720;
+    drawFrame(cv, text, 0, isVid);
+
+    if (!out) return;
+
+    if (!isVid) {
+      const url = cv.toDataURL("image/png");
+      out.innerHTML =
+        "<div style='padding:12px;background:#0f172a;border:1px solid #1e293b;border-radius:10px;'>" +
+        "<img src='" + url + "' style='width:100%;border-radius:8px;display:block;'>" +
+        "<div style='margin-top:8px;'><a href='" + url + "' download='kadirai-gorsel.png' style='color:#38bdf8;font-weight:bold;'>Görseli İndir</a></div>" +
+        "</div>";
+      return;
+    }
+
+    try {
+      if (!cv.captureStream || typeof MediaRecorder === "undefined") throw new Error("no-rec");
+      const stream = cv.captureStream(20);
+      const rec = new MediaRecorder(stream);
+      const chunks = [];
+      rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+      const stopped = new Promise((res, rej) => { rec.onstop = res; rec.onerror = rej; });
+      out.innerHTML = "<div style='padding:12px;background:#0f172a;border-radius:10px;color:#facc15;'>Video oluşturuluyor...</div>";
+      rec.start();
+      for (let i = 1; i <= 40; i++) {
+        drawFrame(cv, text, i, true);
+        await new Promise(r => setTimeout(r, 50));
+      }
+      rec.stop();
+      await stopped;
+      const blob = new Blob(chunks, { type: "video/webm" });
+      if (!blob.size) throw new Error("empty");
+      const url = URL.createObjectURL(blob);
+      out.innerHTML =
+        "<div style='padding:12px;background:#0f172a;border:1px solid #1e293b;border-radius:10px;'>" +
+        "<video src='" + url + "' controls autoplay loop muted playsinline style='width:100%;border-radius:8px;background:#000;display:block;'></video>" +
+        "<div style='margin-top:8px;'><a href='" + url + "' download='kadirai-video.webm' style='color:#38bdf8;font-weight:bold;'>Videoyu İndir</a></div>" +
+        "</div>";
+    } catch {
+      drawFrame(cv, text, 1, true);
+      const url = cv.toDataURL("image/png");
+      out.innerHTML =
+        "<div style='padding:12px;background:#0f172a;border:1px solid #1e293b;border-radius:10px;'>" +
+        "<img src='" + url + "' style='width:100%;border-radius:8px;display:block;'>" +
+        "<div style='margin-top:8px;'><a href='" + url + "' download='kadirai-sahne.png' style='color:#38bdf8;font-weight:bold;'>Sahneyi İndir</a></div>" +
+        "</div>";
+    }
+  }
+
+  function bindControls() {
+    const imgBtn = document.getElementById("btnGenImg");
+    const vidBtn = document.getElementById("btnGenVid");
+    if (imgBtn) imgBtn.onclick = e => { e.preventDefault(); e.stopImmediatePropagation(); runStudio(false); };
+    if (vidBtn) vidBtn.onclick = e => { e.preventDefault(); e.stopImmediatePropagation(); runStudio(true); };
+
+    document.querySelectorAll("button, [role='button']").forEach(btn => {
+      const label = (btn.innerText || btn.textContent || "").trim();
+      if (/prompt.*kopyala|kopyala/i.test(label) && btn.id !== "btnGenImg" && btn.id !== "btnGenVid") {
+        btn.onclick = async e => {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          const txt = getPromptText();
+          if (!txt) return;
+          let ok = false;
+          try { await navigator.clipboard.writeText(txt); ok = true; } catch {}
+          if (!ok) {
+            const ta = document.getElementById("studioPrompt") || document.querySelector("textarea");
+            if (ta) {
+              ta.focus();
+              ta.select();
+              try { ok = document.execCommand("copy"); } catch {}
+            }
+          }
+          const orig = btn.textContent;
+          btn.textContent = ok ? "Kopyalandı" : "Seçildi";
+          setTimeout(() => { btn.textContent = orig; }, 1200);
+        };
+      }
+    });
+  }
+
+  bindControls();
+  document.addEventListener("DOMContentLoaded", bindControls);
+  setTimeout(bindControls, 700);
+})();
+</script>
 </body>
 </html>
