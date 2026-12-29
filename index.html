@@ -625,5 +625,46 @@
   }
 })();
 </script>
+  <script id="kai-4-reklam-kesin">
+(function () {
+  var side = document.querySelector(".side-col");
+  if (!side) return;
+
+  // Varsa eski boş/gizli reklam yığınını kaldır
+  var eski = document.getElementById("kaiKesinReklamlar");
+  if (eski) eski.remove();
+  side.querySelectorAll(".ad-stack").forEach(function (el) { el.remove(); });
+
+  var wrap = document.createElement("div");
+  wrap.id = "kaiKesinReklamlar";
+  wrap.style.cssText = "display:grid !important;gap:12px;margin-top:12px;width:100%;visibility:visible !important;opacity:1 !important;";
+
+  wrap.innerHTML =
+    "<div onclick=\"window.reklamKirala ? reklamKirala(1) : window.open('https://wa.me/905448940912?text=Reklam%201%20kiralamak%20istiyorum','_blank')\" style='display:block !important;background:#0c1629;border:2px solid #3b82f6;border-radius:10px;padding:14px;min-height:110px;cursor:pointer;color:#f1f5f9;'>" +
+      "<div style='display:flex;justify-content:space-between;font-size:12px;font-weight:bold;color:#93c5fd;margin-bottom:6px;'><span>REKLAM #1</span><span>Native / Aktif</span></div>" +
+      "<div style='font-size:12px;color:#94a3b8;'>Bu alan kiralık — Haftalık 500 TL / Aylık 2.000 TL<br><b style='color:#38bdf8;'>Tıkla &amp; WhatsApp'tan Kirala</b></div>" +
+    "</div>" +
+    "<div onclick=\"window.reklamKirala ? reklamKirala(2) : window.open('https://wa.me/905448940912?text=Reklam%202%20kiralamak%20istiyorum','_blank')\" style='display:block !important;background:#0c1629;border:2px solid #3b82f6;border-radius:10px;padding:14px;min-height:110px;cursor:pointer;color:#f1f5f9;'>" +
+      "<div style='display:flex;justify-content:space-between;font-size:12px;font-weight:bold;color:#93c5fd;margin-bottom:6px;'><span>REKLAM #2</span><span>Haftalık 500 TL</span></div>" +
+      "<div style='font-size:12px;color:#94a3b8;'>Aylık 2.000 TL — Markanızı buraya verin.<br><b style='color:#38bdf8;'>Tıkla &amp; WhatsApp'tan Kirala</b></div>" +
+    "</div>" +
+    "<div onclick=\"window.reklamKirala ? reklamKirala(3) : window.open('https://wa.me/905448940912?text=Reklam%203%20kiralamak%20istiyorum','_blank')\" style='display:block !important;background:#0c1629;border:2px solid #3b82f6;border-radius:10px;padding:14px;min-height:110px;cursor:pointer;color:#f1f5f9;'>" +
+      "<div style='display:flex;justify-content:space-between;font-size:12px;font-weight:bold;color:#93c5fd;margin-bottom:6px;'><span>REKLAM #3</span><span>Haftalık 500 TL</span></div>" +
+      "<div style='font-size:12px;color:#94a3b8;'>Aylık 2.000 TL — Markanızı buraya verin.<br><b style='color:#38bdf8;'>Tıkla &amp; WhatsApp'tan Kirala</b></div>" +
+    "</div>" +
+    "<div onclick=\"window.reklamKirala ? reklamKirala(4) : window.open('https://wa.me/905448940912?text=Reklam%204%20kiralamak%20istiyorum','_blank')\" style='display:block !important;background:#0c1629;border:2px solid #3b82f6;border-radius:10px;padding:14px;min-height:110px;cursor:pointer;color:#f1f5f9;'>" +
+      "<div style='display:flex;justify-content:space-between;font-size:12px;font-weight:bold;color:#93c5fd;margin-bottom:6px;'><span>REKLAM #4</span><span>Aylık 2.000 TL</span></div>" +
+      "<div style='font-size:12px;color:#94a3b8;'>Haftalık 500 TL / Aylık 2.000 TL.<br><b style='color:#38bdf8;'>Tıkla &amp; WhatsApp'tan Kirala</b></div>" +
+    "</div>";
+
+  // Doğrudan GÜNÜN VİRAL PROMPTU kutusunun altına ekle
+  var viralBox = side.querySelector(".side-box");
+  if (viralBox) {
+    viralBox.insertAdjacentElement("afterend", wrap);
+  } else {
+    side.appendChild(wrap);
+  }
+})();
+</script>
 </body>
 </html>
